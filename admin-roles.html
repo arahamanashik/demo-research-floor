@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roles &amp; permissions — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .app > div { min-width: 0; }
+  .summary { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .summary > div { padding: 24px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .summary > div:first-child { border-left: 0; }
+  .summary .setting { padding: 12px 0; }
+  .mx-wrap { overflow-x: auto; }
+  .matrix { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 980px; }
+  .matrix th, .matrix td { border-top: 1px solid var(--border); }
+  .matrix thead th { border-top: 0; vertical-align: bottom; padding: 14px 6px 12px; background: var(--surface); }
+  .matrix .perm { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 11px 16px 11px 24px; width: 290px; min-width: 250px; border-right: 1px solid var(--border); }
+  .matrix thead .perm { z-index: 2; font: 600 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .matrix .rc { text-align: center; width: 84px; cursor: pointer; }
+  .matrix .rc .ab { display: block; font: 600 13px/18px var(--sans); color: var(--heading); }
+  .matrix .rc .full { display: block; margin-top: 2px; font: 500 11px/14px var(--sans); color: var(--muted); min-height: 28px; }
+  .matrix .rc .cnt { display: inline-block; margin-top: 6px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--subtle); font: 500 11px/16px var(--sans); color: var(--body); font-variant-numeric: tabular-nums; }
+  .matrix .rc.cur { background: var(--azure-50); box-shadow: inset 0 2px 0 var(--azure); border-radius: 10px 10px 0 0; }
+  .matrix .rc.cur .ab { color: var(--azure-600); }
+  .matrix .rc.cur .cnt { background: var(--azure); color: #fff; }
+  .matrix td { text-align: center; padding: 9px 6px; }
+  .matrix td.cur { background: var(--azure-50); }
+  .matrix tbody tr:not(.grp):hover td, .matrix tbody tr:not(.grp):hover .perm { background: var(--bg); }
+  .matrix tbody tr:not(.grp):hover td.cur { background: #DDEFFA; }
+  .matrix tbody .perm { font-weight: 400; }
+  .matrix tbody .perm b { display: block; font: 500 14px/20px var(--sans); color: var(--heading); }
+  .matrix tbody .perm span { display: block; font: 400 12px/16px var(--sans); color: var(--muted); }
+  .matrix .grp th { padding: 10px 16px 8px 24px; background: var(--bg); text-align: left; font: 600 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .matrix .grp th.perm { background: var(--bg); }
+  .matrix .grp td { background: var(--bg); }
+  .matrix .grp td.cur { background: #E1F0F9; }
+  .pm { position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; vertical-align: middle; }
+  .pm input { appearance: none; -webkit-appearance: none; margin: 0; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border-strong); background: var(--surface) center / 14px no-repeat; cursor: pointer; transition: .15s; }
+  .pm input:checked { background-color: var(--azure); border-color: var(--azure);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  .pm input:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; }
+  .pm.lock { border-radius: 6px; background: var(--subtle); color: var(--muted); }
+  td.chg .pm::after { content: ""; position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 2px var(--surface); }
+  .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .sw { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--border-strong); display: inline-block; }
+  .legend .sw.on { background: var(--azure); border-color: var(--azure); }
+  .legend .sw.lk { background: var(--subtle); border-color: var(--subtle); }
+  .legend .sw.dot { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--amber); }
+  @media (max-width: 1320px) { .summary { grid-template-columns: 1fr 1fr; } .summary > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--border); } .summary > div:nth-child(2) { border-left: 0; } }
+  @media (max-width: 760px) { .summary { grid-template-columns: 1fr; } .summary > div { border-left: 0 !important; border-top: 1px solid var(--border); padding: 20px 16px; } .summary > div:first-child { border-top: 0; border-bottom: 0; } .matrix .perm { width: 200px; min-width: 200px; padding-left: 16px; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="roles"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search roles or permissions…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>People &amp; access</span><i data-i="chevron-right"></i><span>Roles &amp; Permissions</span></nav>
+          <h1 class="d-s">Roles &amp; <em>permissions</em></h1>
+          <p class="b-m c-muted">Role-based access control for 9 platform roles · every change is written to the audit log</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary">Export matrix <i data-i="download"></i></button>
+          <button class="btn btn-sm btn-primary">Create custom role <i data-i="plus"></i></button>
+        </div>
+      </div>
+
+      <section class="panel clip" aria-labelledby="role-h">
+        <div class="summary">
+          <div>
+            <div class="row g-14"><span class="ibox ib-48 ib-azure"><i data-i="key-round" class="i-22"></i></span><div class="stack g-2"><div class="row g-10 wrap"><h2 class="h3" id="role-h">Research Fellow</h2><span class="badge badge-subtle">86 members</span></div><span class="b-s c-muted" id="role-desc">Review and approval, according to assigned authority.</span></div></div>
+            <dl class="kv" style="grid-template-columns:150px minmax(0,1fr)">
+              <dt>Linked designation</dt><dd><a class="c-azure" href="admin-council.html">Research Fellow · rank 03</a></dd>
+              <dt>Permissions granted</dt><dd><span id="granted">–</span></dd>
+              <dt>Last changed</dt><dd>Today, 09:15 by Tanvir Hasan · <a class="c-azure" href="admin-audit.html">view change</a></dd>
+            </dl>
+          </div>
+          <div>
+            <h3 class="h5">Sign-in security</h3>
+            <div>
+              <div class="setting"><div class="txt"><b>Require two-factor sign-in</b><span>Required for every reviewer and editor role</span></div><label class="switch"><input type="checkbox" checked aria-label="Require two-factor sign-in"><span></span></label></div>
+              <div class="field" style="padding-top:12px;border-top:1px solid var(--border)"><label for="r-timeout" class="lbl-m">Sign out after inactivity</label><div class="control sm"><i data-i="clock" class="i-16"></i><select id="r-timeout"><option>30 minutes</option><option>1 hour</option><option>8 hours</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="h5">Review safeguards</h3>
+            <div>
+              <div class="setting"><div class="txt"><b>Block conflicts of interest</b><span>Can’t review own or co-authored papers</span></div><label class="switch"><input type="checkbox" checked aria-label="Block conflicts of interest"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>E-signature on final approval</b><span>Records signer, time and IP</span></div><label class="switch"><input type="checkbox" checked aria-label="E-signature on final approval"><span></span></label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel clip" aria-labelledby="mx-h">
+        <div class="panel-head">
+          <div class="stack"><h2 class="h4" id="mx-h">Permission matrix</h2><span class="sub">Click a role heading to see its summary · Super Admin always has full access</span></div>
+          <div class="legend"><span><i class="sw on"></i>Granted</span><span><i class="sw"></i>Not granted</span><span><i class="sw lk"></i>Locked</span><span><i class="sw dot"></i>Unsaved change</span></div>
+        </div>
+        <div class="mx-wrap"><table class="matrix" id="matrix"></table></div>
+      </section>
+
+      <div class="save-bar"><div class="msg"><span class="pulse"></span>1 unsaved change · Principal Research Fellow can publish &amp; assign DOI</div><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save permissions <i data-i="save"></i></button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var roles = [
+      ['RES', 'Researcher', '11,902'], ['ARF', 'Assoc. Research Fellow', '71'], ['REA', 'Research Exec. Associate', '38'],
+      ['SRC', 'Senior Research Consultant', '44'], ['GRA', 'Global Research Ambassador', '29'], ['RF', 'Research Fellow', '86'],
+      ['PRF', 'Principal Research Fellow', '14'], ['GRC', 'Council Member', '24'], ['HOM', 'Head of Operation / Mgmt', '1'], ['HAH', 'Head of Admin & HR', '1'],
+      ['PRES', 'President', '1'], ['SA', 'Super Admin', '3']
+    ];
+    // flags per role (RES ARF REA SRC GRA RF PRF GRC HOM HAH PRES); Super Admin is always granted and locked. "*" = unsaved grant.
+    var groups = [
+      ['Review & publication · User Guideline', [
+        ['Investigate article', 'Investigation Report: name, email, contact number, comments', '01111111111'],
+        ['Refer article to another reviewer', 'With or without investigating', '01111111111'],
+        ['Publish article', 'Only after investigation · reviewer takes liability', '00111111111'],
+        ['Remove article', 'Reviewer takes liability', '00111111111'],
+        ['Give authority to anyone', 'President, Head of Admin & HR, Head of Operation / Management', '00000000111']]],
+      ['Publications', [
+        ['Submit & manage own papers', 'Researcher dashboard', '11111111111'],
+        ['Initial assessment', 'Stage 03 · subject relevance', '01000000111'],
+        ['Editorial screening', 'Stage 04 · document checks', '00100000111'],
+        ['Research assessment', 'Stage 05 · quality & methodology', '00010000111'],
+        ['Advanced review', 'Stage 06', '00001110111'],
+        ['Approve / recommend', 'Forward with a recommendation', '00011110111'],
+        ['Final approval & e-signature', 'Stage 07 · Authorized Final Approving Editor', '00000110111'],
+        ['Publish & assign DOI', 'Stage 08 · publication ID and online release', '000000*0111']]],
+      ['Review management', [
+        ['Assign reviewers', 'Single or multiple reviewers per paper', '00110110111'],
+        ['See identities in blind review', 'Double-blind is the default', '00000010111'],
+        ['Override review decisions', 'Council-level governance', '00000001111']]],
+      ['Website content', [
+        ['News & announcements', '', '00000000100'],
+        ['Awards & nominations', '', '00000011101'],
+        ['Research programs & events', '', '00001001101'],
+        ['Tourism content', '', '00001000100'],
+        ['CMS pages & homepage', '', '00000000100']]],
+      ['Network', [['Approve institutes & organizations', 'Public directory listings', '00001001111']]],
+      ['Finance', [['View donations', '', '00000001111'], ['Configure fees & payments', 'Phase 2 paid services', '00000000101']]],
+      ['System', [['Manage users', '', '00000000011'], ['Manage roles & permissions', '', '00000000011'], ['View audit logs', '', '00000001111'], ['Platform settings', '', '00000000001']]]
+    ];
+    var desc = ['Submit and manage own papers.', 'Initial assessment.', 'Editorial screening.', 'Research assessment.', 'Advanced review.',
+      'Review and approval, according to assigned authority.', 'Senior review and approval authority.', 'Council-level governance and oversight.', 'Operations and management: reviews, publishes or removes articles and can give authority to anyone.', 'Administration and HR: manages people, reviews, publishes or removes articles and can give authority to anyone.', 'Head of Research Floor: full review and publishing authority and can give authority to anyone.', 'Full platform administration.'];
+    var cur = 5;
+    var ic = window.RFicon;
+    function render() {
+      var h = '<thead><tr><th class="perm" scope="col">Permission</th>' + roles.map(function (r, i) {
+        return '<th class="rc' + (i === cur ? ' cur' : '') + '" scope="col" data-col="' + i + '" title="' + r[1] + '"><span class="ab">' + (i === roles.length - 1 ? ic('crown', 'i-14') + ' ' : '') + r[0] + '</span><span class="full">' + r[1] + '</span><span class="cnt">' + r[2] + '</span></th>';
+      }).join('') + '</tr></thead><tbody>';
+      var granted = 0, total = 0;
+      groups.forEach(function (g) {
+        h += '<tr class="grp"><th class="perm" scope="rowgroup">' + g[0] + '</th>' + roles.map(function (r, i) { return '<td' + (i === cur ? ' class="cur"' : '') + '></td>'; }).join('') + '</tr>';
+        g[1].forEach(function (p) {
+          total++;
+          h += '<tr><th class="perm" scope="row"><b>' + p[0] + '</b>' + (p[1] ? '<span>' + p[1] + '</span>' : '') + '</th>';
+          for (var i = 0; i < roles.length; i++) {
+            var f = i === roles.length - 1 ? 'L' : p[2].charAt(i), cls = [];
+            if (i === cur) cls.push('cur');
+            if (f === '*') cls.push('chg');
+            if (i === cur && f !== '0') granted++;
+            var label = p[0] + ' for ' + roles[i][1];
+            var cell = f === 'L' ? '<span class="pm lock" title="Always granted">' + ic('lock', 'i-12') + '</span>'
+              : '<label class="pm"><input type="checkbox"' + (f !== '0' ? ' checked' : '') + ' aria-label="' + label + '"></label>';
+            h += '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + cell + '</td>';
+          }
+          h += '</tr>';
+        });
+      });
+      document.getElementById('matrix').innerHTML = h + '</tbody>';
+      document.getElementById('granted').textContent = granted + ' of ' + total;
+    }
+    render();
+    document.getElementById('matrix').addEventListener('click', function (e) {
+      var th = e.target.closest('th.rc');
+      if (!th) return;
+      cur = +th.getAttribute('data-col');
+      render();
+      var r = roles[cur];
+      document.getElementById('role-h').textContent = r[1].replace('Assoc.', 'Associate').replace('Exec.', 'Executive');
+      document.querySelector('.summary .badge').textContent = r[2] + ' members';
+      document.getElementById('role-desc').textContent = desc[cur];
+    });
+  })();
+</script>
+</body>
+</html>

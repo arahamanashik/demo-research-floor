@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .coi { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-radius: var(--r-xl); background: var(--danger-50); border: 1px solid rgba(220, 38, 38, .28); }
+  .coi .ibox { background: #fff; color: var(--danger); }
+  .tbl-wrap { overflow-x: auto; }
+  .pubs { min-width: 600px; }
+  .pubs td, .pubs th { padding-left: 10px; padding-right: 10px; }
+  .pubs th:first-child, .pubs td:first-child { padding-left: 20px; padding-right: 4px; width: 36px; }
+  .pubs th:last-child, .pubs td:last-child { padding-right: 20px; }
+  .pubs .paper { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .pubs .paper .t { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .pubs .paper .m { font-size: 12px; line-height: 18px; color: var(--muted); }
+  .pubs .paper .m b { font-weight: 500; color: var(--body); }
+  .pubs td .avatar-stack .avatar { width: 28px; height: 28px; font-size: 10px; }
+  .pubs td .avatar-stack .avatar + .avatar { margin-left: -4px; }
+  .pubs th:nth-child(2) { width: 100%; }
+  .pubs .paper { min-width: 240px; }
+  .pubs tr.sel td { background: var(--azure-50); }
+  .pubs tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--azure); }
+  .pubs tr.coi-row td { background: rgba(253, 236, 236, .55); }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .checks span { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 18px; color: var(--body); }
+  .checks .i { width: 16px; height: 16px; color: var(--success); margin-top: 1px; }
+  .sig { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--success-50); }
+  .sig .ibox { background: #fff; color: var(--success); }
+  .file { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .file .ibox { background: var(--danger-50); color: var(--danger); }
+  .sim { display: flex; align-items: center; gap: 12px; }
+  .sim .progress { flex: 1; }
+  .pub-head { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 760px) { .coi { flex-direction: column; align-items: flex-start; padding: 16px; } .checks { grid-template-columns: 1fr; } .pub-head { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="admin-sidebar" data-active="publications"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search by title, submission ID, author or DOI…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Publishing</span><i data-i="chevron-right"></i><span>Publications</span></nav>
+          <h1 class="d-s">Publication <em>management</em></h1>
+          <p class="b-m c-muted">Admin-controlled publishing · 1,284 published in 2026 · 12 approved papers waiting for release</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary">Export CSV <i data-i="download"></i></button>
+          <button class="btn btn-sm btn-primary">Publish all ready (12) <i data-i="send"></i></button>
+        </div>
+      </div>
+
+      <section class="coi" aria-label="Conflict of interest alert">
+        <span class="ibox ib-48"><i data-i="triangle-alert" class="i-22"></i></span>
+        <div class="stack g-4 grow">
+          <h2 class="h4">Conflict of interest declared · RF-SUB-2026-0794</h2>
+          <p class="b-s">A peer reviewer on <b>Economic Growth and Innovation</b> declared a shared institution with the author and withdrew. Stage 05 is paused until a replacement reviewer is assigned.</p>
+        </div>
+        <div class="row g-8 wrap"><button class="btn btn-sm btn-secondary">View declaration</button><button class="btn btn-sm btn-danger">Reassign reviewer <i data-i="user-plus"></i></button></div>
+      </section>
+
+      <div class="split" style="--aside:420px">
+        <section class="panel clip" aria-labelledby="list-h">
+          <div class="panel-head">
+            <h2 class="h4" id="list-h">All papers</h2>
+            <div class="seg sm" data-seg role="tablist"><button class="on">All</button><button>Ready to publish 12</button><button>In review</button><button>Published</button><button>Withdrawn</button></div>
+          </div>
+          <div class="filterbar">
+            <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Filter papers" aria-label="Filter papers"></div>
+            <div class="control sm"><select aria-label="Subject"><option>All subjects</option><option>Economics</option><option>ICT</option><option>Medical Science</option></select><i data-i="chevron-down" class="i-16"></i></div>
+            <div class="control sm"><select aria-label="Year"><option>2026</option><option>2025</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="table compact pubs">
+              <thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Paper</th><th>Status</th><th>Reviewers</th></tr></thead>
+              <tbody>
+                <tr class="sel"><td><input type="checkbox" checked aria-label="Select"></td><td><div class="paper"><span class="t">Federated Learning for Privacy-preserving Health Records</span><span class="m"><b>RF-SUB-2026-0702</b> · ICT</span><span class="m">Dr. Arif Mahmud, Li Chen</span></div></td><td><div class="stack g-4 items-start"><span class="status st-approved">Approved</span><span class="b-xs c-muted">Updated 2h ago</span></div></td><td><div class="avatar-stack"><span class="avatar">AY</span><span class="avatar">KM</span><span class="avatar">PR</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Microfinance and Women’s Entrepreneurship in Rural Bangladesh</span><span class="m"><b>RF-SUB-2026-0688</b> · Economics</span><span class="m">Dr. Farhana Akter</span></div></td><td><div class="stack g-4 items-start"><span class="status st-approved">Approved</span><span class="b-xs c-muted">Updated Today</span></div></td><td><div class="avatar-stack"><span class="avatar">KM</span><span class="avatar">PR</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Heat Stress and Garment Worker Productivity</span><span class="m"><b>RF-SUB-2026-0731</b> · Textile</span><span class="m">Dr. Nusrat Jahan, M. Rahman</span></div></td><td><div class="stack g-4 items-start"><span class="status st-approved">Approved</span><span class="b-xs c-muted">Updated Yesterday</span></div></td><td><div class="avatar-stack"><span class="avatar">SB</span><span class="avatar">AY</span></div></td></tr>
+                <tr class="coi-row"><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Economic Growth and Innovation</span><span class="m"><b>RF-SUB-2026-0794</b> · Economics</span><span class="m">Dr. Sarah Kim</span></div></td><td><div class="stack g-4 items-start"><span class="status st-peer">Under Peer Review</span><span class="b-xs c-muted">Updated 5h ago</span></div></td><td><div class="avatar-stack"><span class="avatar">AY</span><span class="avatar" style="background:var(--danger-50);color:var(--danger)">?</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Digital Wellbeing Interventions for University Students</span><span class="m"><b>RF-SUB-2026-0748</b> · Psychology</span><span class="m">Dr. Tahmina Sultana</span></div></td><td><div class="stack g-4 items-start"><span class="status st-recommended">Recommended</span><span class="b-xs c-muted">Updated 1 Dec</span></div></td><td><div class="avatar-stack"><span class="avatar">AY</span><span class="avatar">JO</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Machine Learning for Early Sepsis Detection in Low-resource ICUs</span><span class="m"><b>RF-SUB-2026-0821</b> · Medical Science</span><span class="m">Dr. Kofi Boateng</span></div></td><td><div class="stack g-4 items-start"><span class="status st-editorial">Under Editorial Review</span><span class="b-xs c-muted">Updated 3 Dec</span></div></td><td><div class="avatar-stack"><span class="avatar">RE</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Soil Salinity Mapping with Low-cost Sensors in Coastal Farms</span><span class="m"><b>RF-SUB-2026-0766</b> · Agriculture</span><span class="m">Dr. Rezaul Karim</span></div></td><td><div class="stack g-4 items-start"><span class="status st-resubmitted">Resubmitted</span><span class="b-xs c-muted">Updated 2 Dec</span></div></td><td><div class="avatar-stack"><span class="avatar">SB</span><span class="avatar">PR</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Global Market Research: Consumer Trust in Cross-border E-commerce</span><span class="m"><b>RF-SUB-2026-0712</b> · Marketing Studies</span><span class="m">Dr. Sarah Kim</span></div></td><td><div class="stack g-4 items-start"><span class="status st-revision">Revision Required</span><span class="b-xs c-muted">Updated 2 Dec</span></div></td><td><div class="avatar-stack"><span class="avatar">JO</span><span class="avatar">KM</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Digital Transformation in Banking</span><span class="m"><b>RF-SUB-2026-0871</b> · Banking and Finance</span><span class="m">Dr. Sarah Kim</span></div></td><td><div class="stack g-4 items-start"><span class="status st-published">Published</span><span class="b-xs c-muted">Updated 28 Nov</span></div></td><td><div class="avatar-stack"><span class="avatar">LR</span><span class="avatar">PR</span></div></td></tr>
+                <tr><td><input type="checkbox" aria-label="Select"></td><td><div class="paper"><span class="t">Tourism Carrying Capacity of Saint Martin’s Island</span><span class="m"><b>RF-SUB-2026-0612</b> · Tourism</span><span class="m">Dr. Mahmudul Hasan</span></div></td><td><div class="stack g-4 items-start"><span class="status">Withdrawn</span><span class="b-xs c-muted">Updated 21 Nov</span></div></td><td><span class="b-xs c-muted">—</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-foot"><span class="b-s c-muted">Showing 1–10 of 1,375 papers</span><div class="pager"><a href="?page=prev" aria-label="Previous page"><i data-i="chevron-right" class="i-16" style="transform:rotate(180deg)"></i></a><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more">…</a><a href="?page=138">138</a><a href="?page=next" aria-label="Next page"><i data-i="chevron-right" class="i-16"></i></a></div></div>
+        </section>
+
+        <aside class="panel sticky" aria-labelledby="pub-h">
+          <div class="panel-head"><h2 class="h4" id="pub-h">Publish paper</h2><div class="row g-8"><span class="status st-approved">Approved</span><div class="row-actions"><button aria-label="Open paper"><i data-i="external-link" class="i-16"></i></button><button aria-label="More actions"><i data-i="ellipsis" class="i-16"></i></button></div></div></div>
+          <div class="pub-head">
+            <span class="overline">RF-SUB-2026-0702 · ICT</span>
+            <span class="h4">Federated Learning for Privacy-preserving Health Records</span>
+            <span class="b-xs c-muted">Dr. Arif Mahmud (corresponding) · Li Chen · both ORCID-verified</span>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Final approval record</span><span>Stage 07 · accountable approval with electronic signature</span></div>
+            <div class="sig"><span class="ibox ib-36"><i data-i="badge-check" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Prof. Leila Rahman · Principal Research Fellow</span><span class="b-xs c-muted">Signed 6 Dec 2026, 17:42 · e-signature ESIG-2026-0702-7F3A</span></div></div>
+            <div class="checks">
+              <span><i data-i="circle-check"></i>Research paper reviewed</span>
+              <span><i data-i="circle-check"></i>Research quality assessed</span>
+              <span><i data-i="circle-check"></i>Plagiarism &amp; originality checked</span>
+              <span><i data-i="circle-check"></i>Ethical requirements considered</span>
+              <span><i data-i="circle-check"></i>Decision documented</span>
+              <span><i data-i="circle-check"></i>Approval digitally signed</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Publication details</span><span>The publication ID is generated automatically</span></div>
+            <div class="form-grid">
+              <div class="field span-2"><label for="p-id">Publication ID</label><div class="control sm disabled"><input id="p-id" value="RF-PUB-2026-1285" readonly><i data-i="lock" class="i-16"></i></div></div>
+              <div class="field span-2"><label for="p-doi">DOI</label><div class="control sm"><span class="prefix">https://doi.org/</span><input id="p-doi" value="10.59876/rf.2026.1285"></div><span class="hint"><span class="status st-pending">Registers with Crossref on publish</span><a class="c-azure" href="admin-settings.html?tab=integrations">Crossref settings</a></span></div>
+              <div class="field"><label for="p-vol">Volume</label><div class="control sm"><select id="p-vol"><option>11 · 2026</option><option>12 · 2027</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field"><label for="p-iss">Issue</label><div class="control sm"><select id="p-iss"><option>12 · December</option><option>11 · November</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field"><label for="p-date">Publication date</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="p-date" value="08 Dec 2026"></div></div>
+              <div class="field"><label for="p-lic">Licence</label><div class="control sm"><select id="p-lic"><option>CC BY 4.0</option><option>CC BY-NC 4.0 — Non-commercial</option><option>CC BY-NC-ND 4.0</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Final files &amp; checks</span></div>
+            <div class="file"><span class="ibox ib-36"><i data-i="file-text" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Final manuscript · v3.pdf</span><span class="b-xs c-muted">Version 3 · 18 pages · 1.6 MB</span></div><div class="row-actions"><button aria-label="Preview PDF"><i data-i="eye" class="i-16"></i></button><button aria-label="Replace PDF"><i data-i="upload" class="i-16"></i></button></div></div>
+            <div class="stack g-6"><div class="row between"><span class="lbl-m c-heading">Turnitin similarity</span><span class="badge badge-success"><i data-i="shield-check"></i>7% · below 15% limit</span></div><div class="progress teal"><span style="width:7%"></span></div></div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Reviewers</span><span>Double-blind · reviewer identities hidden from authors</span></div>
+            <div class="chips-control" aria-label="Assigned reviewers">
+              <span class="chip"><span class="avatar">AY</span>Dr. Amina Yusuf<i data-i="x"></i></span>
+              <span class="chip"><span class="avatar">KM</span>Dr. Kwame Mensah<i data-i="x"></i></span>
+              <span class="chip"><span class="avatar">PR</span>Dr. Priya Raman<i data-i="x"></i></span>
+              <input placeholder="Add reviewer…" aria-label="Add reviewer">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">When published</span></div>
+            <div class="stack">
+              <div class="setting"><div class="txt"><b>Notify authors</b><span>Email and dashboard notification with the DOI link</span></div><label class="switch"><input type="checkbox" checked aria-label="Notify authors"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Issue publication certificate</b><span>Digital certificate with a verification ID for each author</span></div><label class="switch"><input type="checkbox" checked aria-label="Issue certificate"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Feature in Latest Publications</b><span>Shows on the homepage for 14 days</span></div><label class="switch"><input type="checkbox" aria-label="Feature on homepage"><span></span></label></div>
+            </div>
+          </div>
+          <div class="panel-foot"><button class="btn btn-sm btn-secondary">Schedule <i data-i="clock"></i></button><button class="btn btn-primary">Publish online <i data-i="send"></i></button></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

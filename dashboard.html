@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher dashboard — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .table th, .table td:nth-child(2), .table td:nth-child(3) { white-space: nowrap; }
+  .table th, .table td { padding-left: 20px; padding-right: 20px; }
+  .orcid { margin-top: auto; padding: 16px; border-radius: var(--r-lg); background: linear-gradient(120deg, #0F2238, #1574A8); color: #fff; display: flex; flex-direction: column; gap: 8px; }
+  .me { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; }
+  .search-sm { display: flex; align-items: center; gap: 10px; width: 420px; max-width: 100%; padding: 10px 16px; border-radius: var(--r-pill); background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+  .search-sm input { border: 0; outline: 0; background: transparent; flex: 1; font-size: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .tbl-card { overflow: hidden; }
+  .tbl-card .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; }
+  .table td:first-child { max-width: 300px; }
+  .alert { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: var(--r-xl); background: var(--warning-50); border: 1px solid rgba(194, 65, 12, .35); }
+  .stage { display: flex; gap: 12px; position: relative; padding-bottom: 16px; }
+  .stage::before { content: ""; position: absolute; left: 10px; top: 24px; bottom: 0; width: 2px; background: var(--border); }
+  .stage.done::before { background: var(--success); }
+  .stage:last-child::before { display: none; }
+  .stage .txt { padding-top: 1px; display: flex; flex-direction: column; }
+  .notif { display: flex; gap: 12px; align-items: flex-start; }
+  .cert { display: flex; align-items: center; gap: 14px; padding: 20px; border-radius: var(--r-xl); background: linear-gradient(120deg, #0A1628, #16304D); }
+  @media (max-width: 1280px) { .cols { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .app-content { padding: 20px 16px; } .topbar { padding: 0 16px; } .stats { grid-template-columns: 1fr 1fr; gap: 10px; } .table th:nth-child(2), .table td:nth-child(2), .table th:nth-child(3), .table td:nth-child(3) { display: none; } .alert { flex-direction: column; align-items: flex-start; } }
+  .alert#comments { flex-wrap: wrap; }
+  .rev-comments { flex-basis: 100%; display: flex; flex-direction: column; gap: 10px; margin: 4px 0 0; padding: 14px 16px 14px 34px; border-radius: var(--r-md); background: #fff; }
+  .rev-comments li { font-size: 13px; line-height: 19px; color: var(--body); }
+  .rev-comments b { display: block; font-weight: 600; color: var(--heading); }
+  #papers, #comments, #track, #notifications, #certificates { scroll-margin-top: 88px; }
+  tr.is-hidden { display: none; }
+  .notif.read .lbl-s { font-weight: 400; color: var(--muted); }
+  .app > div { min-width: 0; }
+  @media (max-width: 760px) { .topbar { gap: 10px; } .search-sm { width: auto; flex: 1 1 auto; min-width: 0; } .search-sm input { min-width: 0; width: 100%; } }
+  .cols > * { min-width: 0; }
+  .tbl-card { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Researcher navigation">
+    <span data-logo="light" data-class="logo-sm"></span>
+    <div class="workspace"><div class="stack"><span class="b-xs c-muted">Workspace</span><span class="lbl-m c-heading">Researcher</span></div><i data-i="chevron-down" class="i-16 c-muted"></i></div>
+    <a class="side-item active" href="dashboard.html"><i data-i="layout-dashboard"></i>Dashboard</a>
+    <a class="side-item" href="profile.html"><i data-i="user"></i>My Profile</a>
+    <a class="side-item" href="#papers"><i data-i="book-open"></i>My Publications</a>
+    <a class="side-item" href="submit.html"><i data-i="file-plus"></i>Submit New Research</a>
+    <a class="side-item" href="#track"><i data-i="list-checks"></i>Track Submission Status</a>
+    <a class="side-item" href="#comments"><i data-i="message-square"></i>Review Comments<span class="count">3</span></a>
+    <a class="side-item" href="submit.html?revision=RF-SUB-2026-0712"><i data-i="upload"></i>Revision Upload<span class="count">1</span></a>
+    <a class="side-item" href="?filter=published#papers"><i data-i="history"></i>Publication History</a>
+    <a class="side-item" href="#certificates"><i data-i="badge-check"></i>Certificates</a>
+    <a class="side-item" href="#notifications"><i data-i="bell"></i>Notifications<span class="count">4</span></a>
+    <a class="side-item" href="profile.html?tab=settings"><i data-i="settings"></i>Account Settings</a>
+    <div class="orcid"><span class="lbl-m">Connect ORCID</span><span class="b-xs" style="opacity:.85">Link your ORCID iD to verify authorship across platforms.</span><button class="btn btn-sm btn-ondark" style="align-self:flex-start">Connect</button></div>
+    <div class="me"><span class="avatar">SK</span><div class="stack grow"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted">Research Fellow</span></div><a href="index.html" aria-label="Log out"><i data-i="log-out" class="i-18 c-muted"></i></a></div>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <label class="search-sm"><i data-i="search" class="i-18"></i><input placeholder="Search your papers, reviews, certificates…" aria-label="Search"></label>
+      <div class="row g-12"><a class="icon-btn outline" href="#notifications" aria-label="Notifications"><i data-i="bell"></i><span class="dot"></span></a><a class="btn btn-sm btn-primary" href="submit.html"><span class="hide-sm">Submit new research</span> <i data-i="plus"></i></a></div>
+    </header>
+
+    <main class="app-content">
+      <div class="row between items-end wrap g-16">
+        <div class="stack g-6"><h1 class="d-s">Good morning, <em>Dr. Sarah Kim</em></h1><p class="b-m c-muted">You have 1 revision due and 2 papers moving through review.</p></div>
+        <span class="row g-8 lbl-m c-muted"><i data-i="clock" class="i-16"></i>Monday, 7 December 2026</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><div class="row between"><span class="lbl-m c-muted">Total submissions</span><span class="ibox ib-36 ib-azure"><i data-i="file-text" class="i-18"></i></span></div><span class="stat-m">05</span><span class="b-xs c-muted">Since joining in 2024</span></div>
+        <div class="stat-card"><div class="row between"><span class="lbl-m c-muted">Under review</span><span class="ibox ib-36 ib-violet"><i data-i="clock" class="i-18"></i></span></div><span class="stat-m">02</span><span class="b-xs c-muted">Screening &amp; peer review</span></div>
+        <div class="stat-card"><div class="row between"><span class="lbl-m c-muted">Revision required</span><span class="ibox ib-36 ib-warning"><i data-i="rotate-ccw" class="i-18"></i></span></div><span class="stat-m">01</span><span class="b-xs c-muted">Due 15 Dec 2026</span></div>
+        <div class="stat-card"><div class="row between"><span class="lbl-m c-muted">Published</span><span class="ibox ib-36 ib-success"><i data-i="circle-check" class="i-18"></i></span></div><span class="stat-m">02</span><span class="b-xs c-muted">+1 this month</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="stack g-24">
+          <section class="card tbl-card" id="papers">
+            <div class="head"><h2 class="h3">My research papers</h2>
+              <div class="seg sm hide-sm" data-seg data-paper-filter><button class="on" data-f="all">All (5)</button><button data-f="review">In review (2)</button><button data-f="action">Action needed (1)</button><button data-f="published">Published (2)</button></div></div>
+            <table class="table">
+              <thead><tr><th>Paper</th><th>Submission ID</th><th>Updated</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr data-f="review"><td><div class="stack"><a class="lbl-m c-heading" href="#track">Economic Growth and Innovation</a><span class="b-xs c-muted">Economics</span></div></td><td class="lbl-s">RF-SUB-2026-0794</td><td class="c-muted">2 days ago</td><td><span class="status st-peer">Under Peer Review</span></td><td><a href="#track" aria-label="Track Economic Growth and Innovation"><i data-i="chevron-right" class="i-18 c-muted"></i></a></td></tr>
+                <tr class="flag" data-f="action"><td><div class="stack"><a class="lbl-m c-heading" href="#comments">Global Market Research: Consumer Trust in Cross-border E-commerce</a><span class="b-xs c-muted">Marketing Studies</span></div></td><td class="lbl-s">RF-SUB-2026-0712</td><td class="c-muted">5 days ago</td><td><span class="status st-revision">Revision Required</span></td><td><a href="#comments" aria-label="See reviewer comments"><i data-i="chevron-right" class="i-18 c-muted"></i></a></td></tr>
+                <tr data-f="published"><td><div class="stack"><a class="lbl-m c-heading" href="paper.html">Digital Transformation in Banking</a><span class="b-xs c-muted">Banking and Finance</span></div></td><td class="lbl-s">RF-SUB-2026-0871</td><td class="c-muted">28 Nov</td><td><span class="status st-published">Published</span></td><td><a href="paper.html" aria-label="Open Digital Transformation in Banking"><i data-i="chevron-right" class="i-18 c-muted"></i></a></td></tr>
+                <tr data-f="review"><td><div class="stack"><a class="lbl-m c-heading" href="#track">Climate-resilient Agriculture in South Asian Deltas</a><span class="b-xs c-muted">Agriculture</span></div></td><td class="lbl-s">RF-SUB-2026-0903</td><td class="c-muted">Today</td><td><span class="status st-screening">Initial Screening</span></td><td><a href="#track" aria-label="Track Climate-resilient Agriculture"><i data-i="chevron-right" class="i-18 c-muted"></i></a></td></tr>
+                <tr data-f="published"><td><div class="stack"><a class="lbl-m c-heading" href="paper.html">Remittances, Household Resilience and Rural Consumption</a><span class="b-xs c-muted">Economics</span></div></td><td class="lbl-s">RF-SUB-2026-0655</td><td class="c-muted">09 Nov</td><td><span class="status st-published">Published</span></td><td><a href="paper.html" aria-label="Open Remittances paper"><i data-i="chevron-right" class="i-18 c-muted"></i></a></td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="alert" id="comments">
+            <span class="ibox" style="background:#fff;color:var(--warning)"><i data-i="rotate-ccw" class="i-22"></i></span>
+            <div class="stack g-4 grow"><h3 class="h4">Revision requested</h3><p class="b-s">Global Market Research needs revision — 3 reviewer comments. Upload your revised manuscript by 15 Dec 2026.</p></div>
+            <div class="row g-8"><button class="btn btn-sm btn-secondary" type="button" data-expand="#rev-comments" data-alt="Hide comments" aria-expanded="false"><span data-label>View comments</span></button><a class="btn btn-sm btn-primary" href="submit.html?revision=RF-SUB-2026-0712">Upload revision <i data-i="upload"></i></a></div>
+            <ol class="rev-comments" id="rev-comments" hidden>
+              <li><b>Reviewer 1 · Methodology</b><span>Clarify how the trust index was validated across the three markets, and report the reliability coefficients.</span></li>
+              <li><b>Reviewer 1 · Results</b><span>Table 4 mixes weighted and unweighted estimates — please label them or report both consistently.</span></li>
+              <li><b>Reviewer 2 · Literature</b><span>Engage with recent work on platform guarantees and cross-border returns; the discussion currently stops at 2021.</span></li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="stack g-24">
+          <section class="card p-24 stack g-16" id="track">
+            <div class="stack g-4"><h2 class="h4">Track submission</h2><span class="b-xs c-muted">Economic Growth and Innovation · RF-SUB-2026-0794</span></div>
+            <div class="stack">
+              <div class="stage done"><span class="dot-step sm done"><i data-i="check" class="i-12"></i></span><div class="txt"><span class="b-s c-heading">Submitted</span></div></div>
+              <div class="stage done"><span class="dot-step sm done"><i data-i="check" class="i-12"></i></span><div class="txt"><span class="b-s c-heading">Submission desk checks</span></div></div>
+              <div class="stage done"><span class="dot-step sm done"><i data-i="check" class="i-12"></i></span><div class="txt"><span class="b-s c-heading">Initial screening</span></div></div>
+              <div class="stage done"><span class="dot-step sm done"><i data-i="check" class="i-12"></i></span><div class="txt"><span class="b-s c-heading">Editorial assessment</span></div></div>
+              <div class="stage"><span class="dot-step sm cur"><span style="width:8px;height:8px;border-radius:50%;background:#fff"></span></span><div class="txt"><span class="lbl-m c-heading">Peer review (2 experts)</span><span class="b-xs c-azure">2 reviewers assigned · est. 12 days</span></div></div>
+              <div class="stage"><span class="dot-step sm todo-ring"></span><div class="txt"><span class="b-s c-muted">Advanced academic review</span></div></div>
+              <div class="stage"><span class="dot-step sm todo-ring"></span><div class="txt"><span class="b-s c-muted">Final approval &amp; e-signature</span></div></div>
+              <div class="stage"><span class="dot-step sm todo-ring"></span><div class="txt"><span class="b-s c-muted">Publication &amp; online release</span></div></div>
+            </div>
+          </section>
+          <section class="card p-24 stack g-14" id="notifications">
+            <div class="row between"><h2 class="h4">Notifications</h2><a class="lbl-s c-azure" href="#notifications" data-mark-read data-toast="All notifications marked as read">Mark all read</a></div>
+            <div class="notif"><span class="ibox ib-32 ib-warning"><i data-i="message-square" class="i-16"></i></span><div class="stack"><span class="lbl-s c-heading">New reviewer comments on Global Market Research</span><span class="b-xs c-muted">2h ago</span></div></div>
+            <div class="notif"><span class="ibox ib-32 ib-success"><i data-i="circle-check" class="i-16"></i></span><div class="stack"><span class="lbl-s c-heading">Remittances paper certificate is ready</span><span class="b-xs c-muted">Yesterday</span></div></div>
+            <div class="notif"><span class="ibox ib-32 ib-azure"><i data-i="send" class="i-16"></i></span><div class="stack"><span class="lbl-s c-heading">Climate-resilient Agriculture received · ID RF-SUB-2026-0903</span><span class="b-xs c-muted">Today</span></div></div>
+          </section>
+          <section class="cert on-dark" id="certificates">
+            <span class="ibox ib-amber"><i data-i="badge-check" class="i-22"></i></span>
+            <div class="stack grow"><span class="lbl-m c-white">Publication certificate</span><span class="b-xs c-teal">Verification ID RF-CERT-26-0412</span></div>
+            <a class="icon-btn glass" style="width:32px;height:32px" href="assets/docs/certificate-RF-CERT-26-0412.pdf" download aria-label="Download certificate"><i data-i="download" class="i-16"></i></a>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // paper table filter (seg buttons + ?filter=published from "Publication History")
+  (function () {
+    var seg = document.querySelector('[data-paper-filter]');
+    function apply(f) {
+      document.querySelectorAll('#papers tbody tr').forEach(function (tr) { tr.classList.toggle('is-hidden', f !== 'all' && tr.getAttribute('data-f') !== f); });
+      if (seg) seg.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
+    }
+    if (seg) seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) apply(b.getAttribute('data-f')); });
+    var f = new URLSearchParams(location.search).get('filter');
+    if (f) apply(f);
+    var mr = document.querySelector('[data-mark-read]');
+    if (mr) mr.addEventListener('click', function () { document.querySelectorAll('#notifications .notif').forEach(function (n) { n.classList.add('read'); }); });
+  })();
+</script>
+</body>
+</html>

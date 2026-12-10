@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help centre &amp; user guide — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .i-20 { width: 20px; height: 20px; }
+  /* header */
+  .help-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .help-hero .blob { z-index: -1; }
+  .hero-in { padding: 48px 0 56px; position: relative; }
+  .crumbs { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .on-dark .crumbs { color: var(--on-dark-muted); } .on-dark .crumbs b { color: #fff; } .on-dark .crumbs a:hover { color: #fff; }
+  .hero-in .lead { max-width: 640px; }
+  .hero-in .searchbar { max-width: 640px; }
+  .quick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .quick a { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-lg); background: var(--glass-04); border: 1px solid var(--glass-10);
+    color: #fff; font: 500 14px/20px var(--sans); transition: background .2s, border-color .2s; }
+  .quick a:hover { background: var(--glass-08); border-color: var(--glass-22); }
+  .quick a .i { color: var(--teal); }
+  .quick a small { font: 400 12px/16px var(--sans); color: var(--on-dark-muted); }
+
+  /* layout */
+  .help-layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 40px; align-items: start; padding: 48px 0 96px; }
+  .toc { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 2px; padding: 16px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); }
+  .toc .overline { padding: 4px 10px 10px; }
+  .toc a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-md); color: var(--body); font: 500 14px/20px var(--sans); }
+  .toc a .n { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--subtle); color: var(--muted); font: 600 11px/1 var(--sans); }
+  .toc a.sub { padding-left: 20px; font-size: 13px; }
+  .toc a:hover { background: var(--bg); color: var(--heading); }
+  .toc a.on { background: var(--azure-50); color: var(--azure-600); }
+  .toc a.on .n { background: var(--azure); color: #fff; }
+  .toc hr { border: 0; height: 1px; background: var(--border); margin: 8px 4px; }
+  .toc .help-cta { margin-top: 8px; padding: 14px; border-radius: var(--r-md); background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+
+  .help-sec { padding: 40px; scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 28px; }
+  .sub-sec { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 20px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .sec-title { display: flex; flex-direction: column; gap: 10px; }
+  .sec-title p { max-width: 720px; color: var(--muted); }
+  .num-h { display: flex; align-items: center; gap: 12px; }
+  .num-h .n { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font: 600 14px/1 var(--sans); }
+  .steps-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .step-i { display: flex; gap: 14px; padding: 18px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); }
+  .step-i .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .step-i a.lnk { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font: 500 13px/18px var(--sans); color: var(--azure-600); }
+  .note { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); background: var(--azure-50); color: var(--heading); font-size: 14px; line-height: 20px; }
+  .note .i { color: var(--azure); flex: none; margin-top: 1px; }
+  .note.amber { background: #FEF6E7; } .note.amber .i { color: #B45309; }
+
+  /* 4. other users */
+  .intro-quote { padding: 18px 20px; border-left: 3px solid var(--azure); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--bg); color: var(--heading); font-size: 15px; line-height: 24px; }
+  .roles { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .roles legend { padding: 0; margin-bottom: 12px; }
+  .role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .role-opt { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: var(--r-md); background: var(--surface);
+    border: 1px solid var(--border); transition: border-color .15s, background .15s; }
+  .role-opt:hover { border-color: var(--azure-100); background: var(--bg); }
+  .role-opt label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 4px 0; cursor: pointer; font: 500 14px/20px var(--sans); color: var(--heading); }
+  .role-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .role-opt .l { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--subtle); color: var(--muted); font: 600 12px/1 var(--sans); }
+  .role-opt .apply { flex: none; padding: 6px 12px; border-radius: var(--r-pill); background: var(--azure-50); color: var(--azure-600); font: 600 12px/16px var(--sans); }
+  .role-opt .apply:hover { background: var(--azure); color: #fff; }
+  .role-opt:has(input:checked) { border: 1.5px solid var(--azure); background: var(--azure-50); }
+  .role-opt:has(input:checked) .l { background: var(--azure); color: #fff; }
+  .role-opt:has(input:checked) .apply { background: var(--azure); color: #fff; }
+  .role-opt:has(input:focus-visible) { outline: 2px solid var(--azure); outline-offset: 2px; }
+  .role-pane { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .role-card { position: relative; overflow: hidden; padding: 28px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
+  .role-card::before { content: ""; position: absolute; width: 420px; height: 320px; right: -160px; top: -160px; border-radius: 50%; background: rgba(28, 142, 201, .35); filter: blur(90px); pointer-events: none; }
+  .role-card > * { position: relative; }
+  .role-card .rc-name { font: 400 30px/36px var(--serif); color: #fff; }
+  .role-card dl { display: flex; flex-direction: column; gap: 14px; margin: 0; }
+  .role-card dt { font: 600 11px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .role-card dd { margin: 0; font-size: 14px; line-height: 21px; }
+  .role-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .role-card li { display: flex; gap: 8px; font-size: 14px; line-height: 20px; }
+  .role-card li .i { color: var(--teal); flex: none; margin-top: 2px; }
+  .role-card .empty { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .sent { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: 24px; border-radius: var(--r-xl); background: var(--success-50); border: 1px solid rgba(21, 128, 61, .2); }
+  .sent h3, .sent h4 { outline: none; }
+
+  /* user guideline & roles */
+  .glance { display: flex; flex-direction: column; gap: 12px; }
+  .glance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .glance-grid a { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--body); transition: border-color .15s; }
+  .glance-grid a:hover { border-color: var(--azure-100); }
+  .glance-grid a b { color: var(--heading); font-weight: 600; }
+  .glance-grid .n, .flow > li::before { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--azure-50); color: var(--azure-600); font: 600 12px/1 var(--sans); }
+  .flow { list-style: none; margin: 0; padding: 0; counter-reset: st; display: flex; flex-direction: column; gap: 14px; }
+  .flow > li { counter-increment: st; position: relative; padding-left: 40px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .flow > li::before { content: counter(st); position: absolute; left: 0; top: 0; }
+  .flow > li > span.b-m, .flow > li > span.b-s { color: var(--body); }
+  .flow b { color: var(--heading); font-weight: 600; }
+  .flow .lnk { display: inline-flex; align-items: center; gap: 4px; font: 500 13px/18px var(--sans); color: var(--azure-600); }
+  .flow.tight { gap: 10px; }
+  .flow.tight > li { padding-left: 36px; }
+  .email { width: 100%; max-width: 640px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-xs); overflow: hidden; }
+  .email .em-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 16px; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--border); font: 500 12px/16px var(--sans); color: var(--muted); }
+  .email .em-head b { color: var(--heading); font-weight: 600; }
+  .email .em-head .i { color: var(--azure); }
+  .email .em-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--heading); }
+  .email .em-note { font-size: 12px; line-height: 18px; color: var(--muted); font-style: italic; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .email.sm .em-body { padding: 14px 16px; }
+  .legal { width: 100%; max-width: 720px; padding: 20px 22px; border-radius: var(--r-lg); background: #FFFBF3; border: 1px solid #F3DDB1; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--heading); }
+  .legal.donation { background: #FFFBF3; }
+  .onscreen { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-pill); background: var(--success-50); color: var(--success); font: 600 14px/20px var(--sans); }
+  .inv { width: 100%; max-width: 640px; }
+  .inv form { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--bg); }
+  .inv .control { background: var(--surface); }
+  .rules { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); }
+  .rules ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .rules li { display: flex; gap: 10px; font-size: 14px; line-height: 21px; color: var(--body); }
+  .rules li .i { flex: none; margin-top: 3px; color: var(--teal-600); }
+  .rules li.key .i { color: var(--warning); }
+  .rules li.key b { color: var(--heading); }
+  .tbl-scroll { position: relative; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-lg); }
+  .perm { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+  .perm th, .perm td { padding: 12px 16px; text-align: left; border-top: 1px solid var(--border); vertical-align: top; }
+  .perm thead th { border-top: 0; background: var(--bg); font: 600 12px/16px var(--sans); color: var(--muted); letter-spacing: .02em; }
+  .perm tbody th { font-weight: 500; color: var(--heading); }
+  .perm td.yes { color: var(--success); font-weight: 500; }
+  .perm td.no { color: var(--muted); }
+  .perm.titles td.old { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(100, 116, 139, .5); }
+  .perm.titles td:first-child { width: 48px; color: var(--muted); }
+  .perm.titles b { color: var(--heading); font-weight: 600; }
+  .how { display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); }
+  .how .btn { align-self: flex-start; }
+
+  /* FAQ */
+  .faq { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+  .faq details { border-bottom: 1px solid var(--border); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; cursor: pointer; list-style: none; font: 600 16px/24px var(--sans); color: var(--heading); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .i { flex: none; color: var(--muted); transition: transform .2s; }
+  .faq details[open] summary .i { transform: rotate(180deg); color: var(--azure); }
+  .faq .ans { padding: 0 4px 20px; max-width: 760px; color: var(--body); font-size: 15px; line-height: 24px; }
+  .faq .ans a { color: var(--azure-600); font-weight: 500; }
+  .faq-empty { padding: 18px 4px; color: var(--muted); }
+
+  /* guidelines + policy */
+  .g-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .g-box { padding: 22px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .g-box ul, .pol ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .g-box li, .pol li { display: flex; gap: 10px; font-size: 14px; line-height: 21px; color: var(--body); }
+  .g-box li .i, .pol li .i { color: var(--teal-600); flex: none; margin-top: 2px; }
+  .structure { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pol { display: flex; flex-direction: column; gap: 0; }
+  .pol > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .pol > div:first-child { border-top: 0; padding-top: 0; }
+  .pol h3 { display: flex; align-items: center; gap: 10px; }
+  .fee-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .fee { padding: 16px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+  .fee.now { border-color: var(--teal); background: var(--teal-50); }
+
+  /* contact */
+  .contact { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .c-side { padding: 24px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); display: flex; flex-direction: column; gap: 18px; }
+  .c-side .item { display: flex; gap: 12px; align-items: flex-start; }
+  .c-side a { color: #fff; }
+
+  @media (max-width: 1180px) { .glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } .role-pane, .contact { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1000px) {
+    .help-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+    .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 12px; }
+    .toc .overline, .toc hr, .toc .help-cta, .toc a.sub { display: none; }
+    .toc a { padding: 6px 12px 6px 6px; border-radius: var(--r-pill); background: var(--bg); font-size: 13px; }
+  }
+  @media (max-width: 860px) {
+    .hero-in { padding: 24px 0 36px; }
+    .hero-in .searchbar .btn { display: none; }
+    .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .help-sec { padding: 24px 20px; gap: 22px; }
+    .steps-list, .g-grid, .fee-row { grid-template-columns: minmax(0, 1fr); }
+    .pol > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .role-grid, .glance-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow > li { padding-left: 36px; }
+    .email .em-head { flex-direction: column; align-items: flex-start; }
+    .role-card, .how { padding: 20px; }
+  }
+
+  /* print: clean document; help.html?print=guidelines prints only the research guidelines */
+  @media print {
+    @page { size: A4; margin: 16mm 14mm; }
+    .nav, .footer, .concept-bar, .rf-toast, .mmenu, .toc, .quick, .hero-in .searchbar, .help-hero .blob, .no-print, form, .sent { display: none !important; }
+    body { background: #fff; }
+    .help-hero { background: #fff; color: #334155; }
+    .help-hero .d-l, .help-hero .crumbs b { color: #0F172A; }
+    .help-hero .lead { color: #334155; }
+    .hero-in { padding: 0 0 12px; }
+    .help-layout { display: block; padding: 0; }
+    .help-sec { border: 0; padding: 0 0 18px; box-shadow: none; break-inside: auto; }
+    .g-box, .step-i, .pol > div, .faq details { break-inside: avoid; }
+    .faq details { display: block; }
+    .faq details > .ans { display: block; }
+    .email, .legal, .rules { break-inside: avoid; }
+    .role-card { background: #F6F8FB; color: #334155; } .role-card .rc-name { color: #0F172A; } .role-card::before { display: none; }
+    body.print-guidelines .help-sec:not(#guidelines) { display: none !important; }
+    body.print-guidelines .help-hero .lead { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="help-hero on-dark">
+  <span class="blob" style="width:820px;height:600px;right:-240px;top:-260px;background:rgba(28,142,201,.38)"></span>
+  <span class="blob" style="width:560px;height:420px;left:-220px;bottom:-260px;background:rgba(61,214,198,.16)"></span>
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container hero-in stack g-24">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><b>Help centre</b></nav>
+    <div class="stack g-12">
+      <span class="overline overline-line">Help centre · user guide</span>
+      <h1 class="d-l">How can we <em class="grad">help</em>?</h1>
+      <p class="b-l lead">User guides for every role on Research Floor, answers to common questions, and the guidelines and policies behind every publication.</p>
+    </div>
+    <form class="searchbar glass" role="search" id="help-search">
+      <i data-i="search" class="c-dm"></i>
+      <input type="search" id="faq-q" placeholder="Search the FAQ: fees, review time, DOI, certificates…" aria-label="Search frequently asked questions">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <div class="quick">
+      <a href="#guide"><i data-i="book-open" class="i-22"></i><span>User guideline<br><small>Roles &amp; how-tos</small></span></a>
+      <a href="#other-users"><i data-i="users" class="i-22"></i><span>Apply to join<br><small>11 user types</small></span></a>
+      <a href="#faq"><i data-i="message-square" class="i-22"></i><span>FAQ<br><small>Quick answers</small></span></a>
+      <a href="#guidelines"><i data-i="file-check" class="i-22"></i><span>Research guidelines<br><small>Before you submit</small></span></a>
+      <a href="#policy"><i data-i="scale" class="i-22"></i><span>Publication policy<br><small>Review, licence, fees</small></span></a>
+      <a href="#contact"><i data-i="mail" class="i-22"></i><span>Contact us<br><small>We reply in 2 days</small></span></a>
+    </div>
+  </div>
+</header>
+
+<div class="container help-layout">
+  <aside class="toc" aria-label="On this page">
+    <span class="overline">On this page</span>
+    <a href="#guide" data-spy="guide"><span class="n"><i data-i="book-open" class="i-12"></i></span>User guideline</a>
+    <a class="sub" href="#viewers" data-spy="viewers"><span class="n">1</span>Viewers</a>
+    <a class="sub" href="#writers" data-spy="writers"><span class="n">2</span>Writers</a>
+    <a class="sub" href="#review" data-spy="review"><span class="n">3</span>Review &amp; publication</a>
+    <a class="sub" href="#other-users" data-spy="other-users"><span class="n">4</span>Other users</a>
+    <a class="sub" href="#donor-guide" data-spy="donor-guide"><span class="n">5</span>Donor</a>
+    <a class="sub" href="#associates" data-spy="associates"><span class="n">6</span>Institutes &amp; organizations</a>
+    <a class="sub" href="#titles" data-spy="titles"><span class="n">A</span>Title changes</a>
+    <hr>
+    <a href="#faq" data-spy="faq"><span class="n"><i data-i="message-square" class="i-12"></i></span>FAQ</a>
+    <a href="#guidelines" data-spy="guidelines"><span class="n"><i data-i="file-check" class="i-12"></i></span>Research guidelines</a>
+    <a href="#policy" data-spy="policy"><span class="n"><i data-i="scale" class="i-12"></i></span>Publication policy</a>
+    <a href="#contact" data-spy="contact"><span class="n"><i data-i="mail" class="i-12"></i></span>Contact us</a>
+    <div class="help-cta"><span class="lbl-m c-heading">Ready to publish?</span><span class="b-xs c-muted">Submission, review and publication are free in Phase 1.</span><a class="btn btn-sm btn-primary" href="submit.html">Submit research <i data-i="arrow-right"></i></a></div>
+  </aside>
+
+  <main class="stack g-32">
+
+    <!-- ================= USER GUIDE ================= -->
+    <section class="card help-sec" id="guide" aria-labelledby="guide-h">
+      <div class="sec-title">
+        <span class="overline overline-line">User guideline &amp; roles</span>
+        <h2 class="d-s" id="guide-h">User Guideline &amp; <em>Roles</em></h2>
+        <p class="b-m">How to use the web portal: reading, publishing, reviewing, applying and donating.</p>
+      </div>
+      <div class="glance">
+        <span class="lbl-m c-heading">At a glance</span>
+        <div class="glance-grid">
+          <a href="#viewers"><span class="n">1</span><span><b>Viewers</b>: find and read published articles.</span></a>
+          <a href="#writers"><span class="n">2</span><span><b>Writers</b>: register, accept the legal notice and submit articles.</span></a>
+          <a href="#review"><span class="n">3</span><span><b>Reviewers</b>: investigate, refer, publish or remove articles.</span></a>
+          <a href="#other-users"><span class="n">4</span><span><b>Other users</b>: apply to join Research Floor in a defined role.</span></a>
+          <a href="#donor-guide"><span class="n">5</span><span><b>Donors</b>: send a financial contribution message.</span></a>
+          <a href="#associates"><span class="n">6</span><span><b>Associate Institutes and Organizations</b>: apply to partner with Research Floor.</span></a>
+        </div>
+      </div>
+
+      <!-- 1 -->
+      <div class="sub-sec" id="viewers">
+        <h3 class="h2 num-h"><span class="n">1</span>Guideline for Viewers of Articles and Research Papers</h3>
+        <ol class="flow">
+          <li><span class="b-m">First, register and log in to the site.</span><a class="lnk" href="auth.html">Register or log in <i data-i="arrow-right" class="i-14"></i></a></li>
+          <li><span class="b-m">To view articles or writings, open the <b>Publications</b> tab or the <b>Subjects</b> area (in the lower middle of the home page) and choose a subject.</span><span class="row wrap g-12"><a class="lnk" href="publications.html">Publications <i data-i="arrow-right" class="i-14"></i></a><a class="lnk" href="index.html#subjects">Subjects on the home page <i data-i="arrow-right" class="i-14"></i></a></span></li>
+          <li><span class="b-m">Inside the subject, click the <b>View all publications</b> tab to read the writings.</span><a class="lnk" href="subject-economics.html">Open a subject <i data-i="arrow-right" class="i-14"></i></a></li>
+        </ol>
+      </div>
+
+      <!-- 2 -->
+      <div class="sub-sec" id="writers">
+        <h3 class="h2 num-h"><span class="n">2</span>Guideline for Writers (Publishing an Article, Research Paper or Writing)</h3>
+        <ol class="flow">
+          <li><span class="b-m">First, register and log in to the site.</span><a class="lnk" href="auth.html">Register or log in <i data-i="arrow-right" class="i-14"></i></a></li>
+          <li><span class="b-m">Open the subject in which you want to publish your article, research paper or findings, using the <b>Publications</b> tab or the <b>Subjects</b> area (in the lower middle of the home page).</span></li>
+          <li><span class="b-m">Inside the subject, click the <b>Apply for publications</b> tab to submit your writing.</span><a class="lnk" href="subject-economics.html">Open a subject <i data-i="arrow-right" class="i-14"></i></a></li>
+          <li><span class="b-m">If you are not registered and click <b>Apply for publications</b>, a login and registration page will appear so you can complete registration first.</span></li>
+          <li><span class="b-m">After registration is complete, you will receive an auto-generated email:</span>
+            <div class="email" aria-label="Auto-generated email">
+              <div class="em-head"><span class="row g-8"><i data-i="mail" class="i-16"></i><b>Auto-generated email</b></span><span>From: postmaster@researchfloor.com</span></div>
+              <div class="em-body">
+                <p>Greetings from Research Floor!</p>
+                <p>Thank you very much for registering at Research Floor. We hope you enjoy being with us.</p>
+                <p>Sincerely,<br>Admin Officer<br>Research Floor</p>
+                <p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p>
+              </div>
+            </div></li>
+          <li><span class="b-m">After you click <b>Apply for publications</b>, the article submission page opens with a legal notice:</span>
+            <div class="legal">
+              <div class="row g-10"><span class="ibox ib-40 ib-warning"><i data-i="scale" class="i-20"></i></span><h4 class="h3">Legal Notice <span class="c-muted" style="font-weight:500">(Conditions to apply for publication)</span></h4></div>
+              <p>Please think carefully before submitting an article or writing.</p>
+              <p>If you (the Applicant) are not the owner of the article or writing, do not submit it for publication on the Research Floor web portal.</p>
+              <p>Doing so will be treated as an illegal application to publish an article or findings document on the web portal.</p>
+              <p>If anyone makes such an illegal application and the Research Floor team publishes the article or findings document, the Applicant (the illegal owner) will be fully responsible and liable for that publication on the Research Floor web portal.</p>
+              <p><b>If you agree to these conditions, you may apply for publication.</b></p>
+            </div></li>
+          <li><span class="b-m">If you agree to the legal notice and click <b>Apply for publications</b>, the article submission page opens.</span><a class="lnk" href="submit.html">Article submission page <i data-i="arrow-right" class="i-14"></i></a></li>
+          <li><span class="b-m">Enter the title of your article and attach the document in PDF format (maximum size 1 MB).</span></li>
+          <li><span class="b-m">Enter the date of submission.</span></li>
+          <li><span class="b-m">Click the <b>Submit</b> button.</span></li>
+          <li><span class="b-m">After submission, the writer sees a temporary on-screen confirmation on the web portal:</span>
+            <div class="onscreen"><i data-i="check" class="i-14"></i><span>Thank you for the submission.</span></div></li>
+          <li><span class="b-m">The writer also receives an auto-generated email:</span>
+            <div class="email" aria-label="Auto-generated email">
+              <div class="em-head"><span class="row g-8"><i data-i="mail" class="i-16"></i><b>Auto-generated email</b></span><span>From: postmaster@researchfloor.com</span></div>
+              <div class="em-body">
+                <p>Greetings from Research Floor!</p>
+                <p>Thank you very much for submitting your research paper to Research Floor. After evaluation, we will inform you whether we are going to publish it.</p>
+                <p>Sincerely,<br>Admin Officer<br>Research Floor</p>
+                <p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p>
+              </div>
+            </div></li>
+          <li><span class="b-m">The article then stays pending for publication on the web portal.</span></li>
+          <li><span class="b-m">Later, the authority publishes the article or writing.</span><a class="lnk" href="dashboard.html">Track it in your dashboard <i data-i="arrow-right" class="i-14"></i></a></li>
+        </ol>
+      </div>
+
+      <!-- 3 -->
+      <div class="sub-sec" id="review">
+        <h3 class="h2 num-h"><span class="n">3</span>Guideline for Article Review and Publication</h3>
+        <ol class="flow">
+          <li><span class="b-m">Any member of Research Floor, from Associate Research Fellow up to President, can review an article. Every position must log in to the web portal with its own ID and password.</span><a class="lnk" href="auth.html?tab=login">Log in <i data-i="arrow-right" class="i-14"></i></a></li>
+          <li><span class="b-m">To verify an article or writing, the reviewer (Associate Research Fellow to President) must investigate it.</span></li>
+          <li><span class="b-m">At the review stage there is an <b>Investigation</b> tab. Clicking it opens the Investigation Report page:</span>
+            <div class="inv">
+              <form id="inv-form" data-success="#inv-sent">
+                <div class="row between wrap g-8"><h4 class="h3 row g-10"><span class="ibox ib-36 ib-violet"><i data-i="file-search" class="i-18"></i></span>Investigation Report</h4><span class="badge badge-subtle">Demo form</span></div>
+                <span class="lbl-m c-heading">Investigation is done by:</span>
+                <div class="form-grid">
+                  <div class="field"><label for="iv-name">Name</label><div class="control"><input id="iv-name" required autocomplete="name"></div></div>
+                  <div class="field"><label for="iv-email">Email</label><div class="control"><input id="iv-email" type="email" required autocomplete="email"></div></div>
+                  <div class="field span-2"><label for="iv-phone">Contact Number</label><div class="control"><input id="iv-phone" type="tel" required autocomplete="tel"></div></div>
+                  <div class="field span-2"><label for="iv-comments">Comments</label><div class="control textarea"><textarea id="iv-comments" rows="3" required></textarea></div></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Submit report <i data-i="send"></i></button>
+              </form>
+              <div class="sent" id="inv-sent" hidden>
+                <span class="ibox ib-40 ib-success"><i data-i="circle-check" class="i-20"></i></span>
+                <h4 class="h3">Investigation report submitted</h4>
+                <p class="b-s c-body">You can now publish the article or refer it to another person to review and publish.</p>
+                <a class="btn btn-sm btn-secondary" href="reviewer.html">Open the review desk <i data-i="arrow-right"></i></a>
+              </div>
+            </div></li>
+          <li><span class="b-m">When the investigation is done, submit the report.</span></li>
+        </ol>
+        <div class="rules">
+          <span class="lbl-m c-heading">Review and publication rules</span>
+          <ul>
+            <li><i data-i="check" class="i-14"></i><span>After the investigation report is submitted, the reviewer can publish the article or refer it to another person to review and publish.</span></li>
+            <li><i data-i="check" class="i-14"></i><span>An Associate Research Fellow can only review and investigate an article, then refer it to someone from Research Executive Associate to President to review and publish.</span></li>
+            <li><i data-i="check" class="i-14"></i><span>Anyone from Associate Research Fellow to President can refer an article to another person without doing the investigation.</span></li>
+            <li class="key"><i data-i="circle-alert" class="i-14"></i><span><b>An article must be investigated before it is published.</b></span></li>
+            <li><i data-i="check" class="i-14"></i><span>Each position from Research Executive Associate to President can publish or remove an article, and must take the liability for publishing or removing it.</span></li>
+            <li><i data-i="check" class="i-14"></i><span>Anyone from Research Executive Associate to President can refer an article to anyone for review.</span></li>
+            <li><i data-i="check" class="i-14"></i><span>The President, Head of Admin &amp; HR, and Head of Operation or Management have the power to give authority to anyone.</span></li>
+          </ul>
+        </div>
+        <div class="tbl-scroll">
+          <table class="perm">
+            <caption class="sr-only">Who can do what in article review</caption>
+            <thead><tr><th scope="col">Action</th><th scope="col">Associate Research Fellow</th><th scope="col">Research Executive Associate to President</th><th scope="col">President, Head of Admin &amp; HR, Head of Operation or Management</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Review and investigate an article</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Refer an article to another person</th><td class="yes">Yes, to Research Executive Associate or above</td><td class="yes">Yes, to anyone</td><td class="yes">Yes, to anyone</td></tr>
+              <tr><th scope="row">Publish or remove an article (after investigation)</th><td class="no">No</td><td class="yes">Yes, and takes the liability</td><td class="yes">Yes, and takes the liability</td></tr>
+              <tr><th scope="row">Give authority to anyone</th><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="sub-sec" id="other-users">
+        <h3 class="h2 num-h"><span class="n">4</span>Guideline for Other Users</h3>
+        <p class="intro-quote">This guideline covers the following user types. Role-specific details will be sent by email to each person individually when required.</p>
+
+        <fieldset class="roles">
+          <legend class="lbl-m c-heading">Choose a user type to see what it involves, then apply</legend>
+          <div class="role-grid" id="role-grid">
+            <div class="role-opt"><label><input type="radio" name="role" value="donor"><span class="l">a</span><span class="nm">Donor</span></label><a class="apply" href="donate.html">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="council-member"><span class="l">b</span><span class="nm">Member, Global Research Council</span></label><a class="apply" href="apply.html?role=council-member">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="principal-research-fellow"><span class="l">c</span><span class="nm">Principal Research Fellow</span></label><a class="apply" href="apply.html?role=principal-research-fellow">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="research-fellow"><span class="l">d</span><span class="nm">Research Fellow</span></label><a class="apply" href="apply.html?role=research-fellow">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="associate-institute"><span class="l">e</span><span class="nm">Associate Institute</span></label><a class="apply" href="directory.html#register">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="associate-organization"><span class="l">f</span><span class="nm">Associate Organization</span></label><a class="apply" href="directory.html?type=orgs#register">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="editors"><span class="l">g</span><span class="nm">Editors</span></label><a class="apply" href="apply.html?role=editors">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="global-research-ambassador"><span class="l">h</span><span class="nm">Global Research Ambassador</span></label><a class="apply" href="apply.html?role=global-research-ambassador">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="senior-research-consultant"><span class="l">i</span><span class="nm">Senior Research Consultant</span></label><a class="apply" href="apply.html?role=senior-research-consultant">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="research-executive-associate"><span class="l">j</span><span class="nm">Research Executive Associate</span></label><a class="apply" href="apply.html?role=research-executive-associate">Apply</a></div>
+            <div class="role-opt"><label><input type="radio" name="role" value="associate-research-fellow"><span class="l">k</span><span class="nm">Associate Research Fellow</span></label><a class="apply" href="apply.html?role=associate-research-fellow">Apply</a></div>
+          </div>
+        </fieldset>
+
+        <div class="role-pane">
+          <article class="role-card" id="role-card" aria-live="polite">
+            <div class="empty">
+              <span class="ibox ib-48 ib-glass"><i data-i="users" class="i-22"></i></span>
+              <span class="rc-name">Pick a user type</span>
+              <p class="b-s">Choose one of the 11 user types above to see what the role is and how you join. Every user type has its own Apply button.</p>
+            </div>
+          </article>
+          <div class="how">
+            <span class="lbl-m c-heading">How applying works</span>
+            <ol class="flow tight">
+              <li><span class="b-s">You can apply to become part of Research Floor from each segment. For example, open the <b>Principal Research Fellow</b> or <b>Research Executive Associate</b> tab and click the <b>Apply</b> button.</span></li>
+              <li><span class="b-s">A <b>Terms &amp; Conditions</b> page then opens.</span></li>
+              <li><span class="b-s">After you click <b>Agreed</b>, the application form opens.</span></li>
+              <li><span class="b-s">The applicant then receives an email:</span>
+                <div class="email sm" aria-label="Auto-generated email">
+                  <div class="em-head"><span class="row g-8"><i data-i="mail" class="i-16"></i><b>Auto-generated email</b></span><span>From: postmaster@researchfloor.com</span></div>
+                  <div class="em-body">
+                    <p>Greetings from Research Floor!</p>
+                    <p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>
+                    <p>Sincerely,<br>Admin Officer<br>Research Floor</p>
+                    <p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p>
+                  </div>
+                </div></li>
+              <li><span class="b-s">Research Floor management then decides on your involvement with the organization.</span></li>
+            </ol>
+            <a class="btn btn-primary" href="apply.html">Start an application <i data-i="arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="sub-sec" id="donor-guide">
+        <h3 class="h2 num-h"><span class="n">5</span>Guideline for the Donor</h3>
+        <ol class="flow">
+          <li><span class="b-m">First, click the <b>Donate</b> tab at the top of the web portal.</span></li>
+          <li><span class="b-m">A donation note then appears:</span>
+            <div class="legal donation">
+              <div class="row g-10"><span class="ibox ib-40" style="background:#FEF6E7;color:#B45309"><i data-i="hand-heart" class="i-20"></i></span><h4 class="h3">Donation Note</h4></div>
+              <p>Thank you very much for considering Research Floor for a donation. We will use the money you give for the development of Research Floor, so that it can contribute to the development of society. We are transparent with your money; you can ask us at any time how your donation is being used.</p>
+            </div></li>
+          <li><span class="b-m">After clicking <b>OK. Proceed</b>, the Financial Contribution page opens, where you send your message.</span></li>
+          <li><span class="b-m">After you send the message, the Research Floor team will contact you to complete the donation.</span><a class="lnk" href="donate.html">Go to Donate <i data-i="arrow-right" class="i-14"></i></a></li>
+        </ol>
+      </div>
+
+      <!-- 6 -->
+      <div class="sub-sec" id="associates">
+        <h3 class="h2 num-h"><span class="n">6</span>Guideline for the Associate Institute and Associate Organization</h3>
+        <ol class="flow">
+          <li><span class="b-m">First, submit an application.</span><span class="row wrap g-12"><a class="lnk" href="directory.html#register">Apply as an Associate Institute <i data-i="arrow-right" class="i-14"></i></a><a class="lnk" href="directory.html?type=orgs#register">Apply as an Associate Organization <i data-i="arrow-right" class="i-14"></i></a></span></li>
+          <li><span class="b-m">The applicant then receives an email:</span>
+            <div class="email" aria-label="Auto-generated email">
+              <div class="em-head"><span class="row g-8"><i data-i="mail" class="i-16"></i><b>Auto-generated email</b></span><span>From: postmaster@researchfloor.com</span></div>
+              <div class="em-body">
+                <p>Greetings from Research Floor!</p>
+                <p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>
+                <p>Sincerely,<br>Admin Officer<br>Research Floor</p>
+                <p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p>
+              </div>
+            </div></li>
+        </ol>
+      </div>
+
+      <!-- Appendix -->
+      <div class="sub-sec" id="titles">
+        <h3 class="h2 num-h"><span class="n"><i data-i="repeat" class="i-14"></i></span>Appendix: Position Title Changes</h3>
+        <p class="b-m c-muted">The following previous position titles are replaced by the new titles throughout this guideline.</p>
+        <div class="tbl-scroll">
+          <table class="perm titles">
+            <caption class="sr-only">Position title changes</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Previous position</th><th scope="col">New position</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="old">Board of Research</td><td><b>Member, Global Research Council</b></td></tr>
+              <tr><td>2</td><td class="old">Research Associate</td><td><b>Principal Research Fellow</b></td></tr>
+              <tr><td>3</td><td class="old">Research Assistant</td><td><b>Research Fellow</b></td></tr>
+              <tr><td>4</td><td class="old">Ambassador</td><td><b>Global Research Ambassador</b></td></tr>
+              <tr><td>5</td><td class="old">Adviser</td><td><b>Senior Research Consultant</b></td></tr>
+              <tr><td>6</td><td class="old">Executive Volunteer</td><td><b>Research Executive Associate</b></td></tr>
+              <tr><td>7</td><td class="old">Volunteer</td><td><b>Associate Research Fellow</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="card help-sec" id="faq" aria-labelledby="faq-h">
+      <div class="sec-title">
+        <span class="overline overline-line">FAQ</span>
+        <h2 class="d-s" id="faq-h">Frequently asked <em>questions</em></h2>
+      </div>
+      <div class="faq" id="faq-list">
+        <details open><summary>Does it cost anything to publish?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">No. In Phase 1 there is no submission, review or publication fee. Optional paid services may be added in Phase 2 (see the <a href="#policy">publication policy</a>), and review and approval never depend on payment.</div></details>
+        <details><summary>How long does peer review take?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Most papers pass the 8 review stages in 8 to 12 weeks, depending on revisions. Each stage has a time limit, and you can follow progress live in your <a href="dashboard.html">dashboard</a>.</div></details>
+        <details><summary>What is double-blind peer review?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Reviewers don’t see the authors’ names and authors don’t see the reviewers’ names. Each paper is reviewed independently by at least two subject experts.</div></details>
+        <details><summary>Will my paper get a DOI?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Yes. Every published paper gets a Research Floor publication ID and a DOI (for example 10.59876/rf.2026.1285), so it can be cited and found permanently.</div></details>
+        <details><summary>How do I get my publication or reviewer certificate?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Certificates appear in your <a href="dashboard.html">dashboard</a> once a paper is published or a review is completed. Each has a verification ID that anyone can check.</div></details>
+        <details><summary>Which file formats can I upload?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">The full paper as PDF or DOCX, up to 25 MB. Profile pictures as JPG or PNG up to 2 MB. See the <a href="#guidelines">research guidelines</a> for figures and tables.</div></details>
+        <details><summary>How is plagiarism checked?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Every submission is checked with Turnitin during the desk checks. The similarity score must be below 15%, excluding references and quotations.</div></details>
+        <details><summary>How can my institute or organization join?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Apply as a <a href="directory.html#register">Researchers Institute</a> or an <a href="directory.html?type=orgs#register">Associate Organization</a>. Listings appear in the public directory after admin approval.</div></details>
+        <details><summary>Can I donate anonymously, and will I get a receipt?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Yes to both. Choose one-time or monthly giving on the <a href="donate.html">donate page</a>, tick “Donate anonymously” if you prefer, and you’ll receive a receipt by email.</div></details>
+        <details><summary>How do I become a reviewer, fellow or council member?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Positions such as Research Fellow, Senior Research Consultant or Member, Global Research Council are assigned by the admin and council based on your work. See the <a href="#other-users">guideline for other users</a>.</div></details>
+        <details><summary>I forgot my password. What should I do?<i data-i="chevron-down" class="i-18"></i></summary><div class="ans">Use “Forgot password?” on the <a href="auth.html?tab=login">log-in page</a> and we’ll email you a reset link. Still stuck? <a href="#contact">Contact us</a>.</div></details>
+      </div>
+      <p class="faq-empty" id="faq-empty" hidden>No questions match your search. <a class="c-azure lbl-m" href="#contact">Ask us directly</a>.</p>
+    </section>
+
+    <!-- ================= GUIDELINES ================= -->
+    <section class="card help-sec" id="guidelines" aria-labelledby="gl-h">
+      <div class="row between items-end wrap g-16">
+        <div class="sec-title">
+          <span class="overline overline-line">Research guidelines</span>
+          <h2 class="d-s" id="gl-h">Before you <em>submit</em></h2>
+          <p class="b-m">These guidelines apply to all 16 subjects. Papers that don’t follow them are returned at the desk-check stage.</p>
+        </div>
+        <a class="btn btn-secondary no-print" href="assets/docs/research-guidelines.pdf" download>Download guidelines (PDF) <i data-i="download"></i></a>
+      </div>
+      <div class="stack g-10">
+        <span class="lbl-m c-heading">Required structure</span>
+        <div class="structure">
+          <span class="tag">Title</span><span class="tag">Abstract (150–300 words)</span><span class="tag">4–6 keywords</span><span class="tag">Introduction</span><span class="tag">Literature review</span>
+          <span class="tag">Methodology</span><span class="tag">Results</span><span class="tag">Discussion</span><span class="tag">Conclusion</span><span class="tag">References</span>
+        </div>
+      </div>
+      <div class="g-grid">
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="file-text" class="i-18 c-azure"></i>Formatting</h3><ul>
+          <li><i data-i="check" class="i-14"></i>A4 page, 12 pt font, 1.5 line spacing, numbered pages</li>
+          <li><i data-i="check" class="i-14"></i>4,000–8,000 words, excluding references and appendices</li>
+          <li><i data-i="check" class="i-14"></i>Numbered headings, tables and figures, each with a caption</li>
+          <li><i data-i="check" class="i-14"></i>Figures at 300 dpi or better, also uploaded as separate files</li></ul></div>
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="quote" class="i-18 c-azure"></i>References</h3><ul>
+          <li><i data-i="check" class="i-14"></i>APA style (7th edition) in the text and the reference list</li>
+          <li><i data-i="check" class="i-14"></i>Include DOIs for every source that has one</li>
+          <li><i data-i="check" class="i-14"></i>Cite datasets, software and preprints as well as papers</li>
+          <li><i data-i="check" class="i-14"></i>Self-citation only where it is genuinely relevant</li></ul></div>
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="shield-check" class="i-18 c-azure"></i>Ethics</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Original, unpublished work, not under review elsewhere</li>
+          <li><i data-i="check" class="i-14"></i>Ethics approval and informed consent for human or animal studies</li>
+          <li><i data-i="check" class="i-14"></i>Declare conflicts of interest and all funding sources</li>
+          <li><i data-i="check" class="i-14"></i>State how data can be accessed, or why it can’t be shared</li></ul></div>
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="file-search" class="i-18 c-azure"></i>Plagiarism &amp; similarity</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Turnitin check on every submission at the desk-check stage</li>
+          <li><i data-i="check" class="i-14"></i>Similarity must be below 15%, excluding references and quotations</li>
+          <li><i data-i="check" class="i-14"></i>Disclose any reuse of your own earlier text or figures</li>
+          <li><i data-i="check" class="i-14"></i>AI-assisted writing must be declared in the methods</li></ul></div>
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="upload" class="i-18 c-azure"></i>Files to upload</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Anonymised full paper as PDF or DOCX, up to 25 MB</li>
+          <li><i data-i="check" class="i-14"></i>Title page with authors, affiliations and ORCID iDs (kept from reviewers)</li>
+          <li><i data-i="check" class="i-14"></i>Supplementary files and datasets, if any</li>
+          <li><i data-i="check" class="i-14"></i>Signed copyright agreement and declarations</li></ul></div>
+        <div class="g-box"><h3 class="h4 row g-8"><i data-i="users" class="i-18 c-azure"></i>Authorship</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Everyone listed contributed substantially and approved the final text</li>
+          <li><i data-i="check" class="i-14"></i>One corresponding author handles all communication</li>
+          <li><i data-i="check" class="i-14"></i>Author order can’t change after acceptance without consent of all</li>
+          <li><i data-i="check" class="i-14"></i>Acknowledge contributors who don’t meet authorship criteria</li></ul></div>
+      </div>
+      <div class="row wrap g-12 no-print"><a class="btn btn-primary" href="submit.html">Start a submission <i data-i="arrow-right"></i></a><a class="btn btn-secondary" href="subject-economics.html">See a subject page</a></div>
+    </section>
+
+    <!-- ================= POLICY ================= -->
+    <section class="card help-sec" id="policy" aria-labelledby="pol-h">
+      <div class="sec-title">
+        <span class="overline overline-line">Publication policy</span>
+        <h2 class="d-s" id="pol-h">How we <em>publish</em></h2>
+      </div>
+      <div class="pol">
+        <div><h3 class="h4"><i data-i="workflow" class="i-18 c-azure"></i>Peer review</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Every paper passes 8 stages: submission, desk checks, initial screening, editorial assessment, peer review, advanced review, final approval and publication.</li>
+          <li><i data-i="check" class="i-14"></i>Double-blind review by at least two independent subject experts; reviewers declare conflicts of interest.</li>
+          <li><i data-i="check" class="i-14"></i>Final approval is signed digitally by the approving editor and recorded on the paper.</li></ul></div>
+        <div><h3 class="h4"><i data-i="lock" class="i-18 c-azure"></i>Open access</h3><ul>
+          <li><i data-i="check" class="i-14"></i>All papers are free to read, download and share, with no subscription or login.</li>
+          <li><i data-i="check" class="i-14"></i>Each paper gets a publication ID and a DOI for permanent citation.</li></ul></div>
+        <div><h3 class="h4"><i data-i="scroll-text" class="i-18 c-azure"></i>Copyright &amp; licence</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Authors keep copyright and publish under the CC BY 4.0 licence.</li>
+          <li><i data-i="check" class="i-14"></i>Others may reuse the work with proper credit to the authors and Research Floor.</li></ul></div>
+        <div><h3 class="h4"><i data-i="pencil" class="i-18 c-azure"></i>Corrections &amp; retractions</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Errors found after publication are fixed through a linked correction notice.</li>
+          <li><i data-i="check" class="i-14"></i>Papers with serious misconduct are retracted; the retraction notice stays public.</li></ul></div>
+        <div><h3 class="h4"><i data-i="banknote" class="i-18 c-azure"></i>Fees</h3>
+          <div class="fee-row">
+            <div class="fee now"><span class="badge badge-teal" style="align-self:flex-start">Phase 1 · now</span><span class="h4">Free to publish</span><span class="b-s c-muted">No submission, review or publication fee.</span></div>
+            <div class="fee"><span class="badge badge-subtle" style="align-self:flex-start">Phase 2 · later, optional</span><span class="h4">Optional services</span><span class="b-s c-muted">Publication processing, premium editorial service, certificate processing and special publication services.</span></div>
+          </div>
+          <p class="b-s c-muted" style="margin-top:12px">Review, acceptance and approval stay independent of payment. Phase 2 services only apply after academic approval or as optional extras.</p></div>
+        <div><h3 class="h4"><i data-i="shield" class="i-18 c-azure"></i>Data &amp; privacy</h3><ul>
+          <li><i data-i="check" class="i-14"></i>Personal data is used only to run the platform and is never sold.</li>
+          <li><i data-i="check" class="i-14"></i>Reviewer identities and confidential manuscripts are never published.</li>
+          <li><i data-i="check" class="i-14"></i>You can export or delete your account data at any time from account settings.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="card help-sec" id="contact" aria-labelledby="ct-h">
+      <div class="sec-title">
+        <span class="overline overline-line">Contact us</span>
+        <h2 class="d-s" id="ct-h">Still need <em>help</em>?</h2>
+        <p class="b-m">Send us a message and the right team will reply, usually within 2 working days.</p>
+      </div>
+      <div class="contact">
+        <div>
+          <form class="form-grid" id="contact-form" data-success="#contact-sent">
+            <div class="field"><label for="ct-name">Full name</label><div class="control"><input id="ct-name" required autocomplete="name" placeholder="Your full name"></div></div>
+            <div class="field"><label for="ct-email">Email</label><div class="control"><input id="ct-email" type="email" required autocomplete="email" placeholder="you@example.org"></div></div>
+            <div class="field span-2"><label for="ct-topic">Topic</label><div class="control"><select id="ct-topic" required>
+              <option value="">Choose a topic</option><option>General question</option><option>Submissions &amp; publishing</option><option>Peer review</option>
+              <option>Donations &amp; receipts</option><option>Institutes &amp; organizations</option><option>Account &amp; technical support</option><option>Message for a council member</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            <div class="field span-2"><label for="ct-msg">Message</label><div class="control textarea"><textarea id="ct-msg" rows="5" required placeholder="How can we help?"></textarea></div></div>
+            <button class="btn btn-primary span-2" type="submit">Send message <i data-i="send"></i></button>
+          </form>
+          <div class="sent" id="contact-sent" hidden>
+            <span class="ibox ib-40 ib-success"><i data-i="circle-check" class="i-20"></i></span>
+            <h3 class="h3">Message sent</h3>
+            <p class="b-s c-body">Thank you. We’ve received your message and will reply by email, usually within 2 working days.</p>
+            <a class="btn btn-sm btn-secondary" href="index.html">Back to the homepage</a>
+          </div>
+        </div>
+        <aside class="c-side on-dark">
+          <span class="h4 c-white">Research Floor</span>
+          <div class="item"><span class="ibox ib-36 ib-glass"><i data-i="mail" class="i-18"></i></span><div class="stack g-2"><span class="b-xs">Email</span><a class="lbl-m" href="mailto:info@researchfloor.com">info@researchfloor.com</a></div></div>
+          <div class="item"><span class="ibox ib-36 ib-glass"><i data-i="map-pin" class="i-18"></i></span><div class="stack g-2"><span class="b-xs">Office</span><span class="lbl-m c-white">Dhaka, Bangladesh</span><span class="b-xs">Sunday to Thursday, 9:00–17:00 (GMT+6)</span></div></div>
+          <div class="item"><span class="ibox ib-36 ib-glass"><i data-i="heart" class="i-18"></i></span><div class="stack g-2"><span class="b-xs">Support our work</span><a class="lbl-m" href="donate.html">Make a donation</a></div></div>
+          <div class="item"><span class="ibox ib-36 ib-glass"><i data-i="building-2" class="i-18"></i></span><div class="stack g-2"><span class="b-xs">Partners</span><a class="lbl-m" href="directory.html">Researchers Institute directory</a></div></div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ic = window.RFicon || function () { return ''; };
+  var q = new URLSearchParams(location.search);
+  if (q.get('print') === 'guidelines') document.body.classList.add('print-guidelines');
+
+  /* ---------- 4. Guideline for Other Users: pick a type, then apply ---------- */
+  var ROLES = {
+    'donor': { l: 'a', name: 'Donor', icon: 'hand-heart', apply: 'donate.html', applyLabel: 'Apply as a donor',
+      what: 'Individuals and organizations who support Research Floor financially, for the development of Research Floor and of society.',
+      how: 'Click Donate, read the donation note, then send your message on the Financial Contribution page. The Research Floor team contacts you to complete the donation.' },
+    'council-member': { l: 'b', name: 'Member, Global Research Council', was: 'Board of Research', icon: 'crown', apply: 'apply.html?role=council-member',
+      what: 'Senior scholars who guide Research Floor’s research direction, standards and publication decisions.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'principal-research-fellow': { l: 'c', name: 'Principal Research Fellow', was: 'Research Associate', icon: 'graduation-cap', apply: 'apply.html?role=principal-research-fellow',
+      what: 'Lead researchers who run research programs, mentor fellows and can review, publish or remove articles.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'research-fellow': { l: 'd', name: 'Research Fellow', was: 'Research Assistant', icon: 'microscope', apply: 'apply.html?role=research-fellow',
+      what: 'Active researchers who publish on the platform and review, investigate, publish or refer articles.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'associate-institute': { l: 'e', name: 'Associate Institute', icon: 'building-2', apply: 'directory.html#register', applyLabel: 'Apply as an institute',
+      what: 'Universities and research institutions that partner with Research Floor.',
+      how: 'Submit the institute application. You receive a confirmation email, and the listing appears in the directory after approval.' },
+    'associate-organization': { l: 'f', name: 'Associate Organization', icon: 'handshake', apply: 'directory.html?type=orgs#register', applyLabel: 'Apply as an organization',
+      what: 'NGOs, companies and public bodies that partner on research programs, CSR and social awareness.',
+      how: 'Submit the organization application. You receive a confirmation email, and the listing appears in the directory after approval.' },
+    'editors': { l: 'g', name: 'Editors', icon: 'pen-line', apply: 'apply.html?role=editors',
+      what: 'Subject editors who manage the review of articles in one or more of the 16 subjects.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'global-research-ambassador': { l: 'h', name: 'Global Research Ambassador', was: 'Ambassador', icon: 'globe', apply: 'apply.html?role=global-research-ambassador',
+      what: 'Representatives who grow the Research Floor network in their country or region and host local events.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'senior-research-consultant': { l: 'i', name: 'Senior Research Consultant', was: 'Adviser', icon: 'clipboard-check', apply: 'apply.html?role=senior-research-consultant',
+      what: 'Experienced reviewers who assess research quality and methodology, and can publish, remove or refer articles.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'research-executive-associate': { l: 'j', name: 'Research Executive Associate', was: 'Executive Volunteer', icon: 'list-checks', apply: 'apply.html?role=research-executive-associate',
+      what: 'Members who review and investigate articles and can publish or remove them, taking the liability for that decision.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' },
+    'associate-research-fellow': { l: 'k', name: 'Associate Research Fellow', was: 'Volunteer', icon: 'sprout', apply: 'apply.html?role=associate-research-fellow',
+      what: 'Members who review and investigate articles, then refer them to a Research Executive Associate or above to publish.',
+      how: 'Apply from this segment, agree to the Terms & Conditions and complete the application form. Research Floor management decides on your involvement.' }
+  };
+  var grid = document.getElementById('role-grid'), card = document.getElementById('role-card');
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render(key) {
+    var r = ROLES[key]; if (!r) return;
+    card.innerHTML =
+      '<div class="row between items-start g-12"><span class="ibox ib-48 ib-glass">' + ic(r.icon, 'i-22') + '</span><span class="badge badge-glass">User type (' + r.l + ')</span></div>' +
+      '<div class="stack g-4"><span class="rc-name">' + esc(r.name) + '</span>' + (r.was ? '<span class="b-xs">Previously “' + esc(r.was) + '”</span>' : '') + '</div>' +
+      '<dl><div><dt>Who it is</dt><dd>' + esc(r.what) + '</dd></div><div><dt>How to join</dt><dd>' + esc(r.how) + '</dd></div></dl>' +
+      '<a class="btn btn-ondark" href="' + r.apply + '" style="align-self:flex-start">' + esc(r.applyLabel || 'Apply as ' + r.name) + ' ' + ic('arrow-right') + '</a>';
+  }
+  function choose(key) {
+    if (!ROLES[key]) return;
+    var radio = grid.querySelector('input[value="' + key + '"]'); if (radio) radio.checked = true;
+    render(key);
+  }
+  grid.addEventListener('change', function (e) { if (e.target.name === 'role') choose(e.target.value); });
+
+  // deep link: help.html?role=donor#other-users
+  var start = q.get('role');
+  if (start && ROLES[start]) {
+    choose(start);
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () { document.getElementById('other-users').scrollIntoView({ block: 'start' }); }, 0);
+    });
+  }
+
+  /* ---------- FAQ search ---------- */
+  var faqQ = document.getElementById('faq-q'), items = document.querySelectorAll('#faq-list details'), none = document.getElementById('faq-empty');
+  function filter() {
+    var t = faqQ.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (d) { var hit = !t || d.textContent.toLowerCase().indexOf(t) > -1; d.hidden = !hit; if (hit) shown++; if (t && hit) d.open = true; });
+    none.hidden = shown > 0;
+  }
+  faqQ.addEventListener('input', filter);
+  document.getElementById('help-search').addEventListener('submit', function (e) {
+    e.preventDefault(); filter(); document.getElementById('faq').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- On-this-page highlight ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc [data-spy]'));
+  if ('IntersectionObserver' in window) {
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) current = en.target.id; });
+      if (current) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-spy') === current); });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    links.forEach(function (a) { var s = document.getElementById(a.getAttribute('data-spy')); if (s) io.observe(s); });
+  }
+})();
+</script>
+<script>
+  // help.html?to=Prof.%20Mohammad%20Musa#contact (from a council member's profile): the Admin Officer forwards the message
+  (function () {
+    var to = new URLSearchParams(location.search).get('to');
+    if (!to) return;
+    var t = document.getElementById('ct-topic'), m = document.getElementById('ct-msg');
+    if (t) t.value = 'Message for a council member';
+    if (m) { m.placeholder = 'Your message for ' + to + '. The Admin Officer will forward it.'; m.value = 'Dear ' + to + ',\n\n'; }
+  })();
+</script>
+</body>
+</html>

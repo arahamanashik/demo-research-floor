@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User management — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .app > div { min-width: 0; }
+  .tbl-wrap { overflow-x: auto; }
+  .users td { white-space: nowrap; }
+  .users .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .users .who .avatar { width: 34px; height: 34px; font-size: 12px; }
+  .users .who .em { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .users .chip { padding: 2px 8px; font-size: 12px; line-height: 16px; }
+  .users .chip.rv { background: var(--azure-50); color: var(--azure-600); }
+  .users .chip.ed { background: var(--violet-50); color: var(--violet); }
+  .users .chip.st { background: var(--amber-50); color: var(--amber-600); }
+  .users .who .em { max-width: 220px; }
+  .mfa { display: inline-flex; align-items: center; gap: 4px; font: 500 12px/16px var(--sans); }
+  .mfa.on { color: var(--success); } .mfa.off { color: var(--muted); }
+  .seg .n { margin-left: 6px; font-size: 12px; color: var(--muted); }
+  .seg .on .n { color: var(--azure-600); }
+  .review-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .review-grid > div { padding: 24px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .review-grid > div:first-child { border-left: 0; }
+  .vcheck { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .vcheck .ibox { width: 28px; height: 28px; border-radius: 50%; }
+  .vcheck .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .vcheck .txt b { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .vcheck .txt span { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .vcheck.todo { border-color: rgba(194, 65, 12, .35); background: var(--warning-50); }
+  .src { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .dialog .form-grid { gap: 14px; }
+  @media (max-width: 1320px) { .review-grid { grid-template-columns: 1fr 1fr; } .review-grid > div:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--border); } }
+  @media (max-width: 760px) { .review-grid { grid-template-columns: 1fr; } .review-grid > div { border-left: 0; border-top: 1px solid var(--border); padding: 20px 16px; } .review-grid > div:first-child { border-top: 0; } .seg { overflow-x: auto; max-width: 100%; } }
+  .seg .seg-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); font: 500 14px/20px var(--sans); color: var(--body); }
+  .seg .seg-link:hover { color: var(--heading); }
+  #role-apps { scroll-margin-top: 88px; }
+  .nowrap { flex-wrap: nowrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="admin-sidebar" data-active="users"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search users by name, email or ORCID…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>People &amp; access</span><i data-i="chevron-right"></i><span>Users</span></nav>
+          <h1 class="d-s">User <em>management</em></h1>
+          <p class="b-m c-muted">12,480 researchers, reviewers and staff · 23 accounts awaiting verification</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary" type="button" data-export-csv="table.users" data-filename="users-pending.csv">Export CSV <i data-i="download"></i></button>
+          <button class="btn btn-sm btn-primary" data-modal-open="invite">Invite user <i data-i="user-plus"></i></button>
+        </div>
+      </div>
+
+      <div class="seg" data-seg role="tablist" aria-label="User views" style="align-self:flex-start">
+        <button>All<span class="n">12,480</span></button><button class="on">Pending verification<span class="n">23</span></button><button>Reviewers &amp; editors<span class="n">342</span></button><button>Suspended<span class="n">9</span></button><a href="#role-apps" class="seg-link">Role applications<span class="n">5</span></a>
+      </div>
+
+      <section class="panel clip" aria-label="Users">
+        <div class="filterbar">
+          <label class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search name, email, institution or ORCID iD" aria-label="Search users"></label>
+          <div class="control sm"><select aria-label="Role"><option>All roles</option><option>Author</option><option>Peer reviewer</option><option>Editor</option><option>Staff</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Designation"><option>All designations</option><option>Associate Research Fellow</option><option>Research Executive Associate</option><option>Senior Research Consultant</option><option>Research Fellow</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Country"><option>All countries</option><option>Bangladesh</option><option>India</option><option>Nigeria</option><option>United Kingdom</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Status"><option>Any status</option><option>Active</option><option selected>Pending</option><option>Suspended</option></select><i data-i="chevron-down" class="i-16"></i></div>
+        </div>
+        <div class="bulkbar"><span>2 selected</span><button type="button" data-toast="2 accounts verified">Verify</button><button type="button" data-toast="Role assigned to 2 users">Assign role</button><button type="button" data-toast="2 accounts suspended">Suspend</button><button style="margin-left:auto;background:none;color:var(--on-dark-muted)">Clear</button></div>
+        <div class="tbl-wrap">
+          <table class="table compact users">
+            <thead><tr><th style="width:40px"><input type="checkbox" aria-label="Select all"></th><th>User</th><th>Designation &amp; roles</th><th>Subject · Country</th><th>Status</th><th>Joined</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr class="sel"><td><input type="checkbox" checked aria-label="Select Md. Arif Chowdhury"></td><td><div class="who"><span class="avatar">AC</span><div class="stack"><span class="lbl-m c-heading">Md. Arif Chowdhury</span><span class="b-xs c-muted em">arif.chowdhury@eastdelta.edu</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Lecturer <span class="c-muted">· self-declared</span></span><div class="row g-4"><span class="chip">Author</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Agriculture</span><span class="b-xs c-muted">Bangladesh</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-pending">Pending</span><span class="mfa off"><i data-i="shield" class="i-14"></i>Off</span></div></td><td class="b-s c-muted">6 Dec 2026</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" checked aria-label="Select Lucas Moreau"></td><td><div class="who"><span class="avatar">LM</span><div class="stack"><span class="lbl-m c-heading">Lucas Moreau</span><span class="b-xs c-muted em">l.moreau@meridian.ac.uk</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Researcher</span><div class="row g-4"><span class="chip">Author</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Tourism</span><span class="b-xs c-muted">France</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-pending">Pending</span><span class="mfa off"><i data-i="shield" class="i-14"></i>Off</span></div></td><td class="b-s c-muted">5 Dec 2026</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Farhana Akter"></td><td><div class="who"><span class="avatar">FA</span><div class="stack"><span class="lbl-m c-heading">Farhana Akter</span><span class="b-xs c-muted em">farhana.akter@rf-mail.org</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Researcher</span><div class="row g-4"><span class="chip">Author</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Psychology</span><span class="b-xs c-muted">Bangladesh</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-pending">Pending</span><span class="mfa off"><i data-i="shield" class="i-14"></i>Off</span></div></td><td class="b-s c-muted">5 Dec 2026</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Dr. Sarah Kim"></td><td><div class="who"><span class="avatar">SK</span><div class="stack"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted em">sarah.kim@northbridge.edu</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Research Fellow</span><div class="row g-4"><span class="chip">Author</span><span class="chip rv">Reviewer</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Economics</span><span class="b-xs c-muted">South Korea</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-active">Active</span><span class="mfa on"><i data-i="shield-check" class="i-14"></i>On</span></div></td><td class="b-s c-muted">Mar 2024</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Dr. Amina Yusuf"></td><td><div class="who"><span class="avatar">AY</span><div class="stack"><span class="lbl-m c-heading">Dr. Amina Yusuf</span><span class="b-xs c-muted em">amina.yusuf@lagos-ri.org</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Senior Research Consultant</span><div class="row g-4"><span class="chip rv">Reviewer</span><span class="chip ed">Editor</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Medical Science</span><span class="b-xs c-muted">Nigeria</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-active">Active</span><span class="mfa on"><i data-i="shield-check" class="i-14"></i>On</span></div></td><td class="b-s c-muted">Jan 2023</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Dr. Elena Petrova"></td><td><div class="who"><span class="avatar">EP</span><div class="stack"><span class="lbl-m c-heading">Dr. Elena Petrova</span><span class="b-xs c-muted em">e.petrova@sofia-chem.eu</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Principal Research Fellow</span><div class="row g-4"><span class="chip rv">Reviewer</span><span class="chip ed">Final approver</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Chemistry</span><span class="b-xs c-muted">Bulgaria</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-active">Active</span><span class="mfa on"><i data-i="shield-check" class="i-14"></i>On</span></div></td><td class="b-s c-muted">Jun 2023</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Priya Raman"></td><td><div class="who"><span class="avatar">PR</span><div class="stack"><span class="lbl-m c-heading">Priya Raman</span><span class="b-xs c-muted em">priya.raman@deccan-it.in</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Research Executive Associate</span><div class="row g-4"><span class="chip rv">Reviewer</span></div></div></td><td><div class="stack"><span class="b-s c-heading">ICT</span><span class="b-xs c-muted">India</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-active">Active</span><span class="mfa on"><i data-i="shield-check" class="i-14"></i>On</span></div></td><td class="b-s c-muted">Feb 2025</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Nadia Islam"></td><td><div class="who"><span class="avatar">NI</span><div class="stack"><span class="lbl-m c-heading">Nadia Islam</span><span class="b-xs c-muted em">nadia.islam@researchfloor.com</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Staff</span><div class="row g-4"><span class="chip st">Content Editor</span></div></div></td><td><div class="stack"><span class="b-s c-heading">—</span><span class="b-xs c-muted">Bangladesh</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-active">Active</span><span class="mfa on"><i data-i="shield-check" class="i-14"></i>On</span></div></td><td class="b-s c-muted">Aug 2022</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+              <tr><td><input type="checkbox" aria-label="Select Omar Haddad"></td><td><div class="who"><span class="avatar">OH</span><div class="stack"><span class="lbl-m c-heading">Omar Haddad</span><span class="b-xs c-muted em">omar.haddad@levant-bs.edu</span></div></div></td><td><div class="stack g-4"><span class="b-s c-heading">Researcher</span><div class="row g-4"><span class="chip">Author</span></div></div></td><td><div class="stack"><span class="b-s c-heading">Business Studies</span><span class="b-xs c-muted">Jordan</span></div></td><td><div class="stack g-4" style="align-items:flex-start"><span class="status st-suspended">Suspended</span><span class="mfa off"><i data-i="shield" class="i-14"></i>Off</span></div></td><td class="b-s c-muted">Sep 2024</td><td><div class="row-actions"><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><span class="b-s c-muted">Showing 1–9 of 23 pending accounts</span><nav class="pager" aria-label="Pagination"><a href="?page=prev" aria-label="Previous page"><span style="display:grid;transform:rotate(180deg)"><i data-i="chevron-right" class="i-16"></i></span></a><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=next" aria-label="Next page"><i data-i="chevron-right" class="i-16"></i></a></nav></div>
+      </section>
+
+      <section class="panel clip" id="role-apps" aria-labelledby="ra-h">
+        <div class="panel-head"><div class="stack"><h2 class="h4" id="ra-h">Role applications</h2><span class="sub">From the public Apply page · applicants agreed to the Terms &amp; Conditions · Research Floor management decides each involvement</span></div><span class="status st-pending">5 awaiting decision</span></div>
+        <div class="tbl-wrap"><table class="table compact" id="ra-table">
+          <thead><tr><th>Applicant</th><th>Applied as</th><th>Submitted</th><th>Terms</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody><tr><td><div class="who"><span class="avatar">NS</span><div class="stack"><span class="lbl-m c-heading">Nadia Sultana</span><span class="b-xs c-muted em">nadia.s@delta-uni.example</span></div></div></td><td><span class="b-s c-heading">Principal Research Fellow</span></td><td class="b-s c-muted">7 Dec 2026</td><td><span class="row g-6 b-xs c-success"><i data-i="circle-check" class="i-14"></i>Agreed</span></td><td><span class="status st-pending">Awaiting decision</span></td><td><div class="row g-6 nowrap"><button class="btn btn-sm btn-primary" type="button" data-app-ok>Approve</button><button class="btn btn-sm btn-ghost" type="button" data-app-no>Decline</button><button class="btn btn-sm btn-secondary" type="button" data-toast="Role-specific guideline for Principal Research Fellow emailed to Nadia Sultana">Email role guideline <i data-i="mail"></i></button></div></td></tr><tr><td><div class="who"><span class="avatar">JW</span><div class="stack"><span class="lbl-m c-heading">James Whitfield</span><span class="b-xs c-muted em">j.whitfield@meridian.example</span></div></div></td><td><span class="b-s c-heading">Editors</span></td><td class="b-s c-muted">6 Dec 2026</td><td><span class="row g-6 b-xs c-success"><i data-i="circle-check" class="i-14"></i>Agreed</span></td><td><span class="status st-pending">Awaiting decision</span></td><td><div class="row g-6 nowrap"><button class="btn btn-sm btn-primary" type="button" data-app-ok>Approve</button><button class="btn btn-sm btn-ghost" type="button" data-app-no>Decline</button><button class="btn btn-sm btn-secondary" type="button" data-toast="Role-specific guideline for Editors emailed to James Whitfield">Email role guideline <i data-i="mail"></i></button></div></td></tr><tr><td><div class="who"><span class="avatar">KA</span><div class="stack"><span class="lbl-m c-heading">Kofi Asante</span><span class="b-xs c-muted em">k.asante@volta-ai.example</span></div></div></td><td><span class="b-s c-heading">Research Executive Associate</span></td><td class="b-s c-muted">5 Dec 2026</td><td><span class="row g-6 b-xs c-success"><i data-i="circle-check" class="i-14"></i>Agreed</span></td><td><span class="status st-pending">Awaiting decision</span></td><td><div class="row g-6 nowrap"><button class="btn btn-sm btn-primary" type="button" data-app-ok>Approve</button><button class="btn btn-sm btn-ghost" type="button" data-app-no>Decline</button><button class="btn btn-sm btn-secondary" type="button" data-toast="Role-specific guideline for Research Executive Associate emailed to Kofi Asante">Email role guideline <i data-i="mail"></i></button></div></td></tr><tr><td><div class="who"><span class="avatar">LM</span><div class="stack"><span class="lbl-m c-heading">Dr. Layla Mansour</span><span class="b-xs c-muted em">l.mansour@gsm.example</span></div></div></td><td><span class="b-s c-heading">Global Research Ambassador</span></td><td class="b-s c-muted">4 Dec 2026</td><td><span class="row g-6 b-xs c-success"><i data-i="circle-check" class="i-14"></i>Agreed</span></td><td><span class="status st-pending">Awaiting decision</span></td><td><div class="row g-6 nowrap"><button class="btn btn-sm btn-primary" type="button" data-app-ok>Approve</button><button class="btn btn-sm btn-ghost" type="button" data-app-no>Decline</button><button class="btn btn-sm btn-secondary" type="button" data-toast="Role-specific guideline for Global Research Ambassador emailed to Dr. Layla Mansour">Email role guideline <i data-i="mail"></i></button></div></td></tr><tr><td><div class="who"><span class="avatar">TF</span><div class="stack"><span class="lbl-m c-heading">Tharushi Fernando</span><span class="b-xs c-muted em">t.fernando@cse.example</span></div></div></td><td><span class="b-s c-heading">Associate Research Fellow</span></td><td class="b-s c-muted">2 Dec 2026</td><td><span class="row g-6 b-xs c-success"><i data-i="circle-check" class="i-14"></i>Agreed</span></td><td><span class="status st-pending">Awaiting decision</span></td><td><div class="row g-6 nowrap"><button class="btn btn-sm btn-primary" type="button" data-app-ok>Approve</button><button class="btn btn-sm btn-ghost" type="button" data-app-no>Decline</button><button class="btn btn-sm btn-secondary" type="button" data-toast="Role-specific guideline for Associate Research Fellow emailed to Tharushi Fernando">Email role guideline <i data-i="mail"></i></button></div></td></tr></tbody>
+        </table></div>
+        <div class="panel-foot"><span class="b-xs c-muted">Applicants received the auto-generated “Thank you very much for applying at Research Floor…” email. Role-specific details are emailed to each person individually when required.</span><a class="btn btn-sm btn-ghost" href="admin-settings.html?tab=email">Edit email templates <i data-i="arrow-right"></i></a></div>
+      </section>
+
+      <section class="panel clip" aria-labelledby="rev-h">
+        <div class="panel-head">
+          <div class="row g-14"><span class="avatar av-l">AC</span><div class="stack g-2"><div class="row g-10 wrap"><h2 class="h3" id="rev-h">Md. Arif Chowdhury</h2><span class="status st-pending">Pending verification</span></div><span class="src"><i data-i="clock" class="i-14"></i>Registered 6 Dec 2026, 21:14 · signed up with Google · ID RF-USR-12481</span></div></div>
+          <div class="row-actions"><a href="profile.html" aria-label="Open public profile"><i data-i="external-link" class="i-18"></i></a><button aria-label="More actions"><i data-i="ellipsis" class="i-18"></i></button></div>
+        </div>
+        <div class="review-grid">
+          <div>
+            <h3 class="h5">Profile</h3>
+            <dl class="kv" style="grid-template-columns:96px minmax(0,1fr);font-size:13px;line-height:18px">
+              <dt>Email</dt><dd>arif.chowdhury@eastdelta.edu</dd>
+              <dt>Phone</dt><dd>+880 18XX-XXX214</dd>
+              <dt>Country</dt><dd>Bangladesh</dd>
+              <dt>Institution</dt><dd>East Delta University, Chattogram</dd>
+              <dt>Designation</dt><dd>Lecturer</dd>
+              <dt>Qualification</dt><dd>Masters (MS in Agronomy)</dd>
+              <dt>Area of research</dt><dd>Agriculture</dd>
+              <dt>ORCID iD</dt><dd><a class="c-azure" href="https://orcid.org/0000-0002-1825-0097" target="_blank" rel="noopener">0000-0002-1825-0097</a></dd>
+            </dl>
+          </div>
+          <div>
+            <div class="row between"><h3 class="h5">Verification checklist</h3><span class="lbl-s c-muted">4 of 5 done</span></div>
+            <div class="stack g-8">
+              <div class="vcheck"><span class="ibox ib-success"><i data-i="mail-check" class="i-14"></i></span><div class="txt"><b>Email verified</b><span>Confirmed 6 Dec, 21:20</span></div></div>
+              <div class="vcheck"><span class="ibox ib-success"><i data-i="link-2" class="i-14"></i></span><div class="txt"><b>ORCID linked</b><span>Name and affiliation match</span></div></div>
+              <div class="vcheck"><span class="ibox ib-success"><i data-i="users" class="i-14"></i></span><div class="txt"><b>Duplicate account check</b><span>No matching email, phone or ORCID</span></div></div>
+              <div class="vcheck"><span class="ibox ib-success"><i data-i="image" class="i-14"></i></span><div class="txt"><b>Profile photo</b><span>Uploaded · square JPG</span></div></div>
+              <div class="vcheck todo" style="align-items:flex-start"><span class="ibox ib-warning" style="background:#fff"><i data-i="building-2" class="i-14"></i></span><div class="txt"><b>Institution check</b><span>Confirm affiliation with East Delta University</span><div class="row g-8" style="margin-top:10px"><button class="btn btn-sm btn-secondary" type="button" data-toast="Institution check marked as verified">Mark verified</button><button class="btn btn-sm btn-ghost" type="button" data-toast="Verification request emailed to the institution">Email institution</button></div></div></div>
+            </div>
+          </div>
+          <div>
+            <h3 class="h5">Access &amp; designation</h3>
+            <div class="field"><label for="u-desig">Designation</label><div class="control sm"><select id="u-desig"><option>Associate Research Fellow</option><option>Research Executive Associate</option><option>Senior Research Consultant</option><option>Researcher (no designation)</option></select><i data-i="chevron-down" class="i-16"></i></div><span class="helper">Requested by the user: Associate Research Fellow</span></div>
+            <div class="field"><label for="u-role">Role</label><div class="control sm"><select id="u-role"><option>Researcher</option><option>Associate Research Fellow</option><option>Research Executive Associate</option></select><i data-i="chevron-down" class="i-16"></i></div><span class="helper">Permissions come from the role · <a class="c-azure" href="admin-roles.html">Roles &amp; Permissions</a></span></div>
+            <div class="field"><span class="label">Reviewer subjects</span><div class="chips-control"><span class="chip">Agriculture <i data-i="x"></i></span><span class="chip">Statistics <i data-i="x"></i></span><input placeholder="Add subject…" aria-label="Add reviewer subject"></div></div>
+            <div class="setting"><div class="txt"><b>Allow as peer reviewer</b><span>Can be assigned papers in the subjects above</span></div><label class="switch"><input type="checkbox" checked aria-label="Allow as peer reviewer"><span></span></label></div>
+            <div class="setting"><div class="txt"><b>Require two-factor sign-in</b><span>Mandatory for reviewers and editors</span></div><label class="switch"><input type="checkbox" checked aria-label="Require two-factor sign-in"><span></span></label></div>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <div class="row g-8 wrap"><button class="btn btn-sm btn-secondary" type="button" data-toast="Password reset link sent">Send password reset <i data-i="mail"></i></button><button class="btn btn-sm btn-secondary" type="button" data-role-guideline>Email role guideline <i data-i="mail"></i></button><button class="btn btn-sm btn-warning-outline" type="button" data-toast="Account suspended">Suspend</button></div>
+          <div class="row g-8 wrap"><button class="btn btn-sm btn-ghost" type="button" data-toast="Registration rejected — the user has been emailed">Reject registration</button><button class="btn btn-sm btn-primary" type="button" data-toast="Account approved — welcome email sent">Approve account <i data-i="check"></i></button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="invite" role="dialog" aria-modal="true" aria-labelledby="inv-h">
+  <div class="dialog">
+    <div class="row between items-start"><div class="stack g-4"><h2 class="h3" id="inv-h">Invite a user</h2><span class="b-s c-muted">They’ll get an email to set a password and complete their profile.</span></div><button class="icon-btn" data-modal-close aria-label="Close"><i data-i="x" class="i-18"></i></button></div>
+    <form class="form-grid" onsubmit="return false">
+      <div class="field span-2"><label for="i-name">Full name</label><div class="control sm"><input id="i-name" placeholder="e.g. Dr. Rina Das"></div></div>
+      <div class="field span-2"><label for="i-email">Email address</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="i-email" type="email" placeholder="name@institution.edu"></div></div>
+      <div class="field"><label for="i-role">Role</label><div class="control sm"><select id="i-role"><option>Researcher</option><option>Peer reviewer</option><option>Content Editor (staff)</option><option>Super Admin</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+      <div class="field"><label for="i-desig">Designation</label><div class="control sm"><select id="i-desig"><option>None</option><option>Associate Research Fellow</option><option>Research Executive Associate</option><option>Senior Research Consultant</option><option>Global Research Ambassador</option><option>Research Fellow</option><option>Principal Research Fellow</option><option>Member, Global Research Council</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+      <label class="check span-2"><input type="checkbox" checked>Send the invitation email now</label>
+      <div class="row g-8 span-2" style="justify-content:flex-end"><button class="btn btn-sm btn-secondary" type="button" data-modal-close>Cancel</button><button class="btn btn-sm btn-primary" type="submit">Send invite <i data-i="send"></i></button></div>
+    </form>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // role applications: management decides involvement; "Email role guideline" in the review panel uses the chosen designation
+  document.addEventListener('click', function (e) {
+    var ok = e.target.closest('[data-app-ok]'), no = e.target.closest('[data-app-no]'), g = e.target.closest('[data-role-guideline]');
+    if (ok || no) {
+      var tr = (ok || no).closest('tr'), name = tr.querySelector('.lbl-m').textContent, st = tr.querySelector('.status');
+      st.className = 'status ' + (ok ? 'st-active' : 'st-suspended'); st.textContent = ok ? 'Approved' : 'Declined';
+      RFtoast(ok ? name + ' approved — confirmation email sent' : name + ' declined — the applicant has been informed');
+    }
+    if (g) RFtoast('Role-specific guideline for ' + document.getElementById('u-desig').value + ' emailed to ' + document.getElementById('rev-h').textContent);
+  });
+</script>
+</body>
+</html>

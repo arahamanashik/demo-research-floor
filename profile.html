@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher profile — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  [data-pane][hidden] { display: none !important; }
+  .pf-head { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .pf-head .glow { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: -1; }
+  .pf-head .g1 { width: 760px; height: 560px; right: -160px; top: -300px; background: rgba(28, 142, 201, .42); }
+  .pf-head .g2 { width: 520px; height: 420px; left: -200px; bottom: -280px; background: rgba(61, 214, 198, .2); }
+  .pf-inner { padding: 40px 0 40px; display: flex; flex-direction: column; gap: 28px; }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs a:hover { color: #fff; }
+  .crumbs b { color: #fff; font-weight: 500; }
+  .pf-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .pf-id { display: flex; align-items: center; gap: 24px; min-width: 0; }
+  .pf-avatar { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--grad-mark); color: #fff;
+    font: 600 34px/1 var(--sans); box-shadow: 0 0 0 4px rgba(255, 255, 255, .08), var(--glow-azure); }
+  .pf-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 14px/20px var(--sans); color: var(--on-dark-muted); }
+  .pf-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .pf-meta .i { color: var(--teal); }
+  .pf-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pf-tabs { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 80px; z-index: 10; }
+  .pf-tabs .tabs-line { border-bottom: 0; }
+  .pf-body { padding: 40px 0 96px; }
+  .ov { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
+  .ov-side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 156px; }
+  .blk { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  .blk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .stats4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); }
+  .stats4 div { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .stats4 b { font: 600 24px/30px var(--sans); color: var(--heading); letter-spacing: -0.02em; }
+  .stats4 span { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .kv { display: flex; flex-direction: column; }
+  .kv div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 14px; line-height: 20px; }
+  .kv div + div { border-top: 1px solid var(--border); }
+  .kv span { color: var(--muted); flex: none; }
+  .kv b { color: var(--heading); font-weight: 500; text-align: right; }
+  .pubs { display: flex; flex-direction: column; gap: 12px; }
+  .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pub-meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
+  .cert { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); }
+  .orcid { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #A6CE39; color: #fff; font: 700 9px/1 var(--sans); flex: none; }
+
+  /* settings */
+  .set { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .set-nav { position: sticky; top: 156px; display: flex; flex-direction: column; gap: 4px; }
+  .set-nav a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); font: 500 14px/20px var(--sans); color: var(--body); }
+  .set-nav a:hover { background: var(--subtle); color: var(--heading); }
+  .set-form { display: flex; flex-direction: column; gap: 20px; }
+  .set-card { padding: 28px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 160px; }
+  .pic-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .tog { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; cursor: pointer; }
+  .tog + .tog { border-top: 1px solid var(--border); }
+  .tog .txt { display: flex; flex-direction: column; gap: 2px; }
+  .tog .txt b { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .tog .txt span { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .tog input { appearance: none; -webkit-appearance: none; flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--border-strong); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+  .tog input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: var(--sh-xs); transition: transform .2s; }
+  .tog input:checked { background: var(--azure); }
+  .tog input:checked::after { transform: translateX(16px); }
+  .tog input:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; }
+  .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  .save-row { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; padding: 20px 0 0; }
+  .danger { border-color: var(--danger-50); }
+
+  @media (max-width: 1180px) {
+    .ov { grid-template-columns: 1fr; }
+    .ov-side { position: static; }
+    .set { grid-template-columns: 1fr; gap: 20px; }
+    .set-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  }
+  @media (max-width: 860px) {
+    .pf-inner { padding: 24px 0 28px; gap: 20px; }
+    .pf-id { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .pf-avatar { width: 80px; height: 80px; font-size: 26px; }
+    .pf-tabs { top: 64px; }
+    .pf-tabs .tabs-line { gap: 24px; overflow-x: auto; }
+    .blk, .set-card { padding: 20px; }
+    .checks { grid-template-columns: 1fr; }
+    .set-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div data-include="nav" data-theme="light"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="pf-head on-dark">
+  <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
+  <div class="container pf-inner">
+    <nav class="crumbs" aria-label="Breadcrumb" id="pf-crumbs"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="index.html?country=410">Research network</a><i data-i="chevron-right" class="i-14"></i><b>Dr. Sarah Kim</b></nav>
+    <div class="pf-main">
+      <div class="pf-id">
+        <span class="pf-avatar" id="pf-avatar" aria-hidden="true">SK</span>
+        <div class="stack g-10" style="min-width:0">
+          <div class="row wrap g-8"><span class="overline" id="pf-pos">Research Fellow</span><span class="badge badge-glass"><i data-i="badge-check"></i>Verified researcher</span></div>
+          <h1 class="d-m" id="pf-name">Dr. Sarah Kim</h1>
+          <div class="pf-meta" id="pf-meta">
+            <span><i data-i="graduation-cap" class="i-16"></i>Northbridge University</span>
+            <span><i data-i="map-pin" class="i-16"></i>Seoul, South Korea</span>
+            <span><i data-i="book-open" class="i-16"></i>Economics</span>
+            <span><span class="orcid" aria-hidden="true">iD</span>ORCID connected</span>
+          </div>
+        </div>
+      </div>
+      <div class="pf-actions" id="pf-actions">
+        <button class="btn btn-primary" type="button" data-tab-to="settings"><i data-i="pencil"></i>Edit profile</button>
+        <a class="btn btn-glass" href="dashboard.html"><i data-i="layout-dashboard"></i>Back to dashboard</a>
+        <button class="btn btn-glass" type="button" data-copy-link aria-label="Copy profile link"><i data-i="share-2"></i>Share</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="pf-tabs">
+  <div class="container">
+    <div class="tabs-line" role="tablist" aria-label="Profile sections">
+      <button class="on" type="button" data-tab-to="overview" role="tab">Overview</button>
+      <button type="button" data-tab-to="settings" role="tab" id="tab-settings">Account settings</button>
+    </div>
+  </div>
+</div>
+
+<main class="container pf-body">
+  <!-- ============ OVERVIEW ============ -->
+  <section data-pane="overview" class="ov" aria-label="Profile overview">
+    <div class="stack g-20">
+      <div class="card blk">
+        <h2 class="h3">About</h2>
+        <p class="b-m" id="pf-bio">Dr. Sarah Kim is a Research Fellow in the Department of Economics at Northbridge University in Seoul. Her work looks at how digital infrastructure, innovation policy and financial technology shape growth and inclusion in emerging economies, using panel data and mixed-methods field studies.</p>
+        <div class="stack g-10">
+          <span class="lbl-m c-heading">Research interests</span>
+          <div class="tags" id="pf-tags"><span class="tag">Innovation policy</span><span class="tag">Digital banking</span><span class="tag">Financial inclusion</span><span class="tag">Emerging economies</span><span class="tag">Panel data</span><span class="tag">Remittances</span></div>
+        </div>
+      </div>
+
+      <div class="card blk">
+        <div class="blk-head"><h2 class="h3">Publications on Research Floor</h2><a class="link c-azure" href="publications.html" id="pf-all-pubs">Browse all publications <i data-i="arrow-right" class="i-16"></i></a></div>
+        <div class="pubs" id="pf-pubs">
+          <a class="pub-card" href="paper.html">
+            <div class="pub-meta"><span class="overline">Banking and Finance</span><span class="sep"></span><span class="b-xs c-muted">28 Nov 2026</span><span class="sep"></span><span class="b-xs c-muted">RF-PUB-2026-0142</span></div>
+            <h3 class="h4">Digital Transformation in Banking: Adoption, Trust and Financial Inclusion</h3>
+            <span class="b-s c-muted">Dr. Sarah Kim, Rafiq Ahmed · DOI 10.59876/rf.2026.0142</span>
+          </a>
+          <a class="pub-card" href="paper.html">
+            <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">24 Nov 2026</span></div>
+            <h3 class="h4">Economic Growth and Innovation: Evidence from Emerging Economies</h3>
+            <span class="b-s c-muted">Dr. Sarah Kim, Tomás Herrera · DOI 10.59876/rf.2026.0158</span>
+          </a>
+          <a class="pub-card" href="paper.html">
+            <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">09 Nov 2026</span></div>
+            <h3 class="h4">Remittances, Household Resilience and Rural Consumption</h3>
+            <span class="b-s c-muted">Dr. Sarah Kim · Peer reviewed · Open access</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card blk own-only">
+        <div class="blk-head"><h2 class="h3">Peer review &amp; recognition</h2><a class="link c-azure" href="dashboard.html#certificates">All certificates <i data-i="arrow-right" class="i-16"></i></a></div>
+        <div class="cert"><span class="ibox ib-40 ib-amber"><i data-i="award" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Publication certificate · Remittances paper</span><span class="b-xs c-muted">Verification ID RF-CERT-26-0412 · issued Dec 2026</span></div><button class="btn btn-sm btn-ghost" type="button" data-toast="Certificate RF-CERT-26-0412 is valid — issued to Dr. Sarah Kim">Verify</button></div>
+        <div class="cert"><span class="ibox ib-40 ib-azure"><i data-i="clipboard-check" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Reviewer recognition 2026</span><span class="b-xs c-muted">12 double-blind reviews · Economics, Banking and Finance</span></div><button class="btn btn-sm btn-ghost" type="button" data-toast="Reviewer certificate RF-CERT-26-0377 is valid">Verify</button></div>
+      </div>
+    </div>
+
+    <aside class="ov-side">
+      <div class="stats4" id="pf-stats">
+        <div><b>18</b><span>Publications (ORCID)</span></div>
+        <div><b>3</b><span>On Research Floor</span></div>
+        <div><b>12</b><span>Reviews completed</span></div>
+        <div><b>2024</b><span>Member since</span></div>
+      </div>
+      <div class="card blk" style="padding:24px">
+        <span class="lbl-m c-heading">Affiliation</span>
+        <div class="kv" id="pf-kv">
+          <div><span>Institution</span><b>Northbridge University</b></div>
+          <div><span>Department</span><b>Economics</b></div>
+          <div><span>Country</span><b>South Korea</b></div>
+          <div><span>Region</span><b>East Asia</b></div>
+          <div><span>Position</span><b>Research Fellow</b></div>
+        </div>
+      </div>
+      <div class="card blk" style="padding:24px">
+        <span class="lbl-m c-heading">Explore</span>
+        <a class="link c-azure" id="pf-subject-link" href="subject-economics.html">Economics publications <i data-i="arrow-right" class="i-16"></i></a>
+        <a class="link c-azure" id="pf-globe-link" href="index.html?country=410">Researchers in South Korea on the globe <i data-i="globe" class="i-16"></i></a>
+        <a class="link c-azure" href="council.html#structure">Global Research Council positions <i data-i="network" class="i-16"></i></a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ SETTINGS (signed-in user only) ============ -->
+  <section data-pane="settings" class="set" id="settings-pane" aria-label="Account settings" hidden>
+    <nav class="set-nav" aria-label="Settings sections">
+      <a href="#s-profile"><i data-i="user" class="i-18"></i>Profile</a>
+      <a href="#s-identity"><i data-i="link" class="i-18"></i>Research identity</a>
+      <a href="#s-password"><i data-i="key-round" class="i-18"></i>Password</a>
+      <a href="#s-notify"><i data-i="bell" class="i-18"></i>Notifications</a>
+      <a href="#s-privacy"><i data-i="shield" class="i-18"></i>Privacy</a>
+    </nav>
+    <form class="set-form" onsubmit="event.preventDefault(); if (window.RFtoast) RFtoast('Settings saved');">
+      <div class="card set-card" id="s-profile">
+        <div class="stack g-4"><h2 class="h3">Profile</h2><span class="b-s c-muted">Shown on your public profile and used by editors.</span></div>
+        <div class="pic-row">
+          <span class="pf-avatar" style="width:72px;height:72px;font-size:22px;box-shadow:none" aria-hidden="true">SK</span>
+          <div class="stack grow"><span class="lbl-m c-heading">Profile picture</span><span class="b-xs c-muted">JPG or PNG, square, up to 2 MB</span></div>
+          <button class="btn btn-sm btn-secondary" type="button" data-toast="Demo: choose a square JPG or PNG up to 2 MB">Upload new <i data-i="upload"></i></button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="s-name">Full name</label><div class="control"><input id="s-name" value="Dr. Sarah Kim" autocomplete="name" required></div></div>
+          <div class="field"><label for="s-email">Email address</label><div class="control"><input id="s-email" type="email" value="sarah.kim@northbridge.edu" autocomplete="email" required></div></div>
+          <div class="field"><label for="s-phone">Phone number</label><div class="control"><input id="s-phone" type="tel" value="+82 10-XXXX-1842" autocomplete="tel"></div></div>
+          <div class="field"><label for="s-country">Country</label><div class="control"><select id="s-country"><option>Bangladesh</option><option>India</option><option selected>South Korea</option><option>United Kingdom</option><option>United States</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+          <div class="field"><label for="s-desig">Professional designation</label><div class="control"><select id="s-desig"><option selected>Assistant Professor</option><option>Lecturer</option><option>Professor</option><option>Researcher</option><option>Industry professional</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+          <div class="field"><label for="s-qual">Educational qualification</label><div class="control"><select id="s-qual"><option selected>PhD</option><option>Masters</option><option>Bachelors</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+          <div class="field"><label for="s-area">Area of research</label><div class="control"><select id="s-area"><option selected>Economics</option><option>Banking and Finance</option><option>ICT</option><option>Medical Science</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+          <div class="field"><label for="s-inst">Institution / Organization</label><div class="control"><input id="s-inst" value="Northbridge University"></div></div>
+          <div class="field span-2"><label for="s-bio">Short bio</label><div class="control textarea"><textarea id="s-bio" rows="3">Research Fellow in the Department of Economics at Northbridge University, Seoul, working on innovation policy, digital banking and financial inclusion in emerging economies.</textarea></div><span class="helper">Up to 400 characters · shown under “About”</span></div>
+          <div class="field span-2"><label for="s-tags">Research interests</label><div class="control"><input id="s-tags" value="Innovation policy, Digital banking, Financial inclusion, Emerging economies, Panel data, Remittances"></div><span class="helper">Separate with commas</span></div>
+        </div>
+      </div>
+
+      <div class="card set-card" id="s-identity">
+        <div class="stack g-4"><h2 class="h3">Research identity</h2><span class="b-s c-muted">Link ORCID to import your publication record and keep it in sync.</span></div>
+        <div class="row wrap g-14">
+          <span class="orcid" style="width:36px;height:36px;font-size:13px" aria-hidden="true">iD</span>
+          <div class="stack grow" style="min-width:200px"><span class="lbl-m c-heading">ORCID connected</span><span class="b-xs c-muted">18 works synced · last sync 2 Dec 2026</span></div>
+          <button class="btn btn-sm btn-secondary" type="button" data-toast="ORCID works synced — 18 works, no changes">Sync now <i data-i="refresh-cw"></i></button>
+          <button class="btn btn-sm btn-ghost" type="button" data-toast="Demo: ORCID would ask you to confirm disconnecting">Disconnect</button>
+        </div>
+      </div>
+
+      <div class="card set-card" id="s-password">
+        <div class="stack g-4"><h2 class="h3">Password</h2><span class="b-s c-muted">At least 10 characters with a number.</span></div>
+        <div class="form-grid">
+          <div class="field span-2"><label for="s-pw0">Current password</label><div class="control"><input id="s-pw0" type="password" autocomplete="current-password"></div></div>
+          <div class="field"><label for="s-pw1">New password</label><div class="control"><input id="s-pw1" type="password" minlength="10" autocomplete="new-password"></div></div>
+          <div class="field"><label for="s-pw2">Confirm new password</label><div class="control"><input id="s-pw2" type="password" minlength="10" autocomplete="new-password"></div></div>
+        </div>
+        <span class="row g-8 b-xs c-muted"><i data-i="shield-check" class="i-14 c-success"></i>Two-step sign-in is on for your account</span>
+      </div>
+
+      <div class="card set-card" id="s-notify">
+        <div class="stack g-4"><h2 class="h3">Notifications</h2><span class="b-s c-muted">Choose which emails you receive. In-app notifications are always on.</span></div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" checked>Submission status changes</label>
+          <label class="check"><input type="checkbox" checked>Reviewer comments &amp; revision requests</label>
+          <label class="check"><input type="checkbox" checked>Review invitations</label>
+          <label class="check"><input type="checkbox" checked>Certificates ready</label>
+          <label class="check"><input type="checkbox">News, awards &amp; events</label>
+          <label class="check"><input type="checkbox">Monthly newsletter</label>
+        </div>
+      </div>
+
+      <div class="card set-card" id="s-privacy">
+        <div class="stack g-4"><h2 class="h3">Privacy</h2><span class="b-s c-muted">Control what visitors can see.</span></div>
+        <div>
+          <label class="tog"><span class="txt"><b>Public profile</b><span>Anyone can view your profile and published papers</span></span><input type="checkbox" checked aria-label="Public profile"></label>
+          <label class="tog"><span class="txt"><b>Show me on the research globe</b><span>List you under South Korea on the homepage globe</span></span><input type="checkbox" checked aria-label="Show me on the research globe"></label>
+          <label class="tog"><span class="txt"><b>Show my email address</b><span>Otherwise visitors use the contact button</span></span><input type="checkbox" aria-label="Show my email address"></label>
+          <label class="tog"><span class="txt"><b>Allow messages from researchers</b><span>Messages arrive in your dashboard notifications</span></span><input type="checkbox" checked aria-label="Allow messages from researchers"></label>
+        </div>
+      </div>
+
+      <div class="card set-card danger">
+        <div class="stack g-4"><h2 class="h3">Your data</h2><span class="b-s c-muted">Download a copy of your account data or ask us to deactivate it.</span></div>
+        <div class="row wrap g-10">
+          <button class="btn btn-sm btn-secondary" type="button" data-toast="We’ll email a download link for your data within 24 hours">Download my data <i data-i="download"></i></button>
+          <button class="btn btn-sm btn-ghost" type="button" data-toast="Deactivation request sent to the Research Floor team" style="color:var(--danger)">Deactivate account</button>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button class="btn btn-ghost" type="button" data-tab-to="overview">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save changes <i data-i="save"></i></button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/researchers-sample.js"></script>
+<script>
+/* ?r=<countryId>-<index> renders a sample researcher from researchers-sample.js (the globe's data).
+   Runs before main.js so its <i data-i> icons are converted with the rest of the page. */
+(function () {
+  var m = /^(\d{3})-(\d+)$/.exec(new URLSearchParams(location.search).get('r') || '');
+  var D = window.RF_RESEARCHERS || {};
+  if (!m || !D[m[1]] || !D[m[1]].people || !D[m[1]].people[+m[2]]) return;   // default: signed-in Dr. Sarah Kim
+  var cid = m[1], c = D[cid], p = c.people[+m[2]];
+  var COUNTRY = { '050': 'Bangladesh', '356': 'India', '586': 'Pakistan', '524': 'Nepal', '144': 'Sri Lanka', '458': 'Malaysia', '360': 'Indonesia', '764': 'Thailand',
+    '392': 'Japan', '410': 'South Korea', '156': 'China', '682': 'Saudi Arabia', '784': 'United Arab Emirates', '422': 'Lebanon', '792': 'Turkey', '566': 'Nigeria',
+    '288': 'Ghana', '404': 'Kenya', '818': 'Egypt', '710': 'South Africa', '826': 'United Kingdom', '276': 'Germany', '208': 'Denmark', '724': 'Spain', '380': 'Italy',
+    '100': 'Bulgaria', '840': 'United States', '124': 'Canada', '076': 'Brazil', '484': 'Mexico', '036': 'Australia' };
+  var country = COUNTRY[cid] || c.region;
+  var name = p[0], pos = p[1], aff = p[2], subj = p[3], n = p[4];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  var words = name.replace(/^(Prof\.|Dr\.)\s+/, '').split(/\s+/);
+  var initials = (words[0].charAt(0) + (words.length > 1 ? words[words.length - 1].charAt(0) : '')).toUpperCase();
+  var first = words[0];
+  var subjUrl = 'subject-economics.html' + (subj === 'Economics' ? '' : '?subject=' + encodeURIComponent(subj));
+  var globeUrl = 'index.html?country=' + cid;
+
+  var TOPICS = {
+    'Economics': [['Inflation Expectations and Household Saving in {c}', 'Trade Openness and Regional Growth in {r}', 'Informal Labour Markets after the Pandemic'], ['Development economics', 'Labour markets', 'Trade', 'Household surveys']],
+    'Business Studies': [['Family Firms and Succession Planning in {c}', 'Digital Platforms and SME Export Readiness', 'Leadership Styles in Fast-growing Start-ups'], ['Entrepreneurship', 'SMEs', 'Strategy', 'Leadership']],
+    'ICT': [['Low-bandwidth Learning Platforms for Rural Schools', 'Edge Computing for Disaster Early-warning Systems', 'Cybersecurity Readiness of Public Agencies in {c}'], ['Digital inclusion', 'Edge computing', 'Cybersecurity', 'E-learning']],
+    'Agriculture': [['Salt-tolerant Rice Varieties for Coastal Farming in {c}', 'Smallholder Adoption of Precision Irrigation', 'Soil Health Indicators under Climate Stress'], ['Climate resilience', 'Smallholder farming', 'Irrigation', 'Soil health']],
+    'Textile': [['Circular Fibre Recovery in the {c} Garment Sector', 'Low-water Dyeing Processes: A Comparative Study', 'Worker Safety and Productivity in Textile Clusters'], ['Sustainable textiles', 'Circular economy', 'Dyeing', 'Supply chains']],
+    'Marketing Studies': [['Global Market Research: Consumer Trust in Cross-border E-commerce', 'Social Commerce and Brand Loyalty among Young Buyers in {c}', 'Price Signals in Online Marketplaces'], ['Consumer behaviour', 'E-commerce', 'Branding', 'Digital marketing']],
+    'Statistics': [['Small-area Estimation for Household Surveys in {c}', 'Bayesian Methods for Sparse Health Data', 'Measuring Informal Employment: A Survey Design Approach'], ['Survey methods', 'Bayesian statistics', 'Official statistics', 'Data quality']],
+    'Mathematics': [['Graph-theoretic Models of Urban Transit Networks', 'Numerical Stability in Large Sparse Systems', 'Optimisation Models for Hospital Scheduling'], ['Graph theory', 'Numerical analysis', 'Optimisation', 'Applied mathematics']],
+    'Physics': [['Thin-film Perovskites for Low-cost Solar Cells', 'Monsoon Dynamics in Regional Climate Models', 'Quantum Sensors for Precision Measurement'], ['Solar materials', 'Climate modelling', 'Quantum sensing', 'Condensed matter']],
+    'Chemistry': [['Green Catalysts for Pharmaceutical Intermediates', 'Heavy-metal Removal with Bio-based Adsorbents in {c}', 'Stability of Natural Dyes under UV Exposure'], ['Green chemistry', 'Catalysis', 'Water treatment', 'Materials']],
+    'FMCG': [['Last-mile Distribution of Consumer Goods in {c}', 'Packaging Waste and Consumer Behaviour', 'Rural Retail Networks and Brand Reach'], ['Distribution', 'Retail', 'Packaging', 'Consumer goods']],
+    'Tourism': [['Community-based Tourism and Local Livelihoods in {c}', 'Sustainable Heritage Site Management', 'Digital Marketing for Regional Destinations in {r}'], ['Sustainable tourism', 'Heritage', 'Destination marketing', 'Community tourism']],
+    'Medical Science': [['Community Health Workers and Maternal Outcomes in Rural Districts', 'Triage Protocols in Overcrowded Emergency Departments', 'Antimicrobial Resistance Surveillance in District Hospitals in {c}'], ['Public health', 'Maternal health', 'Emergency care', 'Antimicrobial resistance']],
+    'Social Awareness': [['Youth-led Campaigns for Road Safety in {c}', 'Media Literacy and Misinformation in Rural Communities', 'Women’s Participation in Local Development Committees'], ['Civic engagement', 'Media literacy', 'Gender', 'Community development']],
+    'Banking and Finance': [['Mobile Money and Financial Inclusion in {c}', 'Green Bonds and Bank Lending: Evidence from Policy Shocks', 'Credit Risk Models for Microfinance Institutions'], ['Financial inclusion', 'Green finance', 'Credit risk', 'Fintech']],
+    'Psychology': [['Sleep, Screen Time and Academic Performance', 'Workplace Stress among Healthcare Workers in {c}', 'Resilience and Coping after Natural Disasters'], ['Wellbeing', 'Occupational stress', 'Resilience', 'Student mental health']]
+  };
+  var t = TOPICS[subj] || TOPICS['Economics'];
+  var DATES = ['14 Oct 2026', '21 May 2026', '18 Nov 2025'];
+  var shown = Math.min(3, n);
+
+  document.title = name + ' — Research Floor';
+  $('pf-crumbs').innerHTML = '<a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="' + globeUrl + '">Researchers in ' + esc(country) + '</a><i data-i="chevron-right" class="i-14"></i><b>' + esc(name) + '</b>';
+  document.querySelectorAll('.pf-avatar').forEach(function (a) { a.textContent = initials; });
+  $('pf-pos').textContent = pos;
+  $('pf-name').textContent = name;
+  $('pf-meta').innerHTML = '<span><i data-i="graduation-cap" class="i-16"></i>' + esc(aff) + '</span><span><i data-i="map-pin" class="i-16"></i>' + esc(c.city) + ', ' + esc(country) + '</span><span><i data-i="book-open" class="i-16"></i>' + esc(subj) + '</span>';
+  $('pf-actions').innerHTML = '<button class="btn btn-primary" type="button" data-toast="You’re now following ' + esc(name) + '"><i data-i="user-plus"></i>Follow</button>' +
+    '<a class="btn btn-glass" href="' + globeUrl + '"><i data-i="globe"></i>Back to the globe</a>' +
+    '<button class="btn btn-glass" type="button" data-copy-link aria-label="Copy profile link"><i data-i="share-2"></i>Share</button>';
+  $('pf-bio').textContent = name + ' is a ' + pos + ' at ' + aff + ' in ' + c.city + ', ' + country + ', working in ' + subj + '. ' + first +
+    ' has ' + n + ' published paper' + (n === 1 ? '' : 's') + ' and is part of Research Floor’s ' + c.region + ' network of ' + c.r.toLocaleString('en-US') + ' researchers.';
+  $('pf-tags').innerHTML = t[1].map(function (x) { return '<span class="tag">' + esc(x) + '</span>'; }).join('');
+  $('pf-pubs').innerHTML = t[0].slice(0, shown).map(function (title, i) {
+    var tt = title.replace('{c}', country).replace('{r}', c.region);
+    return '<a class="pub-card" href="paper.html"><div class="pub-meta"><span class="overline">' + esc(subj) + '</span><span class="sep"></span><span class="b-xs c-muted">' + DATES[i] + '</span></div>' +
+      '<h3 class="h4">' + esc(tt) + '</h3><span class="b-s c-muted">' + esc(name) + ' · Peer reviewed · Open access</span></a>';
+  }).join('') + (n > shown ? '<span class="b-s c-muted">Showing ' + shown + ' of ' + n + ' publications</span>' : '');
+  $('pf-all-pubs').setAttribute('href', 'publications.html');
+  $('pf-stats').innerHTML = '<div><b>' + n + '</b><span>Publications</span></div><div><b>' + c.r.toLocaleString('en-US') + '</b><span>Researchers in ' + esc(country) + '</span></div>' +
+    '<div><b>' + esc(c.region) + '</b><span>Region</span></div><div><b>' + c.i + '</b><span>Partner institutes here</span></div>';
+  $('pf-kv').innerHTML = '<div><span>Institution</span><b>' + esc(aff) + '</b></div><div><span>Subject</span><b>' + esc(subj) + '</b></div><div><span>City</span><b>' + esc(c.city) + '</b></div>' +
+    '<div><span>Country</span><b>' + esc(country) + '</b></div><div><span>Position</span><b>' + esc(pos) + '</b></div>';
+  $('pf-subject-link').setAttribute('href', subjUrl);
+  $('pf-subject-link').innerHTML = esc(subj) + ' publications <i data-i="arrow-right" class="i-16"></i>';
+  $('pf-globe-link').setAttribute('href', globeUrl);
+  $('pf-globe-link').innerHTML = 'Researchers in ' + esc(country) + ' on the globe <i data-i="globe" class="i-16"></i>';
+
+  // visitor view: no account settings, no private recognition block
+  document.querySelectorAll('.own-only').forEach(function (e) { e.remove(); });
+  var sp = $('settings-pane'); if (sp) sp.remove();
+  var ts = $('tab-settings'); if (ts) ts.remove();
+})();
+
+/* ?r=410-0 is Dr. Sarah Kim viewed by a visitor: keep her content, drop the private settings */
+(function () {
+  var r = new URLSearchParams(location.search).get('r');
+  if (r !== '410-0') return;
+  document.getElementById('pf-actions').innerHTML = '<button class="btn btn-primary" type="button" data-toast="You’re now following Dr. Sarah Kim"><i data-i="user-plus"></i>Follow</button>' +
+    '<a class="btn btn-glass" href="index.html?country=410"><i data-i="globe"></i>Back to the globe</a>' +
+    '<button class="btn btn-glass" type="button" data-copy-link aria-label="Copy profile link"><i data-i="share-2"></i>Share</button>';
+  ['settings-pane', 'tab-settings'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+})();
+</script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

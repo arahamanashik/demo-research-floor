@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New submission — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .appbar { position: sticky; top: 0; z-index: 20; height: 72px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .appbar .inner { height: 100%; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .vsep { width: 1px; height: 28px; background: var(--border); }
+  .stepper { margin-top: 32px; display: flex; align-items: center; gap: 0; padding: 20px 28px; }
+  .stepper .st { display: flex; align-items: center; gap: 12px; flex: none; }
+  .stepper .line { flex: 1; height: 2px; margin: 0 16px; background: var(--border); min-width: 24px; }
+  .stepper .line.done { background: var(--success); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; padding: 32px 0 96px; }
+  .sec { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+  .sec.current { border-color: var(--azure-100); box-shadow: var(--sh-card); }
+  .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sec-h .n { width: 36px; height: 36px; border-radius: var(--r-md); display: grid; place-items: center; font: 500 14px/20px var(--sans); background: var(--subtle); color: var(--muted); flex: none; }
+  .state { padding: 4px 10px; border-radius: var(--r-pill); font: 500 12px/16px var(--sans); background: var(--subtle); color: var(--muted); }
+  .kw-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+  .kw-box input { border: 0; outline: 0; flex: 1; min-width: 120px; font-size: 16px; }
+  .person-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border); }
+  .file-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface); }
+  .decl { padding: 16px 20px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .summary { position: sticky; top: 104px; }
+  .id-box { padding: 16px; border-radius: var(--r-md); background: var(--glass-06); display: flex; flex-direction: column; gap: 4px; }
+  .rule { display: flex; gap: 10px; align-items: flex-start; }
+  .rule .ibox { width: 22px; height: 22px; border-radius: 50%; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } .summary { position: static; } .stepper .st .lbl { display: none; } }
+  @media (max-width: 860px) { .appbar .inner { padding: 0 16px; } .appbar .hide-sm { display: none; } .sec { padding: 20px; } .stepper { padding: 16px; } .stepper .line { margin: 0 8px; } }
+  .rev-banner { margin-top: 24px; display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--warning-50); border: 1px solid rgba(194, 65, 12, .35); }
+  .rev-banner .ibox { background: #fff; color: var(--warning); }
+  .sec.is-done .state { background: var(--success-50); color: var(--success); }
+  .dropzone { cursor: pointer; }
+  .done-card { align-items: flex-start; }
+  .legal { margin-top: 32px; padding: 36px; display: flex; flex-direction: column; gap: 18px; max-width: 860px; border-color: rgba(194, 65, 12, .3); }
+  .legal-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding-left: 22px; color: var(--body); font-size: 15px; line-height: 24px; }
+  .email-card { width: 100%; max-width: 640px; padding: 20px 22px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 21px; color: var(--body); }
+  .email-card .em-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .email-card .em-note { font-size: 12px; color: var(--muted); font-style: italic; }
+  @media (max-width: 860px) { .legal { padding: 22px; } }
+  @media (max-width: 520px) { .appbar .inner > .row:last-child > .btn-secondary { display: none; } }
+</style>
+</head>
+<body>
+<header class="appbar"><div class="inner">
+  <div class="row g-20"><span data-logo="light"></span><span class="vsep hide-sm"></span><span class="h4 hide-sm" id="wiz-title">New research submission</span></div>
+  <div class="row g-12">
+    <span class="row g-6 b-xs c-muted hide-sm"><i data-i="circle-check" class="i-16 c-success"></i>Draft saved 2 min ago</span>
+    <button class="btn btn-sm btn-secondary" type="button" data-toast="Draft saved">Save draft</button>
+    <a class="btn btn-sm btn-ghost hide-sm" href="dashboard.html">Exit</a>
+    <span class="avatar">SK</span>
+  </div>
+</div></header>
+
+<div class="container" id="legal-wrap">
+  <section class="card legal" id="legal" aria-labelledby="legal-h">
+    <span class="ibox ib-48 ib-warning"><i data-i="scale" class="i-24"></i></span>
+    <div class="stack g-6"><span class="overline" style="color:var(--warning)">Before you apply</span><h1 class="d-xs" id="legal-h">Legal Notice <span class="c-muted" style="font-size:.6em">(Conditions to apply for publication)</span></h1></div>
+    <p class="b-m c-heading">Please think carefully before submitting an article or writing.</p>
+    <ul class="legal-list">
+      <li>If you (the Applicant) are not the owner of the article or writing, do not submit it for publication on the Research Floor web portal.</li>
+      <li>Doing so will be treated as an illegal application to publish an article or findings document on the web portal.</li>
+      <li>If anyone makes such an illegal application and the Research Floor team publishes the article or findings document, the Applicant (the illegal owner) will be fully responsible and liable for that publication on the Research Floor web portal.</li>
+    </ul>
+    <p class="b-m">If you agree to these conditions, you may apply for publication.</p>
+    <label class="check"><input type="checkbox" id="legal-ok"> I am the owner of this article or writing and I agree to the conditions above.</label>
+    <div class="row wrap g-12"><button class="btn btn-primary" type="button" id="legal-go" disabled>Apply for publications <i data-i="arrow-right"></i></button><a class="btn btn-ghost" href="dashboard.html">Cancel</a></div>
+  </section>
+</div>
+
+<div class="container" data-after-legal>
+  <div class="rev-banner" id="rev-banner" hidden></div>
+  <nav class="card stepper" aria-label="Submission progress">
+    <div class="st"><span class="dot-step done"><i data-i="check" class="i-16"></i></span><div class="stack lbl"><span class="b-xs c-muted">Step 1</span><span class="lbl-m c-heading">Paper details</span></div></div>
+    <span class="line done"></span>
+    <div class="st"><span class="dot-step cur">2</span><div class="stack lbl"><span class="b-xs c-muted">Step 2</span><span class="lbl-m c-heading">Authors</span></div></div>
+    <span class="line"></span>
+    <div class="st"><span class="dot-step">3</span><div class="stack lbl"><span class="b-xs c-muted">Step 3</span><span class="lbl-m c-muted">Files</span></div></div>
+    <span class="line"></span>
+    <div class="st"><span class="dot-step">4</span><div class="stack lbl"><span class="b-xs c-muted">Step 4</span><span class="lbl-m c-muted">Declarations</span></div></div>
+    <span class="line"></span>
+    <div class="st"><span class="dot-step">5</span><div class="stack lbl"><span class="b-xs c-muted">Step 5</span><span class="lbl-m c-muted">Review &amp; submit</span></div></div>
+  </nav>
+</div>
+
+<div class="container layout" data-after-legal>
+  <form class="stack g-24" id="wizard" novalidate>
+    <!-- 1 -->
+    <section class="card sec" data-step="1">
+      <div class="sec-h"><div class="row g-14"><span class="n" style="background:var(--success-50);color:var(--success)"><i data-i="check" class="i-16"></i></span><div class="stack g-2"><h2 class="h3">Paper details</h2><span class="b-s c-muted">Title, subject, abstract, keywords and methodology</span></div></div><span class="state" style="background:var(--success-50);color:var(--success)">Complete</span></div>
+      <div class="field"><label for="t">Research title *</label><div class="control"><input id="t" value="Digital Transformation in Banking: Adoption, Trust and Financial Inclusion"></div></div>
+      <div class="form-grid">
+        <div class="field"><label for="s">Subject *</label><div class="control"><select id="s"><option>Banking and Finance</option><option>Economics</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+        <div class="field"><label for="d-sub">Date of submission *</label><div class="control"><input id="d-sub" type="date" value="2026-12-08" required></div></div>
+        <div class="field"><label for="c">Research category *</label><div class="control"><select id="c"><option>Financial inclusion</option><option>Digital banking</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+      </div>
+      <div class="field"><label for="a">Abstract *</label><div class="control textarea"><textarea id="a" rows="4">Digital financial services are expanding rapidly, yet adoption among first-time account holders remains uneven. Drawing on a survey of 3,200 households and 46 interviews across three markets…</textarea></div><span class="helper">182 / 300 words</span></div>
+      <div class="field"><span class="label">Keywords *</span><div class="kw-box"><span class="tag tag-selected">Digital banking <span class="x">×</span></span><span class="tag tag-selected">Financial inclusion <span class="x">×</span></span><span class="tag tag-selected">Trust <span class="x">×</span></span><span class="tag tag-selected">Mobile money <span class="x">×</span></span><input placeholder="Add keyword…" aria-label="Add keyword"></div><span class="helper">4–6 keywords · press Enter to add</span></div>
+      <div class="field"><label for="m">Research methodology *</label><div class="control"><select id="m"><option>Mixed methods — household survey + semi-structured interviews</option><option>Quantitative</option><option>Qualitative</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card sec current" data-step="2">
+      <div class="sec-h"><div class="row g-14"><span class="n" style="background:var(--azure-50);color:var(--azure-600)">2</span><div class="stack g-2"><h2 class="h3">Authors &amp; affiliation</h2><span class="b-s c-muted">Primary researcher, co-authors, institution and country</span></div></div><span class="state" style="background:var(--azure-50);color:var(--azure-600)">In progress</span></div>
+      <div class="form-grid">
+        <div class="field"><label for="au">Author name (primary researcher) *</label><div class="control"><input id="au" value="Dr. Sarah Kim"></div></div>
+        <div class="field"><label for="in">Institution *</label><div class="control"><input id="in" value="Northbridge University"></div></div>
+        <div class="field"><label for="co">Country *</label><div class="control focus"><select id="co"><option>Bangladesh</option><option>India</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+        <div class="field"><label for="em">Corresponding email</label><div class="control"><input id="em" value="sarah.kim@northbridge.edu"></div></div>
+      </div>
+      <div class="stack g-10">
+        <span class="lbl-m c-heading">Co-authors</span>
+        <div class="person-row"><span class="avatar">RA</span><div class="stack grow"><span class="lbl-m c-heading">Rafiq Ahmed · rafiq.ahmed@cfis.org</span><span class="b-xs c-muted">Co-author · Centre for Financial Inclusion Studies</span></div><button class="icon-btn" type="button" style="width:28px;height:28px;background:#fff" aria-label="Remove co-author" data-toast="Co-author removed (demo)"><i data-i="x" class="i-14"></i></button></div>
+        <button class="btn btn-sm btn-ghost" type="button" style="align-self:flex-start" data-toast="Co-author form opens here (demo)"><i data-i="plus"></i> Add co-author</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card sec" data-step="3">
+      <div class="sec-h"><div class="row g-14"><span class="n">3</span><div class="stack g-2"><h2 class="h3">Files</h2><span class="b-s c-muted">Full research paper and supporting documents</span></div></div><span class="state">Not started</span></div>
+      <div class="form-grid">
+        <div class="field"><span class="label">Full research paper (PDF only, max 1 MB) *</span>
+          <div class="dropzone"><span class="ibox ib-44 ib-azure ib-round"><i data-i="upload"></i></span><span class="lbl-m c-heading">Drop your PDF here</span><span class="b-xs c-muted">or browse files · PDF format · maximum size 1 MB</span></div>
+          <div class="file-row"><span class="ibox ib-36 ib-danger"><i data-i="file-text" class="i-18"></i></span><div class="stack g-6 grow"><span class="lbl-m c-heading">digital-banking-inclusion-v3.pdf · 0.9 MB</span><div class="progress light"><i style="width:100%;background:var(--success)"></i></div></div><i data-i="circle-check" class="c-success"></i></div>
+        </div>
+        <div class="field"><span class="label">Supporting documents</span>
+          <div class="dropzone"><span class="ibox ib-44 ib-azure ib-round"><i data-i="upload"></i></span><span class="lbl-m c-heading">Add supporting documents</span><span class="b-xs c-muted">Datasets, questionnaires, appendices · optional</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card sec" data-step="4">
+      <div class="sec-h"><div class="row g-14"><span class="n">4</span><div class="stack g-2"><h2 class="h3">Declarations</h2><span class="b-s c-muted">Originality, conflict of interest and copyright</span></div></div><span class="state">Not started</span></div>
+      <div class="decl"><span class="h5">Originality declaration *</span><label class="check"><input type="checkbox">I declare this work is original and has not been published or submitted elsewhere.</label></div>
+      <div class="decl"><span class="h5">Conflict of interest *</span><label class="check"><input type="radio" name="coi">I have no conflict of interest to disclose.</label><label class="check"><input type="radio" name="coi">I have a conflict of interest to disclose.</label><span class="b-xs c-muted">Reviewers with a declared conflict are automatically excluded from your paper.</span></div>
+      <div class="decl"><span class="h5">Copyright agreement *</span><label class="check"><input type="checkbox">I agree to the Research Floor copyright agreement and publication policy.</label></div>
+    </section>
+
+    <div class="row between wrap g-12">
+      <a class="btn btn-ghost" href="#wizard" id="wiz-back">← Back to paper details</a>
+      <div class="row g-12"><button class="btn btn-secondary" type="button" data-toast="Draft saved">Save draft</button><button class="btn btn-primary" type="submit" id="wiz-next"><span>Continue to files</span> <i data-i="arrow-right"></i></button></div>
+    </div>
+  </form>
+  <section class="card sec done-card" id="wiz-done" hidden>
+    <span class="ibox ib-56 ib-success ib-round"><i data-i="circle-check" class="i-26"></i></span>
+    <div class="stack g-8"><h2 class="d-xs" id="done-title">Thank you for the submission.</h2>
+      <p class="b-m c-muted" id="done-text">Your article is now pending for publication. Submission ID <b class="c-heading">RF-SUB-2026-0871</b>. We have sent you a confirmation email.</p></div>
+    <div class="email-card"><div class="em-head"><span class="b-xs c-muted">Auto-generated email</span><span class="b-xs c-muted">From: postmaster@researchfloor.com</span></div>
+      <p><b>Greetings from Research Floor!</b></p><p>Thank you very much for submitting your research paper to Research Floor. After evaluation, we will inform you whether we are going to publish it.</p>
+      <p>Sincerely,<br>Admin Officer<br>Research Floor</p><p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p></div>
+    <div class="row wrap g-12"><a class="btn btn-primary" href="dashboard.html#track">Track in dashboard <i data-i="arrow-right"></i></a><a class="btn btn-secondary" href="help.html#guidelines">Research guidelines</a></div>
+  </section>
+
+  <aside class="stack g-20 summary">
+    <div class="card card-dark p-24 stack g-16 on-dark">
+      <div class="row between"><h3 class="h4">Submission summary</h3><span class="status">Draft</span></div>
+      <div class="id-box"><span class="b-xs">Submission ID (auto-generated)</span><span class="stat-m" id="wiz-id">RF-SUB-2026-0871</span></div>
+      <div class="row between b-s"><span>Subject</span><span class="lbl-m c-white">Banking and Finance</span></div>
+      <div class="row between b-s"><span>Completion</span><span class="lbl-m c-white" id="wiz-count">2 of 5 steps</span></div>
+      <div class="row between b-s"><span>Publication fee</span><span class="lbl-m c-white">Free (Phase 1)</span></div>
+      <div class="progress" style="height:6px"><i id="wiz-bar" style="width:40%"></i></div>
+    </div>
+    <div class="card p-24 stack g-14">
+      <h3 class="h4">Submission rules</h3>
+      <div class="rule"><span class="ibox ib-success"><i data-i="check" class="i-12"></i></span><span class="b-s c-heading">You are a registered, verified user</span></div>
+      <div class="rule"><span class="ibox ib-subtle"><i data-i="clock" class="i-12"></i></span><span class="b-s c-muted">All required information is provided</span></div>
+      <div class="rule"><span class="ibox ib-subtle"><i data-i="clock" class="i-12"></i></span><span class="b-s c-muted">You agree to originality &amp; publication policies</span></div>
+      <div class="rule"><span class="ibox ib-success"><i data-i="check" class="i-12"></i></span><span class="b-s c-heading">A unique Submission ID is generated</span></div>
+      <div class="rule"><span class="ibox ib-subtle"><i data-i="clock" class="i-12"></i></span><span class="b-s c-muted">Submission enters the editorial workflow</span></div>
+    </div>
+    <div class="card p-24 stack g-12">
+      <div class="row g-10"><span class="ibox ib-32 ib-teal"><i data-i="shield-check" class="i-16"></i></span><span class="h5">Fair publication policy</span></div>
+      <p class="b-s c-muted">Publishing is free during Phase 1. Future optional services never influence academic approval or acceptance.</p>
+    </div>
+    <div class="card p-24 stack g-12">
+      <div class="row g-10"><span class="ibox ib-32 ib-azure"><i data-i="message-square" class="i-16"></i></span><span class="h5">Need help?</span></div>
+      <p class="b-s c-muted">Read the research guidelines or contact the editorial desk at info@researchfloor.com.</p>
+    </div>
+  </aside>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // User Guideline §2: the legal notice comes first; "Apply for publications" opens the submission page
+  (function () {
+    var wrap = document.getElementById('legal-wrap'), ok = document.getElementById('legal-ok'), go = document.getElementById('legal-go');
+    var after = document.querySelectorAll('[data-after-legal]'), rev = new URLSearchParams(location.search).get('revision');
+    function open() { wrap.hidden = true; after.forEach(function (el) { el.hidden = false; }); window.scrollTo(0, 0); }
+    if (rev) { open(); return; }
+    after.forEach(function (el) { el.hidden = true; });
+    ok.addEventListener('change', function () { go.disabled = !ok.checked; });
+    go.addEventListener('click', open);
+  })();
+</script>
+<script>
+  // lightweight wizard: Continue moves through the steps; the last step submits
+  (function () {
+    var LABELS = { 1: 'Paper details', 2: 'Authors', 3: 'Files', 4: 'Declarations', 5: 'Review & submit' };
+    var NEXT = { 2: 'Continue to files', 3: 'Continue to declarations', 4: 'Review & submit', 5: 'Submit for review' };
+    var form = document.getElementById('wizard'), next = document.getElementById('wiz-next'), back = document.getElementById('wiz-back');
+    var dots = document.querySelectorAll('.stepper .st'), lines = document.querySelectorAll('.stepper .line');
+    var step = 2, q = new URLSearchParams(location.search), rev = q.get('revision');
+    function paint() {
+      dots.forEach(function (st, i) {
+        var n = i + 1, d = st.querySelector('.dot-step'), lab = st.querySelector('.lbl-m');
+        d.className = 'dot-step' + (n < step ? ' done' : n === step ? ' cur' : '');
+        d.innerHTML = n < step ? RFicon('check', 'i-16') : String(n);
+        lab.className = 'lbl-m ' + (n <= step ? 'c-heading' : 'c-muted');
+      });
+      lines.forEach(function (l, i) { l.classList.toggle('done', i + 1 < step); });
+      document.querySelectorAll('.sec[data-step]').forEach(function (sec) {
+        var n = +sec.getAttribute('data-step'), st = sec.querySelector('.state');
+        sec.classList.toggle('current', n === step); sec.classList.toggle('is-done', n < step);
+        if (st) { st.textContent = n < step ? 'Complete' : n === step ? 'In progress' : 'Not started'; st.removeAttribute('style'); if (n === step) st.style.cssText = 'background:var(--azure-50);color:var(--azure-600)'; }
+      });
+      next.querySelector('span').textContent = NEXT[step] || 'Continue';
+      back.textContent = '\u2190 Back to ' + (LABELS[step - 1] || 'paper details').toLowerCase();
+      document.getElementById('wiz-count').textContent = Math.min(step, 5) + ' of 5 steps';
+      document.getElementById('wiz-bar').style.width = (Math.min(step, 5) * 20) + '%';
+    }
+    function focusStep() {
+      var sec = document.querySelector('.sec[data-step="' + Math.min(step, 4) + '"]');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (step < 5) { step++; paint(); focusStep(); if (step === 5) RFtoast('All sections complete — review and submit'); return; }
+      form.hidden = true;
+      var done = document.getElementById('wiz-done'); done.hidden = false;
+      dots.forEach(function (st) { var d = st.querySelector('.dot-step'); d.className = 'dot-step done'; d.innerHTML = RFicon('check', 'i-16'); });
+      lines.forEach(function (l) { l.classList.add('done'); });
+      document.getElementById('wiz-count').textContent = 'Submitted';
+      document.getElementById('wiz-bar').style.width = '100%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    back.addEventListener('click', function (e) { e.preventDefault(); if (step > 1) { step--; paint(); focusStep(); } });
+    document.querySelectorAll('.dropzone').forEach(function (z) { z.setAttribute('role', 'button'); z.setAttribute('tabindex', '0'); z.setAttribute('data-toast', 'File chooser opens here (demo)'); });
+    if (rev) {
+      var b = document.getElementById('rev-banner');
+      b.hidden = false;
+      b.innerHTML = '<span class="ibox ib-40">' + RFicon('rotate-ccw', 'i-18') + '</span><div class="stack g-2"><span class="lbl-m c-heading">Revision upload for ' + rev.replace(/[^A-Z0-9-]/gi, '') + '</span><span class="b-s c-muted">Global Market Research: Consumer Trust in Cross-border E-commerce · 3 reviewer comments · due 15 Dec 2026</span></div>';
+      document.getElementById('wiz-title').textContent = 'Revision upload';
+      document.getElementById('wiz-id').textContent = rev.replace(/[^A-Z0-9-]/gi, '');
+      document.getElementById('done-title').textContent = 'Revision submitted';
+      document.getElementById('done-text').innerHTML = 'Your revised manuscript is back with the editor. Submission ID <b class="c-heading">' + rev.replace(/[^A-Z0-9-]/gi, '') + '</b>.';
+      step = 3; paint(); setTimeout(focusStep, 200);
+    } else paint();
+  })();
+</script>
+</body>
+</html>

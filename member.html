@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council member — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  /* hero */
+  .d-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .d-hero .glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(140px); pointer-events: none; }
+  .d-hero .g1 { width: 820px; height: 620px; right: -160px; top: -300px; background: rgba(28, 142, 201, .42); }
+  .d-hero .g2 { width: 600px; height: 460px; left: -240px; bottom: -320px; background: rgba(61, 214, 198, .18); }
+  .d-hero .gridbg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 80px 80px; -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); }
+  .d-hero-body { display: flex; flex-direction: column; gap: 32px; padding: 40px 0 64px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; }
+  .crumbs a:hover { color: #fff; }
+  .mh { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: center; }
+  .portrait { position: relative; width: 260px; aspect-ratio: 1; border-radius: var(--r-2xl); overflow: hidden; background: var(--glass-08); box-shadow: 0 0 0 1px var(--glass-14), 0 30px 80px rgba(0, 0, 0, .35); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .portrait::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); pointer-events: none; }
+  .mh h1 { overflow-wrap: anywhere; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font: 500 14px/20px var(--sans); color: var(--on-dark-muted); }
+  .meta > span { display: inline-flex; align-items: center; gap: 6px; }
+  .meta .i { color: var(--teal); }
+  a.tag-ondark:hover { background: var(--glass-14); }
+
+  /* body */
+  .mbody { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+  .bio { padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .bio p.para { font-size: 17px; line-height: 28px; color: var(--body); }
+  .bio p.para:first-of-type::first-letter { float: left; font: 400 64px/52px var(--serif); color: var(--azure); padding: 6px 10px 0 0; }
+  .bio ul.items { display: flex; flex-direction: column; gap: 10px; padding: 20px 24px; border-radius: var(--r-lg); background: var(--bg); }
+  .bio ul.items li { display: flex; gap: 10px; font-size: 15px; line-height: 23px; color: var(--body); }
+  .bio ul.items li .i { flex: none; margin-top: 4px; color: var(--teal-600); }
+  .src { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--muted); }
+  .aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 24px; }
+  .box { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .facts { display: flex; flex-direction: column; gap: 12px; }
+  .facts li { display: flex; gap: 10px; font-size: 14px; line-height: 20px; color: var(--body); }
+  .facts li .i { flex: none; margin-top: 2px; color: var(--azure); }
+  .kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; font-size: 14px; line-height: 20px; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; color: var(--heading); font-weight: 500; }
+  .role-box { padding: 24px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+  .role-box::before { content: ""; position: absolute; width: 320px; height: 260px; right: -120px; top: -140px; border-radius: 50%; background: rgba(28, 142, 201, .4); filter: blur(80px); }
+  .role-box > * { position: relative; }
+  .role-box li { display: flex; gap: 8px; font-size: 14px; line-height: 20px; }
+  .role-box li .i { flex: none; margin-top: 3px; color: var(--teal); }
+  .link-ondark { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/20px var(--sans); color: var(--teal); }
+  .link-ondark:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* prev / next + more */
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .pn a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); color: inherit; transition: border-color .2s, box-shadow .2s; min-width: 0; }
+  .pn a:hover { border-color: var(--azure-100); box-shadow: var(--sh-card); }
+  .pn a.next { justify-content: flex-end; text-align: right; }
+  .pn img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+  .pn .stack { min-width: 0; }
+  .flip { transform: scaleX(-1); }
+  .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .mini-m { display: flex; flex-direction: column; border-radius: var(--r-xl); overflow: hidden; background: var(--surface); border: 1px solid var(--border); color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .mini-m:hover { border-color: var(--azure-100); box-shadow: var(--sh-card); transform: translateY(-2px); }
+  .mini-m img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 22%; background: var(--subtle); }
+  .mini-m .b { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .nf { padding: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 640px; }
+
+  @media (max-width: 1180px) {
+    .mbody { grid-template-columns: minmax(0, 1fr); }
+    .aside { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .d-hero-body { padding: 24px 0 44px; gap: 24px; }
+    .mh { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .portrait { width: 168px; }
+    .bio { padding: 24px; }
+    .bio p.para { font-size: 16px; line-height: 26px; }
+    .aside { grid-template-columns: minmax(0, 1fr); }
+    .pn { grid-template-columns: minmax(0, 1fr); }
+    .nf { padding: 28px; }
+  }
+  @media (max-width: 520px) {
+    .more { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="d-hero on-dark">
+  <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="gridbg" aria-hidden="true"></span>
+  <div data-include="nav" data-theme="dark" data-active="Global Research Council"></div>
+  <div class="container d-hero-body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="council.html">Global Research Council</a><i data-i="chevron-right" class="i-14"></i><b id="crumb-name">Member</b></nav>
+    <div class="mh" id="mh">
+      <div class="portrait"><img id="m-photo" src="assets/img/council/mohammad-musa.jpg" alt=""></div>
+      <div class="stack g-16">
+        <span class="overline overline-line" id="m-position">Member, Global Research Council</span>
+        <h1 class="d-l c-white" id="m-name">Prof. Mohammad Musa</h1>
+        <p class="b-l" id="m-role" style="max-width:640px"></p>
+        <div class="meta" id="m-meta"></div>
+        <div class="row wrap g-12" style="margin-top:8px">
+          <a class="btn btn-primary" id="m-contact" href="help.html#contact">Contact through Research Floor <i data-i="mail"></i></a>
+          <a class="btn btn-glass" href="member.html" data-copy-link>Share profile <i data-i="share-2"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="section" style="padding:56px 0 88px">
+  <div class="container">
+    <div class="mbody" id="mbody">
+      <article class="card bio" aria-labelledby="bio-h">
+        <span class="overline">Biography</span>
+        <h2 class="d-s" id="bio-h">About <em id="bio-first">the member</em></h2>
+        <div class="stack g-16" id="m-bio"></div>
+      </article>
+      <aside class="aside">
+        <section class="card box" aria-labelledby="glance-h">
+          <h2 class="h4" id="glance-h">At a glance</h2>
+          <dl class="kv" id="m-kv"></dl>
+          <ul class="facts" id="m-facts"></ul>
+        </section>
+        <section class="card box" aria-labelledby="areas-h">
+          <h2 class="h4" id="areas-h">Areas of expertise</h2>
+          <div class="tags" id="m-areas"></div>
+          <div class="stack g-8" style="padding-top:14px;border-top:1px solid var(--border)">
+            <a class="link" id="m-pubs" href="publications.html">Publications in this subject <i data-i="arrow-right" class="i-14"></i></a>
+            <a class="link" id="m-subj" href="publications.html">Subject page <i data-i="arrow-right" class="i-14"></i></a>
+          </div>
+        </section>
+        <section class="role-box on-dark" aria-labelledby="role-h">
+          <span class="overline">Council role</span>
+          <h2 class="h4 c-white" id="role-h">Member, Global Research Council</h2>
+          <p class="b-s" id="role-what"></p>
+          <ul class="stack g-8" id="role-can"></ul>
+          <a class="link-ondark" href="council.html#structure">How the council is structured <i data-i="arrow-right" class="i-14"></i></a>
+        </section>
+      </aside>
+    </div>
+    <nav class="pn" id="pn" aria-label="More council members"></nav>
+
+    <div class="card nf" id="not-found" hidden>
+      <span class="ibox ib-subtle"><i data-i="users" class="i-22"></i></span>
+      <h2 class="d-s">Member not found</h2>
+      <p class="b-m c-muted">This council member’s profile isn’t available. They may have left the council, or the link may be incomplete.</p>
+      <a class="btn btn-primary" href="council.html">See all council members <i data-i="arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MORE MEMBERS ============ -->
+<section class="section section-white" id="more-sec" style="padding:80px 0 96px">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:32px">
+      <div class="copy"><span class="overline overline-line">Global Research Council</span><h2 class="d-s">More council <em>members</em></h2></div>
+      <a class="btn btn-secondary" href="council.html">View all members <i data-i="arrow-right"></i></a>
+    </div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/roles.js"></script>
+<script src="assets/js/council.js"></script>
+<script>
+  (function () {
+    var C = window.RF_COUNCIL || [], R = (window.RF_ROLES || {})['council-member'];
+    var ic = function (n, c) { return window.RFicon ? window.RFicon(n, c || 'i-14') : ''; };
+    var subjUrl = window.RFsubjectUrl || function () { return 'publications.html'; };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var id = new URLSearchParams(location.search).get('id');
+    var idx = -1; C.forEach(function (m, i) { if (m.id === id) idx = i; });
+    if (!id && C.length) idx = 0;                 // member.html on its own shows the first member
+    var $ = function (x) { return document.getElementById(x); };
+
+    if (idx < 0) {
+      $('mh').hidden = true; $('mbody').hidden = true; $('pn').hidden = true; $('more-sec').hidden = true;
+      $('not-found').hidden = false; $('crumb-name').textContent = 'Member not found';
+      document.title = 'Member not found — Research Floor';
+      return;
+    }
+    var m = C[idx];
+    document.title = m.name + ' — Global Research Council — Research Floor';
+    $('crumb-name').textContent = m.name;
+    $('m-photo').src = m.photo; $('m-photo').alt = 'Portrait of ' + m.name;
+    $('m-name').textContent = m.name;
+    $('m-position').textContent = m.position;
+    $('m-role').textContent = m.role;
+    $('m-meta').innerHTML = '<a class="tag tag-ondark" href="' + subjUrl(m.subject) + '">' + ic('book-open') + esc(m.subject) + '</a>' +
+      '<span>' + ic('briefcase', 'i-16') + esc(m.org) + '</span>' + (m.place ? '<span>' + ic('map-pin', 'i-16') + esc(m.place) + '</span>' : '');
+    $('m-contact').href = 'help.html?to=' + encodeURIComponent(m.name) + '#contact';
+    document.querySelector('[data-copy-link]').setAttribute('href', 'member.html?id=' + m.id);
+
+    // biography: the member's own text, word for word
+    $('bio-first').textContent = m.name.replace(/^((Prof|Dr)\.\s*)+/, '');
+    var paras = m.bio.map(function (p) { return '<p class="para">' + esc(p) + '</p>'; });
+    if (m.list) {   // lists (articles, publications) stay where they sit in the original biography
+      var at = m.list_at == null ? paras.length : m.list_at;
+      paras.splice(at, 0, '<ul class="items">' + m.list.map(function (li) { return '<li>' + ic('check') + '<span>' + esc(li) + '</span></li>'; }).join('') + '</ul>');
+    }
+    $('m-bio').innerHTML = paras.join('');
+
+    $('m-kv').innerHTML = '<dt>Position</dt><dd>' + esc(m.position) + '</dd><dt>Subject</dt><dd>' + esc(m.subject) + '</dd>' +
+      '<dt>Organization</dt><dd>' + esc(m.org) + '</dd>' + (m.place ? '<dt>Based in</dt><dd>' + esc(m.place) + '</dd>' : '');
+    $('m-facts').innerHTML = m.facts.map(function (f) { return '<li>' + ic('badge-check', 'i-16') + '<span>' + esc(f) + '</span></li>'; }).join('');
+    $('m-areas').innerHTML = m.areas.map(function (a) { return '<span class="tag">' + esc(a) + '</span>'; }).join('');
+    $('m-pubs').innerHTML = 'Publications in ' + esc(m.subject) + ' ' + ic('arrow-right');
+    $('m-pubs').href = 'publications.html?subject=' + encodeURIComponent(m.subject);
+    $('m-subj').innerHTML = esc(m.subject) + ' subject page ' + ic('arrow-right');
+    $('m-subj').href = subjUrl(m.subject);
+    if (R) {
+      $('role-what').textContent = R.what;
+      $('role-can').innerHTML = R.can.map(function (c) { return '<li>' + ic('check') + '<span>' + esc(c) + '</span></li>'; }).join('');
+    }
+
+    // previous / next member, in council order
+    var prev = C[(idx - 1 + C.length) % C.length], next = C[(idx + 1) % C.length];
+    $('pn').innerHTML =
+      '<a href="member.html?id=' + prev.id + '"><span class="ibox ib-36 ib-subtle ib-round">' + ic('arrow-right', 'i-16 flip') + '</span><img src="' + prev.photo + '" alt=""><span class="stack g-2"><span class="b-xs c-muted">Previous member</span><span class="lbl-m c-heading">' + esc(prev.name) + '</span></span></a>' +
+      '<a class="next" href="member.html?id=' + next.id + '"><span class="stack g-2"><span class="b-xs c-muted">Next member</span><span class="lbl-m c-heading">' + esc(next.name) + '</span></span><img src="' + next.photo + '" alt=""><span class="ibox ib-36 ib-subtle ib-round">' + ic('arrow-right', 'i-16') + '</span></a>';
+
+    // four more members, same subject first
+    var others = C.filter(function (o) { return o.id !== m.id; });
+    others.sort(function (a, b) { return (b.subject === m.subject) - (a.subject === m.subject); });
+    $('more').innerHTML = others.slice(0, 4).map(function (o) {
+      return '<a class="mini-m" href="member.html?id=' + o.id + '"><img src="' + o.photo + '" alt="" loading="lazy"><span class="b"><span class="overline">' + esc(o.subject) + '</span>' +
+        '<span class="lbl-l c-heading">' + esc(o.name) + '</span><span class="b-xs c-muted">' + esc(o.org) + '</span></span></a>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

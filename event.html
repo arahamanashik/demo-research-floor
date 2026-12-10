@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Research Conference 2027 — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .ehead { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); }
+  .ehead::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--img, url(assets/img/conference.jpg)) center / cover; }
+  .ehead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 22, 40, .96) 0%, rgba(10, 22, 40, .82) 45%, rgba(10, 22, 40, .45) 100%), linear-gradient(0deg, rgba(10, 22, 40, .9) 0%, rgba(10, 22, 40, 0) 50%); }
+  .ehead-body { padding: 56px 0 64px; display: flex; flex-direction: column; gap: 22px; max-width: 860px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; } .crumbs a:hover { color: #fff; }
+  .ehead .sub { font: 400 italic 26px/32px var(--serif); color: var(--teal); }
+  .efacts { display: flex; flex-wrap: wrap; gap: 12px 28px; font: 500 14px/20px var(--sans); color: rgba(255, 255, 255, .88); }
+  .efacts span { display: inline-flex; align-items: center; gap: 8px; }
+  .efacts .i { width: 18px; height: 18px; color: var(--teal); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; padding: 48px 0 96px; }
+  .main-col { display: flex; flex-direction: column; gap: 48px; min-width: 0; }
+  .main-col > section { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .prose p { font-size: 17px; line-height: 28px; color: var(--body); max-width: 760px; }
+  .prose p + p { margin-top: 12px; }
+  .day-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .agenda { border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); overflow: hidden; }
+  .slot { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px 22px; border-top: 1px solid var(--border); }
+  .slot:first-child { border-top: 0; }
+  .slot .t { font: 600 14px/20px var(--sans); color: var(--azure-600); }
+  .slot .kind { font: 500 12px/16px var(--sans); color: var(--muted); white-space: nowrap; padding: 3px 10px; border-radius: var(--r-pill); background: var(--subtle); }
+  .slot.key { background: var(--azure-50); }
+  .slot.key .kind { background: var(--azure); color: #fff; }
+  .slot.brk { background: var(--bg); }
+  .speakers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .speaker { display: flex; gap: 14px; align-items: flex-start; padding: 18px; }
+  .venue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .venue .card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .reg { padding: 32px; border-radius: var(--r-2xl); background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 22px; }
+  .radios { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  .success, .closed { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border-radius: var(--r-xl); background: var(--teal-50); }
+  .closed { background: var(--bg); border: 1px solid var(--border); }
+  .success[hidden], .closed[hidden], .reg [hidden] { display: none !important; }
+  .success .h2:focus { outline: none; }
+  .regno { font: 600 22px/28px var(--sans); letter-spacing: .02em; color: var(--heading); padding: 10px 16px; border-radius: var(--r-md); background: #fff; border: 1px dashed var(--teal-600); }
+  .aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .aside .card { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; }
+  .kv span:first-child { color: var(--muted); }
+  .kv b { color: var(--heading); font-weight: 500; text-align: right; }
+  .meter .bar { height: 8px; border-radius: 8px; background: var(--subtle); overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; border-radius: 8px; background: var(--grad-mark); }
+  .more-ev a { display: flex; gap: 12px; align-items: flex-start; padding-top: 12px; border-top: 1px solid var(--border); }
+  .more-ev a:first-of-type { border-top: 0; padding-top: 0; }
+  .datebox { width: 48px; flex: none; border-radius: var(--r-md); background: var(--azure-50); color: var(--azure-600); display: flex; flex-direction: column; align-items: center; padding: 5px 0; }
+  .datebox b { font: 600 18px/22px var(--sans); color: var(--heading); }
+  .datebox span { font: 600 10px/14px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .org { display: flex; align-items: center; gap: 12px; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } .aside { position: static; } }
+  @media (max-width: 860px) {
+    .ehead-body { padding: 32px 0 40px; gap: 16px; }
+    .ehead .sub { font-size: 21px; line-height: 26px; }
+    .layout { padding: 28px 0 64px; gap: 32px; }
+    .main-col { gap: 36px; }
+    .slot { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 16px; }
+    .slot .kind { justify-self: start; }
+    .speakers, .venue { grid-template-columns: minmax(0, 1fr); }
+    .reg { padding: 20px; }
+    .success, .closed { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ehead on-dark" id="ehead">
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container">
+    <div class="ehead-body">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="news.html?tab=events">Events</a><i data-i="chevron-right" class="i-14"></i><b id="crumb-title">Global Research Conference 2027</b></nav>
+      <div class="row wrap g-8" id="e-badges"><span class="badge badge-glass"><i data-i="presentation"></i>Conference</span><span class="badge" style="background:rgba(61,214,198,.16);color:var(--teal)"><i data-i="circle-check"></i>Registration open</span></div>
+      <div class="stack g-8"><h1 class="d-l" id="e-title">Global Research Conference 2027</h1><span class="sub" id="e-sub">Innovation for a Sustainable Future</span></div>
+      <div class="efacts" id="e-facts"></div>
+      <div class="row wrap g-10" id="e-ctas">
+        <a class="btn btn-lg btn-primary" href="#register" id="cta-reg">Register now <i data-i="arrow-right"></i></a>
+        <a class="btn btn-lg btn-glass" href="#programme">View programme</a>
+        <button class="btn btn-lg btn-glass" type="button" data-ics><i data-i="calendar-days"></i>Add to calendar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+  <div class="main-col">
+    <section id="about" aria-labelledby="about-h">
+      <h2 class="h2" id="about-h">About this event</h2>
+      <div class="prose" id="e-body"></div>
+      <div class="tags" id="e-tracks"></div>
+    </section>
+
+    <section id="programme" aria-labelledby="prog-h">
+      <div class="row between wrap g-12"><h2 class="h2" id="prog-h">Programme</h2><span class="b-s c-muted" id="prog-note">All times Dhaka (GMT+6)</span></div>
+      <div class="day-tabs"><div class="seg" id="day-tabs" role="tablist" aria-label="Programme days"></div></div>
+      <div class="agenda" id="agenda"></div>
+    </section>
+
+    <section id="speakers" aria-labelledby="spk-h">
+      <h2 class="h2" id="spk-h">Keynote speakers</h2>
+      <div class="speakers" id="e-speakers"></div>
+    </section>
+
+    <section id="venue" aria-labelledby="venue-h">
+      <h2 class="h2" id="venue-h">Venue &amp; travel</h2>
+      <div class="venue" id="e-venue"></div>
+    </section>
+
+    <section id="register" aria-labelledby="reg-h">
+      <div class="reg">
+        <div class="stack g-6"><span class="overline" id="reg-over">Registration · closes 5 Jan 2027</span><h2 class="d-xs" id="reg-h">Register for the conference</h2><p class="b-s c-muted" id="reg-lead">Free for registered Research Floor researchers. Confirmed attendees receive an e-ticket and, for online attendance, the live-stream link.</p></div>
+        <form class="form-grid" id="reg-form" data-success="#register-done">
+          <div class="field"><label for="r-name">Full name *</label><div class="control"><i data-i="user" class="i-18"></i><input id="r-name" required autocomplete="name"></div></div>
+          <div class="field"><label for="r-email">Email *</label><div class="control"><i data-i="mail" class="i-18"></i><input id="r-email" type="email" required autocomplete="email"></div></div>
+          <div class="field"><label for="r-aff">Institution / affiliation *</label><div class="control"><i data-i="building-2" class="i-18"></i><input id="r-aff" required></div></div>
+          <div class="field"><label for="r-country">Country *</label><div class="control"><select id="r-country" required><option value="">Choose a country</option><option>Bangladesh</option><option>India</option><option>Pakistan</option><option>Nepal</option><option>Sri Lanka</option><option>Malaysia</option><option>Indonesia</option><option>Japan</option><option>South Korea</option><option>Saudi Arabia</option><option>United Arab Emirates</option><option>Nigeria</option><option>Kenya</option><option>United Kingdom</option><option>Germany</option><option>United States</option><option>Other</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+          <div class="field span-2" id="attend-field"><span class="label">How will you attend? *</span><div class="radios"><label class="check" id="opt-person"><input type="radio" name="r-attend" value="In person" checked>In person, Dhaka</label><label class="check"><input type="radio" name="r-attend" value="Online">Online (live stream)</label></div></div>
+          <div class="field"><label for="r-role">I am joining as *</label><div class="control"><select id="r-role" required><option>Attendee</option><option>Presenter (accepted paper)</option><option>Student / young researcher</option><option>Institute or partner representative</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+          <div class="field"><label for="r-track">Main interest</label><div class="control"><select id="r-track"><option>All subjects</option><option>Economics</option><option>Business Studies</option><option>ICT</option><option>Agriculture</option><option>Textile</option><option>Marketing Studies</option><option>Statistics</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>FMCG</option><option>Tourism</option><option>Medical Science</option><option>Social Awareness</option><option>Banking and Finance</option><option>Psychology</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+          <div class="field span-2"><label for="r-paper">Publication or submission ID (presenters)</label><div class="control"><i data-i="file-text" class="i-18"></i><input id="r-paper" placeholder="e.g. RF-SUB-2026-0794"></div></div>
+          <div class="field span-2"><label for="r-needs">Accessibility or dietary needs</label><div class="control textarea"><textarea id="r-needs" rows="2" style="min-height:64px" placeholder="Optional"></textarea></div></div>
+          <label class="check span-2"><input type="checkbox" required>I agree to the event code of conduct and to receive event emails from Research Floor.</label>
+          <div class="span-2 row wrap g-12"><button class="btn btn-lg btn-primary" type="submit">Register <i data-i="arrow-right"></i></button><span class="b-xs c-muted">Already have an account? <a class="c-azure" href="auth.html?tab=login">Log in</a> to fill this in automatically.</span></div>
+        </form>
+        <div class="success" id="register-done" hidden>
+          <span class="ibox ib-48 ib-teal ib-round"><i data-i="circle-check" class="i-22"></i></span>
+          <h2 class="h2">You’re registered</h2>
+          <p class="b-m">Your registration number is below. We’ve emailed your confirmation and e-ticket.</p>
+          <span class="regno" id="regno">GRC27-0213</span>
+          <div class="row wrap g-10"><button class="btn btn-primary" type="button" data-ics><i data-i="calendar-days"></i>Add to calendar</button><a class="btn btn-secondary" href="dashboard.html">Go to my dashboard</a><a class="btn btn-ghost" href="news.html?tab=events">More events <i data-i="arrow-right"></i></a></div>
+        </div>
+        <div class="closed" id="reg-closed" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="aside" aria-label="Event summary">
+    <div class="card">
+      <div class="row between g-8"><h2 class="h4">At a glance</h2><span class="status st-approved" id="side-status">Open</span></div>
+      <div class="meter stack g-6" id="side-meter"><div class="row between"><span class="lbl-s c-heading" id="seats-txt">212 of 300 seats registered</span><span class="b-xs c-muted" id="seats-pct">71%</span></div><div class="bar"><i id="seats-bar" style="width:71%"></i></div></div>
+      <div class="stack g-10" id="side-kv"></div>
+      <a class="btn btn-primary btn-block" href="#register" id="side-reg">Register now <i data-i="arrow-right"></i></a>
+      <div class="row g-10"><button class="btn btn-sm btn-secondary" type="button" data-ics style="flex:1"><i data-i="calendar-days"></i>Calendar</button><button class="btn btn-sm btn-secondary" type="button" data-copy-link style="flex:1"><i data-i="share-2"></i>Share</button></div>
+    </div>
+    <div class="card">
+      <h2 class="h4">Organized by</h2>
+      <div class="org"><span class="ibox ib-40 ib-grad ib-round"><span class="lbl-s">RF</span></span><div class="stack"><span class="lbl-m c-heading">Research Floor</span><span class="b-xs c-muted" id="org-with">with the Global Research Council</span></div></div>
+      <div class="org" id="org-partner"><span class="ibox ib-40 ib-azure ib-round"><i data-i="handshake" class="i-18"></i></span><div class="stack"><span class="lbl-m c-heading">Chittagong Centre for Marine Studies</span><span class="b-xs c-muted">Co-organizer · Associate institute</span></div></div>
+      <a class="link" href="directory.html?type=orgs">Become an event partner <i data-i="arrow-right" class="i-16"></i></a>
+    </div>
+    <div class="card more-ev">
+      <div class="row between"><h2 class="h4">More events</h2><a class="lbl-s c-azure" href="news.html?tab=events">All events</a></div>
+      <div class="stack g-12" id="more-ev"></div>
+    </div>
+  </aside>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Sample events — match the Events list in admin-content.html. ?id=1 (default) is the Global Research Conference 2027. */
+  var EV = {
+    1: { title: 'Global Research Conference 2027', sub: 'Innovation for a Sustainable Future', kind: 'Conference', icon: 'presentation', img: 'conference', state: 'open',
+      date: '14 – 16 Jan 2027', time: '09:00 – 18:00 daily', venue: 'Research Floor Convention Hall, Dhaka', mode: 'Hybrid · in person & live stream', length: '3 days · 40+ sessions',
+      seats: 212, cap: 300, capS: 'seats', dead: '5 Jan 2027', fee: 'Free for registered researchers', code: 'GRC27',
+      ics: ['20270114T030000Z', '20270116T120000Z'], loc: 'Research Floor Convention Hall, Dhaka, Bangladesh',
+      body: ['The Global Research Conference 2027 brings together researchers, reviewers and partner institutions from the Research Floor network for three days of <b>keynote talks, paper presentations and hands-on workshops</b>.',
+        'Sessions cover all 16 research subjects, with a dedicated track for young researchers and a showcase on sustainable tourism research. Every session is streamed live for online attendees, and recordings are shared with registered participants after the event.'],
+      tracks: ['All 16 subjects', 'Young researchers track', 'Sustainable tourism showcase', 'Institutes & partners forum', 'Poster session'],
+      days: [
+        ['Day 1 · Thu 14 Jan', [['09:00', 'Registration and welcome coffee', 'Foyer', 'brk'], ['09:30', 'Opening session with the Global Research Council', 'Main hall'], ['10:15', 'Keynote: Open science and the next decade of research — Dr. Yuki Tanaka', 'Main hall', 'key'], ['11:30', 'Paper sessions: Economics · ICT · Medical Science', 'Rooms A–C'], ['13:00', 'Lunch', 'Terrace', 'brk'], ['14:00', 'Workshop: Writing for double-blind peer review', 'Room A'], ['16:00', 'Poster session and networking', 'Exhibition hall'], ['18:00', 'Welcome reception', 'Terrace', 'brk']]],
+        ['Day 2 · Fri 15 Jan', [['09:30', 'Keynote: Wellbeing, technology and the young researcher — Dr. Hannah Clarke', 'Main hall', 'key'], ['10:45', 'Paper sessions: Agriculture · Tourism · Banking and Finance', 'Rooms A–C'], ['13:00', 'Lunch', 'Terrace', 'brk'], ['14:00', 'Young researchers track: mentorship speed-meetings', 'Room B'], ['15:30', 'Panel: Research for social awareness and CSR', 'Main hall'], ['17:00', 'Sustainable tourism research showcase', 'Exhibition hall']]],
+        ['Day 3 · Sat 16 Jan', [['09:30', 'Keynote: Health research in low-resource settings — Dr. Amina Yusuf', 'Main hall', 'key'], ['10:45', 'Paper sessions: Statistics · Physics · Chemistry', 'Rooms A–C'], ['12:30', 'Lunch', 'Terrace', 'brk'], ['13:30', 'Institutes & partners forum', 'Room C'], ['15:00', 'Best presentation awards', 'Main hall'], ['16:00', 'Closing session and 2028 announcement', 'Main hall', 'key']]]
+      ],
+      speakers: [['Dr. Yuki Tanaka', 'Principal Research Fellow · Kyoto Institute of Physics', 'Open science and the next decade of research'], ['Dr. Hannah Clarke', 'Principal Research Fellow · Meridian College London', 'Wellbeing, technology and the young researcher'], ['Dr. Amina Yusuf', 'Senior Research Consultant · Lagos Research Institute', 'Health research in low-resource settings'], ['Dr. Farzana Haque', 'Senior Research Consultant · Delta University, Dhaka', 'Sustainable textiles: from lab to factory floor']],
+      venueTxt: ['Research Floor Convention Hall', 'Central Dhaka, 25 minutes from Hazrat Shahjalal International Airport. Step-free access, prayer rooms and a quiet room are available.'],
+      partner: true },
+    2: { title: 'Young Researchers Workshop: Writing for Peer Review', sub: 'A practical afternoon for first-time authors', kind: 'Workshop', icon: 'pen-line', img: 'conference', state: 'open', online: true,
+      date: 'Sun 20 Dec 2026', time: '14:00 – 17:00 Dhaka time', venue: 'Online', mode: 'Live on Zoom · recording for attendees', length: '3 hours · 5 sessions',
+      seats: 96, cap: 150, capS: 'places', dead: '18 Dec 2026', fee: 'Free', code: 'YRW26',
+      ics: ['20261220T080000Z', '20261220T110000Z'], loc: 'Online',
+      body: ['A hands-on workshop for early-career researchers preparing their first submission. Senior reviewers explain how papers are read during <b>double-blind peer review</b>, and what makes a methods section and a response letter convincing.',
+        'Bring a draft abstract: in the last session, volunteers get live feedback from the panel.'],
+      tracks: ['First-time authors', 'Peer review', 'Methods writing', 'Responding to reviewers'],
+      days: [['Sun 20 Dec', [['14:00', 'Welcome and how Research Floor review works', 'Online'], ['14:15', 'How reviewers read your paper', 'Online', 'key'], ['15:00', 'Structuring a convincing methods section', 'Online'], ['15:45', 'Break', 'Online', 'brk'], ['16:00', 'Responding to reviewer comments', 'Online'], ['16:40', 'Live abstract clinic and Q&A', 'Online']]]],
+      speakers: [['Dr. Amina Yusuf', 'Senior Research Consultant · Lagos Research Institute', 'How reviewers read your paper'], ['Dr. Kenji Mori', 'Research Fellow · Kanto University of Commerce', 'Responding to reviewer comments']],
+      venueTxt: ['Online on Zoom', 'The joining link and calendar invite are emailed after registration. Live captions are provided.'] },
+    3: { title: 'Seminar on Sustainable Tourism Research', sub: 'Coastal tourism, communities and climate', kind: 'Seminar', icon: 'mountain', img: 'coast', state: 'today',
+      date: 'Tue 8 Dec 2026', time: '10:00 – 16:00', venue: 'Research Floor Coastal Office, Cox’s Bazar', mode: 'In person', length: '1 day · 8 talks',
+      seats: 120, cap: 120, capS: 'seats', dead: '1 Dec 2026', fee: 'Free', code: 'STR26',
+      ics: ['20261208T040000Z', '20261208T100000Z'], loc: 'Cox’s Bazar, Bangladesh',
+      body: ['Researchers, local tourism operators and community leaders meet to discuss how coastal tourism can grow without harming livelihoods or ecosystems.',
+        'Talks draw on the <b>Coastal Livelihoods Research Initiative</b> and the Heritage Tourism Documentation Project.'],
+      tracks: ['Tourism', 'Social Awareness', 'Agriculture', 'Community research'],
+      days: [['Tue 8 Dec', [['10:00', 'Opening remarks', 'Hall 1'], ['10:20', 'Keynote: Tourism that communities can live with', 'Hall 1', 'key'], ['11:30', 'Findings from the Coastal Livelihoods Research Initiative', 'Hall 1'], ['13:00', 'Lunch', 'Garden', 'brk'], ['14:00', 'Panel: Heritage sites and responsible visitor numbers', 'Hall 1'], ['15:30', 'Field visit briefing and close', 'Hall 1']]]],
+      speakers: [['Dr. Lucía Martín', 'Senior Research Consultant · Iberian School of Economics', 'Tourism that communities can live with']],
+      venueTxt: ['Research Floor Coastal Office', 'A short walk from the beach road. Hotels nearby are listed in the tourism directory.'] },
+    4: { title: 'Annual Award Ceremony 2026', sub: 'Celebrating research that brings innovation', kind: 'Award ceremony', icon: 'award', img: 'trophy', state: 'ended',
+      date: 'Sat 28 Nov 2026', time: '17:00 – 21:00', venue: 'Research Floor Convention Hall, Dhaka', mode: 'In person · streamed', length: '1 evening · 3 award categories',
+      seats: 260, cap: 260, capS: 'guests', dead: '20 Nov 2026', fee: 'By invitation', code: 'AAC26',
+      ics: ['20261128T110000Z', '20261128T150000Z'], loc: 'Research Floor Convention Hall, Dhaka, Bangladesh',
+      body: ['The Annual Award Ceremony honoured this year’s Best Paper, Young Researcher and Social Awareness award winners in front of 260 guests from the Research Floor network.',
+        'The Best Paper Award in Economics went to <b>Remittances, Household Resilience and Rural Consumption</b>.'],
+      tracks: ['Best Paper Award', 'Young Researcher Award', 'Social Awareness Award'],
+      days: [['Sat 28 Nov', [['17:00', 'Guest arrival', 'Foyer', 'brk'], ['17:30', 'Welcome from the Global Research Council', 'Main hall'], ['18:00', 'Best Paper Awards', 'Main hall', 'key'], ['19:00', 'Young Researcher Awards', 'Main hall', 'key'], ['20:00', 'Dinner', 'Terrace', 'brk']]]],
+      speakers: [],
+      venueTxt: ['Research Floor Convention Hall', 'Central Dhaka. The 2027 ceremony will be announced at the Global Research Conference.'],
+      recap: ['See the 2026 winners', 'news.html?tab=awards#winners'] },
+    5: { title: 'CSR & Social Awareness Forum', sub: 'Partners and researchers working for communities', kind: 'Forum', icon: 'heart-handshake', img: 'resort', state: 'ended',
+      date: 'Mon 12 Oct 2026', time: '10:00 – 17:00', venue: 'Sylhet', mode: 'In person', length: '1 day · 6 sessions',
+      seats: 140, cap: 150, capS: 'seats', dead: '5 Oct 2026', fee: 'Free', code: 'CSR26',
+      ics: ['20261012T040000Z', '20261012T110000Z'], loc: 'Sylhet, Bangladesh',
+      body: ['Associate organizations, CSR partners and researchers met to plan community research for 2027. The forum launched the <b>CSR Partnership: Rural Health Research</b>, which starts in February 2027.'],
+      tracks: ['CSR', 'Social Awareness', 'Medical Science', 'Partnerships'],
+      days: [['Mon 12 Oct', [['10:00', 'Opening and partner introductions', 'Hall'], ['11:00', 'Community research that lasts', 'Hall', 'key'], ['13:00', 'Lunch', 'Garden', 'brk'], ['14:00', 'Working groups: health, education, livelihoods', 'Rooms 1–3'], ['16:00', 'Launch of the Rural Health Research partnership', 'Hall']]]],
+      speakers: [],
+      venueTxt: ['Sylhet', 'Hosted with local associate organizations.'],
+      recap: ['See the programme it launched', 'news.html?tab=programs'] }
+  };
+  var q = new URLSearchParams(location.search), id = EV[q.get('id')] ? q.get('id') : '1', E = EV[id];
+  var ic = function (n, c) { return window.RFicon ? window.RFicon(n, c) : ''; };
+
+  function render() {
+    document.title = E.title + ' — Research Floor';
+    document.getElementById('ehead').style.setProperty('--img', 'url(assets/img/' + E.img + '.jpg)');
+    document.getElementById('crumb-title').textContent = E.title;
+    document.getElementById('e-title').textContent = E.title;
+    document.getElementById('e-sub').textContent = E.sub;
+    var st = { open: ['Registration open', 'rgba(61,214,198,.16)', 'var(--teal)', 'circle-check'], today: ['Happening today', 'rgba(245,181,68,.16)', 'var(--amber)', 'clock'], ended: ['Event ended', 'rgba(255,255,255,.12)', '#fff', 'history'] }[E.state];
+    document.getElementById('e-badges').innerHTML = '<span class="badge badge-glass">' + ic(E.icon) + E.kind + '</span><span class="badge" style="background:' + st[1] + ';color:' + st[2] + '">' + ic(st[3]) + st[0] + '</span>';
+    document.getElementById('e-facts').innerHTML = [['calendar', E.date], ['clock', E.time], ['map-pin', E.venue + (E.online ? '' : ' · ' + E.mode)], ['users', E.state === 'ended' ? E.seats + ' ' + E.capS + ' attended' : E.seats + ' of ' + E.cap + ' ' + E.capS + ' registered']]
+      .map(function (f) { return '<span>' + ic(f[0]) + f[1] + '</span>'; }).join('');
+    document.getElementById('e-body').innerHTML = E.body.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    document.getElementById('e-tracks').innerHTML = E.tracks.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
+
+    // programme day tabs
+    var tabs = document.getElementById('day-tabs');
+    tabs.innerHTML = E.days.map(function (d, i) { return '<button type="button" role="tab" data-day="' + i + '"' + (i ? '' : ' class="on" aria-selected="true"') + '>' + d[0] + '</button>'; }).join('');
+    tabs.parentNode.hidden = E.days.length < 2;
+    showDay(0);
+    tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-day]'); if (!b) return; tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); }); showDay(+b.getAttribute('data-day')); });
+    document.getElementById('prog-note').textContent = E.online ? 'All times Dhaka (GMT+6)' : 'All times local (GMT+6)';
+
+    var sp = document.getElementById('speakers');
+    sp.hidden = !E.speakers.length;
+    document.getElementById('spk-h').textContent = E.speakers.length > 1 ? 'Keynote speakers' : 'Keynote speaker';
+    document.getElementById('e-speakers').innerHTML = E.speakers.map(function (s) {
+      var ini = s[0].replace(/^Dr\.\s+/, '').split(' '); ini = ini[0][0] + ini[ini.length - 1][0];
+      return '<div class="card speaker"><span class="avatar av-grad">' + ini + '</span><div class="stack g-4"><span class="lbl-m c-heading">' + s[0] + '</span><span class="b-xs c-muted">' + s[1] + '</span><span class="b-s c-azure">“' + s[2] + '”</span></div></div>';
+    }).join('');
+
+    var v = E.venueTxt;
+    document.getElementById('e-venue').innerHTML =
+      '<div class="card"><span class="ibox ib-40 ib-azure">' + ic(E.online ? 'monitor' : 'map-pin', 'i-18') + '</span><h3 class="h4">' + v[0] + '</h3><p class="b-s c-muted">' + v[1] + '</p></div>' +
+      (E.online
+        ? '<div class="card"><span class="ibox ib-40 ib-teal">' + ic('circle-check', 'i-18') + '</span><h3 class="h4">What you need</h3><p class="b-s c-muted">A laptop or phone with a stable connection. Help with access is on the <a class="c-azure" href="help.html#contact">contact page</a>.</p></div>'
+        : '<div class="card"><span class="ibox ib-40 ib-teal">' + ic('hotel', 'i-18') + '</span><h3 class="h4">Where to stay</h3><p class="b-s c-muted">Hotels, motels and restaurants near the venue, with researcher reviews.</p><a class="link" href="tourism.html#stays">Browse hotels &amp; restaurants ' + ic('arrow-right', 'i-16') + '</a><a class="link" href="tourism.html#places">Things to see nearby ' + ic('arrow-right', 'i-16') + '</a></div>');
+
+    // registration state
+    var pct = Math.round(E.seats / E.cap * 100);
+    document.getElementById('seats-txt').textContent = E.state === 'ended' ? E.seats + ' ' + E.capS + ' attended' : E.seats + ' of ' + E.cap + ' ' + E.capS + ' registered';
+    document.getElementById('seats-pct').textContent = pct + '%';
+    document.getElementById('seats-bar').style.width = pct + '%';
+    document.getElementById('side-kv').innerHTML = [['Date', E.date], ['Time', E.time], ['Where', E.online ? 'Online' : E.venue], ['Format', E.mode], ['Fee', E.fee], ['Registration', E.state === 'open' ? 'Closes ' + E.dead : 'Closed']]
+      .map(function (k) { return '<div class="kv"><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('');
+    var ss = document.getElementById('side-status');
+    ss.textContent = { open: 'Open', today: 'Today', ended: 'Ended' }[E.state];
+    ss.className = 'status ' + { open: 'st-approved', today: 'st-peer', ended: 'st-awaiting' }[E.state];
+    document.getElementById('regno').textContent = E.code + '-' + String(E.seats + 1).padStart(4, '0');
+    document.getElementById('org-partner').hidden = !E.partner;
+    if (E.online) { document.getElementById('opt-person').remove(); document.querySelector('input[name="r-attend"]').checked = true; }
+    document.getElementById('reg-over').textContent = 'Registration · ' + (E.state === 'open' ? 'closes ' + E.dead : 'closed');
+    document.getElementById('reg-h').textContent = 'Register for the ' + E.kind.toLowerCase();
+    document.getElementById('reg-lead').textContent = E.online ? 'Free. The joining link is emailed after you register.' : (E.fee === 'Free for registered researchers' ? 'Free for registered Research Floor researchers. Confirmed attendees receive an e-ticket and, for online attendance, the live-stream link.' : E.fee + '. Confirmed attendees receive an e-ticket by email.');
+
+    if (E.state !== 'open') {
+      document.getElementById('reg-form').hidden = true;
+      var cl = document.getElementById('reg-closed');
+      cl.hidden = false;
+      cl.innerHTML = E.state === 'today'
+        ? '<span class="ibox ib-48 ib-warning ib-round">' + ic('clock', 'i-22') + '</span><h2 class="h2">Happening today</h2><p class="b-m">Registration closed on ' + E.dead + ' with all ' + E.cap + ' seats taken. A summary of the talks will be published in News.</p><div class="row wrap g-10"><a class="btn btn-primary" href="news.html">Read the latest news</a><a class="btn btn-secondary" href="news.html?tab=events">Upcoming events</a></div>'
+        : '<span class="ibox ib-48 ib-subtle ib-round">' + ic('history', 'i-22') + '</span><h2 class="h2">This event has ended</h2><p class="b-m">Thank you to everyone who joined. ' + E.body[1 < E.body.length ? 1 : 0].replace(/<[^>]+>/g, '') + '</p><div class="row wrap g-10"><a class="btn btn-primary" href="' + E.recap[1] + '">' + E.recap[0] + ' ' + ic('arrow-right') + '</a><a class="btn btn-secondary" href="news.html?tab=events">Upcoming events</a></div>';
+      document.getElementById('reg-h').parentNode.hidden = true;
+      ['cta-reg', 'side-reg'].forEach(function (x) { var a = document.getElementById(x); a.innerHTML = (E.state === 'today' ? 'Registration closed' : 'Event summary') + ' ' + ic('arrow-right'); });
+    }
+
+    // more events
+    document.getElementById('more-ev').innerHTML = Object.keys(EV).filter(function (k) { return k !== id; }).slice(0, 3).map(function (k) {
+      var x = EV[k], day = x.date.match(/\d+/)[0], mon = x.date.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/)[1];
+      return '<a href="' + (k === '1' ? 'event.html' : 'event.html?id=' + k) + '"><span class="datebox"><b>' + day + '</b><span>' + mon + '</span></span><span class="stack g-2"><span class="lbl-m c-heading">' + x.title + '</span><span class="b-xs c-muted">' + (x.online ? 'Online' : x.venue.split(', ').pop()) + ' · ' + x.kind + '</span></span></a>';
+    }).join('');
+  }
+
+  function showDay(i) {
+    var rows = E.days[i][1];
+    document.getElementById('agenda').innerHTML = rows.map(function (r) {
+      var cls = r[3] === 'key' ? ' key' : r[3] === 'brk' ? ' brk' : '';
+      var kind = r[3] === 'key' ? 'Keynote' : r[3] === 'brk' ? 'Break' : r[2];
+      return '<div class="slot' + cls + '"><span class="t">' + r[0] + '</span><span class="lbl-m c-heading">' + r[1] + (r[3] ? '<span class="b-xs c-muted" style="display:block">' + r[2] + '</span>' : '') + '</span><span class="kind">' + kind + '</span></div>';
+    }).join('');
+  }
+
+  // .ics download, built in the browser
+  function downloadIcs() {
+    var esc = function (s) { return s.replace(/([,;\\])/g, '\\$1'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Research Floor//Events//EN', 'BEGIN:VEVENT',
+      'UID:' + E.code.toLowerCase() + '@researchfloor.com', 'DTSTAMP:20261208T000000Z', 'DTSTART:' + E.ics[0], 'DTEND:' + E.ics[1],
+      'SUMMARY:' + esc(E.title), 'LOCATION:' + esc(E.loc), 'DESCRIPTION:' + esc(E.sub + '. Details: researchfloor.com/events'), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = E.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    if (window.RFtoast) window.RFtoast('Calendar file downloaded — open it to add the event');
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-ics]')) { e.preventDefault(); downloadIcs(); } });
+
+  // count the new registration (runs before main.js swaps in the confirmation)
+  document.addEventListener('submit', function (e) {
+    if (e.target.id !== 'reg-form' || !e.target.checkValidity()) return;
+    E.seats += 1;
+    var pct = Math.round(E.seats / E.cap * 100);
+    document.getElementById('seats-txt').textContent = E.seats + ' of ' + E.cap + ' ' + E.capS + ' registered';
+    document.getElementById('seats-pct').textContent = pct + '%';
+    document.getElementById('seats-bar').style.width = pct + '%';
+    document.getElementById('side-reg').innerHTML = 'You’re registered ' + ic('circle-check');
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    render();
+    if (location.hash) { var t = document.querySelector(location.hash); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30); }
+  });
+})();
+</script>
+</body>
+</html>

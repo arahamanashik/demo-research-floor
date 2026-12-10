@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tourism — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .kpi-card.sm { flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px; }
+  .kpi-card.sm .val { font-size: 24px; line-height: 28px; }
+  .tabbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .c-row { padding: 12px 20px; gap: 12px; cursor: pointer; }
+  .c-row .nm { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .cc { background: var(--navy-600); font-size: 12px; width: 36px; height: 36px; border-radius: 10px; }
+  .cover-row { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .cover-row .media-tile { aspect-ratio: 4 / 3; }
+  .attr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .attr { border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+  .attr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .attr-head b { font: 600 14px/20px var(--sans); color: var(--heading); }
+  .pl { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--border); }
+  .pl:first-of-type { border-top: 0; }
+  .pl .t { font: 500 13px/18px var(--sans); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pl .m { font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .attr .add { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px dashed var(--border-strong); font: 500 13px/18px var(--sans); color: var(--azure-600); margin-top: auto; }
+  .dir-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .dir-link { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); text-align: left; width: 100%; transition: border-color .15s, background .15s; }
+  .dir-link:hover { border-color: var(--azure-100); background: var(--azure-50); }
+  .map { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border);
+    background:
+      radial-gradient(60% 70% at 70% 35%, #D8EDD9 0 55%, transparent 56%),
+      radial-gradient(45% 55% at 25% 75%, #D8EDD9 0 50%, transparent 51%),
+      repeating-linear-gradient(0deg, rgba(15, 34, 56, .06) 0 1px, transparent 1px 32px),
+      repeating-linear-gradient(90deg, rgba(15, 34, 56, .06) 0 1px, transparent 1px 32px),
+      #D7ECF6; }
+  .map .river { position: absolute; left: -10%; top: 58%; width: 120%; height: 10px; background: #BFE0F0; transform: rotate(-12deg); border-radius: 6px; }
+  .map .pin { position: absolute; left: 56%; top: 34%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .map .pin .ibox { width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--azure); color: #fff; box-shadow: var(--glow-azure); }
+  .map .pin .ibox .i { transform: rotate(45deg); }
+  .map .coord { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .92); font: 500 12px/16px var(--sans); color: var(--heading); box-shadow: var(--sh-xs); }
+  .map .zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; box-shadow: var(--sh-xs); }
+  .map .zoom span { display: grid; place-items: center; width: 28px; height: 28px; background: #fff; font: 600 15px/1 var(--sans); color: var(--heading); border-top: 1px solid var(--border); }
+  .map .zoom span:first-child { border-top: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .gallery .media-tile, .gallery .media-add { aspect-ratio: 4 / 3; }
+  .stars { display: inline-flex; align-items: center; gap: 4px; font: 600 13px/18px var(--sans); color: var(--heading); white-space: nowrap; }
+  .stars .i { width: 14px; height: 14px; color: var(--amber); fill: var(--amber); }
+  .stake { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: var(--r-pill); background: var(--amber-50); color: var(--amber-600); font: 600 11px/16px var(--sans); white-space: nowrap; }
+  .stake .i { width: 12px; height: 12px; }
+  .table .status { white-space: nowrap; }
+  [data-pane="places"] .filterbar .search { flex-basis: 160px; }
+  .feat .i { width: 16px; height: 16px; color: var(--amber); fill: var(--amber); }
+  .feat.off .i { color: var(--border-strong); fill: none; }
+  @media (max-width: 1320px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .attr-grid, .dir-links { grid-template-columns: 1fr; } .cover-row { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .kpis { gap: 10px; } .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hide-760 { display: none; } .c-row { padding: 12px 16px; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="tourism"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search countries, places, hotels, restaurants…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Website content</span><i data-i="chevron-right"></i><span>Tourism</span></nav>
+          <h1 class="d-s">Enlightening the <em>Tourism</em></h1>
+          <p class="b-m c-muted">Country profiles, tourist places and the hotel &amp; restaurant directory.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary"><i data-i="upload"></i>Import CSV</button>
+          <button class="btn btn-sm btn-primary" data-tab-to="places"><i data-i="plus"></i>Add tourist place</button>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="Tourism directory totals">
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-azure"><i data-i="globe" class="i-18"></i></span><div class="stack"><span class="val">48</span><span class="b-xs c-muted">Countries with profiles</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-teal"><i data-i="map-pin" class="i-18"></i></span><div class="stack"><span class="val">126</span><span class="b-xs c-muted">Tourist places</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-violet"><i data-i="hotel" class="i-18"></i></span><div class="stack"><span class="val">642</span><span class="b-xs c-muted">Hotels, motels &amp; resorts</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-warning"><i data-i="utensils" class="i-18"></i></span><div class="stack"><span class="val">281</span><span class="b-xs c-muted">Restaurants</span></div></div>
+      </section>
+
+      <div class="tabbar">
+        <div class="seg" role="tablist" aria-label="Tourism areas">
+          <button data-tab-to="countries" class="on" role="tab">Countries</button>
+          <button data-tab-to="places" role="tab">Tourist places</button>
+          <button data-tab-to="hotels" role="tab">Hotels &amp; motels</button>
+          <button data-tab-to="restaurants" role="tab">Restaurants</button>
+        </div>
+        <span class="row g-8 b-xs c-muted"><i data-i="info" class="i-14"></i>Content appears under Enlightening the Tourism on the website</span>
+      </div>
+
+      <!-- ================= COUNTRIES ================= -->
+      <section data-pane="countries" class="split left" style="--aside:320px">
+        <div class="panel clip sticky">
+          <div class="panel-head"><div class="stack"><h2 class="h5">Countries</h2><span class="sub">48 profiles · 6 shown</span></div><button class="btn btn-sm btn-ghost"><i data-i="plus"></i>Add</button></div>
+          <div class="filterbar" style="padding:12px 20px"><div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Find a country" aria-label="Find a country"></div></div>
+          <div>
+            <div class="list-row c-row sel"><span class="logo-sq cc" style="background:#0F766E">BD</span><div class="stack grow"><span class="nm">Bangladesh</span><span class="b-xs c-muted">38 places · 310 listings</span></div><span class="status st-live">Live</span></div>
+            <div class="list-row c-row"><span class="logo-sq cc" style="background:#B45309">IN</span><div class="stack grow"><span class="nm">India</span><span class="b-xs c-muted">24 places · 188 listings</span></div><span class="status st-live">Live</span></div>
+            <div class="list-row c-row"><span class="logo-sq cc" style="background:#BE123C">NP</span><div class="stack grow"><span class="nm">Nepal</span><span class="b-xs c-muted">12 places · 64 listings</span></div><span class="status st-live">Live</span></div>
+            <div class="list-row c-row"><span class="logo-sq cc" style="background:#1D4ED8">TH</span><div class="stack grow"><span class="nm">Thailand</span><span class="b-xs c-muted">15 places · 97 listings</span></div><span class="status st-live">Live</span></div>
+            <div class="list-row c-row"><span class="logo-sq cc" style="background:#7C3AED">MY</span><div class="stack grow"><span class="nm">Malaysia</span><span class="b-xs c-muted">9 places · 41 listings</span></div><span class="status st-draft">Draft</span></div>
+            <div class="list-row c-row"><span class="logo-sq cc" style="background:#334155">JP</span><div class="stack grow"><span class="nm">Japan</span><span class="b-xs c-muted">6 places · 23 listings</span></div><span class="status st-draft">Draft</span></div>
+          </div>
+          <div class="panel-foot" style="padding:12px 20px"><a class="link" href="tourism.html#countries" target="_blank" rel="noopener">Show all 48 countries <i data-i="arrow-right" class="i-14"></i></a></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row g-12"><span class="logo-sq cc" style="background:#0F766E;width:40px;height:40px">BD</span><div class="stack"><div class="row g-8"><h2 class="h4">Bangladesh</h2><span class="status st-live">Live</span></div><span class="sub">Country profile · last edited by Nadia Islam yesterday</span></div></div>
+            <div class="row g-8"><a class="btn btn-sm btn-secondary" href="index.html#tourism" target="_blank" rel="noopener"><i data-i="eye"></i>Preview</a><div class="row-actions"><button aria-label="History"><i data-i="history" class="i-18"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-18"></i></button></div></div>
+          </div>
+          <div>
+            <div class="form-section">
+              <div class="title"><span class="h5">Country profile</span><span>Basic facts shown at the top of the country page.</span></div>
+              <div class="cover-row">
+                <div class="stack g-8"><span class="lbl-m c-heading">Cover image</span><div class="media-tile" style="background-image:url(assets/img/resort.jpg)"><div class="tools"><button aria-label="Replace cover"><i data-i="refresh-cw" class="i-14"></i></button><button aria-label="Remove cover"><i data-i="trash-2" class="i-14"></i></button></div></div><span class="helper">1600×1000 · alt text added</span></div>
+                <div class="form-grid">
+                  <div class="field"><label for="c-name">Country name</label><div class="control sm"><input id="c-name" value="Bangladesh"></div></div>
+                  <div class="field"><label for="c-cap">Capital</label><div class="control sm"><input id="c-cap" value="Dhaka"></div></div>
+                  <div class="field"><label for="c-reg">Region</label><div class="control sm"><select id="c-reg"><option>South Asia</option><option>Southeast Asia</option><option>East Asia</option><option>Europe</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field"><label for="c-best">Best time to visit</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="c-best" value="November – February"></div></div>
+                  <div class="field"><label for="c-cur">Currency</label><div class="control sm"><i data-i="banknote" class="i-16"></i><input id="c-cur" value="Taka (BDT)"></div></div>
+                  <div class="field"><span class="label">Languages</span><div class="chips-control" style="min-height:40px;padding:5px 8px"><span class="chip">Bengali<i data-i="x"></i></span><span class="chip">English<i data-i="x"></i></span><input aria-label="Add language" placeholder="Add…"></div></div>
+                </div>
+              </div>
+              <div class="field"><label for="c-visa">Visa &amp; entry note</label><div class="control sm"><i data-i="file-text" class="i-16"></i><input id="c-visa" value="Visa on arrival for many nationalities; e-visa recommended."></div></div>
+              <div class="field"><span class="label">Overview</span>
+                <div class="rte">
+                  <div class="rte-bar"><select aria-label="Text style"><option>Paragraph</option><option>Heading</option></select><span class="sep"></span><button class="on" aria-label="Bold"><i data-i="bold" class="i-16"></i></button><button aria-label="Italic"><i data-i="italic" class="i-16"></i></button><span class="sep"></span><button aria-label="Bulleted list"><i data-i="list" class="i-16"></i></button><button aria-label="Numbered list"><i data-i="list-ordered" class="i-16"></i></button><button aria-label="Link"><i data-i="link" class="i-16"></i></button><button aria-label="Image"><i data-i="image" class="i-16"></i></button></div>
+                  <div class="rte-body" contenteditable="true" style="min-height:110px"><p><b>Bangladesh</b> is a river-delta country with the world’s longest natural sea beach at Cox’s Bazar, the Sundarbans mangrove forest and three UNESCO World Heritage Sites.</p><p>Research Floor contributors document its tourism through field studies on heritage conservation, community-based tourism and coastal resilience.</p></div>
+                  <div class="rte-foot"><span>Saved to draft · 2 min ago</span><span>62 words</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Places in this country</span><span>Attach tourist places to each group. A place can appear in more than one group.</span></div>
+              <div class="attr-grid">
+                <div class="attr">
+                  <div class="attr-head"><b>Famous Tourist Attractions</b><span class="badge badge-subtle">6</span></div>
+                  <div class="pl"><span class="ibox ib-36 ib-azure"><i data-i="tree-palm" class="i-16"></i></span><div class="stack grow"><span class="t">Cox’s Bazar Sea Beach</span><span class="m">Cox’s Bazar · Featured</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-azure"><i data-i="tree-palm" class="i-16"></i></span><div class="stack grow"><span class="t">Saint Martin’s Island</span><span class="m">Teknaf · Featured</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-azure"><i data-i="sprout" class="i-16"></i></span><div class="stack grow"><span class="t">Sreemangal Tea Gardens</span><span class="m">Moulvibazar</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <button class="add"><i data-i="plus" class="i-16"></i>Add place</button>
+                </div>
+                <div class="attr">
+                  <div class="attr-head"><b>Historical Places</b><span class="badge badge-subtle">9</span></div>
+                  <div class="pl"><span class="thumb-sq" style="width:36px;height:36px;background-image:url(assets/img/temple.jpg)"></span><div class="stack grow"><span class="t">Kantajew Temple</span><span class="m">Dinajpur · 1 photo</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-violet"><i data-i="landmark" class="i-16"></i></span><div class="stack grow"><span class="t">Mosque City of Bagerhat</span><span class="m">Bagerhat · UNESCO site</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-violet"><i data-i="landmark" class="i-16"></i></span><div class="stack grow"><span class="t">Paharpur Buddhist Vihara</span><span class="m">Naogaon · UNESCO site</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <button class="add"><i data-i="plus" class="i-16"></i>Add place</button>
+                </div>
+                <div class="attr">
+                  <div class="attr-head"><b>Natural Attractions</b><span class="badge badge-subtle">11</span></div>
+                  <div class="pl"><span class="ibox ib-36 ib-teal"><i data-i="tree-palm" class="i-16"></i></span><div class="stack grow"><span class="t">The Sundarbans</span><span class="m">Khulna · UNESCO site</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-teal"><i data-i="mountain" class="i-16"></i></span><div class="stack grow"><span class="t">Sajek Valley</span><span class="m">Rangamati</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-teal"><i data-i="sprout" class="i-16"></i></span><div class="stack grow"><span class="t">Ratargul Swamp Forest</span><span class="m">Sylhet · needs photos</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <button class="add"><i data-i="plus" class="i-16"></i>Add place</button>
+                </div>
+                <div class="attr">
+                  <div class="attr-head"><b>Cultural Heritage</b><span class="badge badge-subtle">5</span></div>
+                  <div class="pl"><span class="ibox ib-36 ib-warning"><i data-i="sparkles" class="i-16"></i></span><div class="stack grow"><span class="t">Pohela Boishakh (Bengali New Year)</span><span class="m">Nationwide · festival</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-warning"><i data-i="shirt" class="i-16"></i></span><div class="stack grow"><span class="t">Jamdani weaving</span><span class="m">Narayanganj · living craft</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <div class="pl"><span class="ibox ib-36 ib-warning"><i data-i="heart" class="i-16"></i></span><div class="stack grow"><span class="t">Baul songs</span><span class="m">Kushtia · music tradition</span></div><i data-i="grip-vertical" class="i-16 drag"></i></div>
+                  <button class="add"><i data-i="plus" class="i-16"></i>Add item</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Travel guidelines</span><span>Practical advice for visiting researchers and travellers.</span></div>
+              <div class="rte">
+                <div class="rte-bar"><select aria-label="Text style"><option>Paragraph</option><option>Heading</option></select><span class="sep"></span><button aria-label="Bold"><i data-i="bold" class="i-16"></i></button><button aria-label="Italic"><i data-i="italic" class="i-16"></i></button><span class="sep"></span><button class="on" aria-label="Bulleted list"><i data-i="list" class="i-16"></i></button><button aria-label="Numbered list"><i data-i="list-ordered" class="i-16"></i></button><button aria-label="Link"><i data-i="link" class="i-16"></i></button></div>
+                <div class="rte-body" contenteditable="true" style="min-height:96px">
+                  <ul style="list-style:disc;padding-left:20px"><li><b>Getting around:</b> domestic flights connect Dhaka with Cox’s Bazar, Sylhet and Jashore; launches serve the Sundarbans.</li><li><b>Etiquette:</b> dress modestly at religious sites and ask before photographing people.</li><li><b>Health:</b> drink bottled water; monsoon (June–September) affects coastal travel.</li></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Hotels, motels &amp; restaurants</span><span>Listings are managed in their own directories and linked to this country automatically.</span></div>
+              <div class="dir-links">
+                <button class="dir-link" data-tab-to="hotels"><span class="ibox ib-44 ib-violet"><i data-i="hotel" class="i-22"></i></span><span class="stack grow"><span class="lbl-m c-heading">Hotels and Motels</span><span class="b-xs c-muted">214 listings · 18 tourism stakeholders</span></span><i data-i="chevron-right" class="i-18 c-muted"></i></button>
+                <button class="dir-link" data-tab-to="restaurants"><span class="ibox ib-44 ib-warning"><i data-i="utensils" class="i-22"></i></span><span class="stack grow"><span class="lbl-m c-heading">Restaurants</span><span class="b-xs c-muted">96 listings · 7 tourism stakeholders</span></span><i data-i="chevron-right" class="i-18 c-muted"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TOURIST PLACES ================= -->
+      <section data-pane="places" class="split" style="--aside:420px" hidden>
+        <div class="panel clip">
+          <div class="filterbar">
+            <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search places" aria-label="Search places"></div>
+            <div class="control sm"><select aria-label="Country"><option>All countries</option><option>Bangladesh</option><option>India</option><option>Nepal</option></select><i data-i="chevron-down" class="i-16"></i></div>
+            <div class="control sm"><select aria-label="Category"><option>All categories</option><option>Historical place</option><option>Natural attraction</option><option>Cultural heritage</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          </div>
+          <table class="table compact">
+            <thead><tr><th>Place</th><th>Category</th><th title="Featured in Famous Tourist Places">Feat.</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr class="sel"><td><div class="row g-10"><span class="thumb-sq" style="width:36px;height:36px;background-image:url(assets/img/temple.jpg)"></span><div class="stack"><span class="lbl-m c-heading nowrap">Kantajew Temple</span><span class="b-xs c-muted nowrap">Dinajpur · Bangladesh</span></div></div></td><td class="nowrap">Historical</td><td><span class="feat"><i data-i="star"></i></span></td><td><span class="status st-revision">Needs photos</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-azure"><i data-i="tree-palm" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Cox’s Bazar Sea Beach</span><span class="b-xs c-muted nowrap">Cox’s Bazar · Bangladesh</span></div></div></td><td class="nowrap">Natural</td><td><span class="feat"><i data-i="star"></i></span></td><td><span class="status st-live">Live</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="tree-palm" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">The Sundarbans</span><span class="b-xs c-muted nowrap">Khulna · Bangladesh</span></div></div></td><td class="nowrap">Natural</td><td><span class="feat"><i data-i="star"></i></span></td><td><span class="status st-live">Live</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-violet"><i data-i="landmark" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Mosque City of Bagerhat</span><span class="b-xs c-muted nowrap">Bagerhat · Bangladesh</span></div></div></td><td class="nowrap">Historical</td><td><span class="feat off"><i data-i="star"></i></span></td><td><span class="status st-live">Live</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="sprout" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Ratargul Swamp Forest</span><span class="b-xs c-muted nowrap">Sylhet · Bangladesh</span></div></div></td><td class="nowrap">Natural</td><td><span class="feat off"><i data-i="star"></i></span></td><td><span class="status st-revision">Needs photos</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-violet"><i data-i="landmark" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Hampi Monuments</span><span class="b-xs c-muted nowrap">Karnataka · India</span></div></div></td><td class="nowrap">Historical</td><td><span class="feat"><i data-i="star"></i></span></td><td><span class="status st-live">Live</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="mountain" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Annapurna Base Camp</span><span class="b-xs c-muted nowrap">Gandaki · Nepal</span></div></div></td><td class="nowrap">Natural</td><td><span class="feat off"><i data-i="star"></i></span></td><td><span class="status st-draft">Draft</span></td></tr>
+              <tr><td><div class="row g-10"><span class="ibox ib-36 ib-warning"><i data-i="sparkles" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Kyoto Gion Matsuri</span><span class="b-xs c-muted nowrap">Kyoto · Japan</span></div></div></td><td class="nowrap">Cultural</td><td><span class="feat off"><i data-i="star"></i></span></td><td><span class="status st-revision">Needs photos</span></td></tr>
+            </tbody>
+          </table>
+          <div class="panel-foot"><span class="b-xs c-muted">8 of 126 places</span><div class="pager"><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more"><i data-i="chevron-right" class="i-14"></i></a></div></div>
+        </div>
+
+        <div class="panel sticky">
+          <div class="panel-head"><div class="stack"><div class="row g-8"><h2 class="h4">Kantajew Temple</h2><span class="status st-revision">Needs photos</span></div><span class="sub">Tourist place · Bangladesh</span></div><div class="row-actions"><button aria-label="Duplicate"><i data-i="copy" class="i-18"></i></button><button aria-label="Delete"><i data-i="trash-2" class="i-18"></i></button></div></div>
+          <div>
+            <div class="form-section">
+              <div class="form-grid">
+                <div class="field span-2"><label for="p-name">Place name</label><div class="control sm"><input id="p-name" value="Kantajew Temple"></div></div>
+                <div class="field"><label for="p-cat">Category</label><div class="control sm"><select id="p-cat"><option>Historical place</option><option>Natural attraction</option><option>Cultural heritage</option><option>Famous attraction</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label for="p-country">Country</label><div class="control sm"><select id="p-country"><option>Bangladesh</option><option>India</option><option>Nepal</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field span-2"><label for="p-city">City / district</label><div class="control sm"><i data-i="map-pin" class="i-16"></i><input id="p-city" value="Kantanagar, Dinajpur"></div></div>
+                <div class="field span-2"><label for="p-desc">Description</label><div class="control sm textarea"><textarea id="p-desc" rows="3" style="min-height:80px">An 18th-century Hindu temple known for the terracotta panels covering every surface, depicting scenes from epics and daily life in late-Mughal Bengal.</textarea></div><span class="hint"><span>Shown on the place card and page</span><span>152 / 300</span></span></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="row between"><span class="h5">Photo gallery</span><span class="b-xs c-muted">1 of 3 minimum</span></div>
+              <div class="gallery">
+                <div class="media-tile" style="background-image:url(assets/img/temple.jpg)"><span class="badge badge-glass">Cover</span><div class="tools"><button aria-label="Remove photo"><i data-i="trash-2" class="i-14"></i></button></div></div>
+                <div class="media-add"><i data-i="cloud-upload" class="i-18"></i>Add photo</div>
+                <div class="media-add"><i data-i="cloud-upload" class="i-18"></i>Add photo</div>
+              </div>
+              <div class="note-box warn"><i data-i="triangle-alert"></i><span>Add 2 more photos before this place can be featured in Famous Tourist Places.</span></div>
+            </div>
+            <div class="form-section">
+              <span class="h5">Location</span>
+              <div class="map" role="img" aria-label="Map placeholder with a pin at the temple location"><span class="river"></span><span class="pin"><span class="ibox"><i data-i="map-pin" class="i-16"></i></span></span><span class="coord">25.7906° N, 88.6694° E</span><span class="zoom"><span>+</span><span>−</span></span></div>
+              <div class="form-grid">
+                <div class="field"><label for="p-lat">Latitude</label><div class="control sm"><input id="p-lat" value="25.7906"></div></div>
+                <div class="field"><label for="p-lng">Longitude</label><div class="control sm"><input id="p-lng" value="88.6694"></div></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-grid">
+                <div class="field"><label for="p-best">Best time to visit</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="p-best" value="Oct – Mar"></div></div>
+                <div class="field"><label for="p-fee">Entry fee</label><div class="control sm"><i data-i="ticket" class="i-16"></i><input id="p-fee" value="Free"></div></div>
+                <div class="field span-2"><label for="p-hours">Opening hours</label><div class="control sm"><i data-i="clock" class="i-16"></i><input id="p-hours" value="Daily 6:00 – 18:00 · closed to visitors during puja"></div></div>
+              </div>
+              <div class="setting" style="border-top:0;padding:4px 0 0"><div class="txt"><b>Feature in Famous Tourist Places</b><span>Shows on the homepage and the Tourism landing page.</span></div><label class="switch"><input type="checkbox" checked aria-label="Feature in Famous Tourist Places"><span></span></label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOTELS & MOTELS ================= -->
+      <section data-pane="hotels" class="panel clip" hidden>
+        <div class="panel-head"><div class="stack"><h2 class="h4">Hotels, motels &amp; resorts</h2><span class="sub">642 listings · tourism stakeholders are verified partners of Research Floor</span></div><button class="btn btn-sm btn-primary"><i data-i="plus"></i>Add listing</button></div>
+        <div class="filterbar">
+          <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search by name, city or contact" aria-label="Search listings"></div>
+          <div class="control sm"><select aria-label="Type"><option>All types</option><option>Hotel</option><option>Motel</option><option>Resort</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Country"><option>Bangladesh</option><option>All countries</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="seg sm" data-seg><button class="on">All</button><button>Stakeholders (18)</button><button>Pending (4)</button></div>
+        </div>
+        <table class="table compact">
+          <thead><tr><th>Listing</th><th>Type</th><th class="num">Price / night (BDT)</th><th>Rating</th><th>Contact</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="row g-10"><span class="thumb-sq" style="width:36px;height:36px;background-image:url(assets/img/resort.jpg)"></span><div class="stack"><span class="row g-8"><span class="lbl-m c-heading nowrap">Coral Sands Resort</span><span class="stake" title="Tourism stakeholder · verified partner"><i data-i="handshake"></i>Partner</span></span><span class="b-xs c-muted nowrap">Marine Drive · Cox’s Bazar</span></div></div></td><td>Resort</td><td class="nowrap num">9,000–18,000</td><td><span class="stars"><i data-i="star"></i>4.7</span></td><td><span class="b-xs c-muted nowrap">stay@coralsands.example</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-violet"><i data-i="hotel" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Bay View Residency</span><span class="b-xs c-muted nowrap">Kolatoli Road · Cox’s Bazar</span></div></div></td><td>Hotel</td><td class="nowrap num">4,500–7,500</td><td><span class="stars"><i data-i="star"></i>4.3</span></td><td><span class="b-xs c-muted nowrap">+880 1700-000000</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="sprout" class="i-16"></i></span><div class="stack"><span class="row g-8"><span class="lbl-m c-heading nowrap">Tea Valley Eco Resort</span><span class="stake" title="Tourism stakeholder · verified partner"><i data-i="handshake"></i>Partner</span></span><span class="b-xs c-muted nowrap">Radhanagar · Sreemangal</span></div></div></td><td>Resort</td><td class="nowrap num">6,000–12,000</td><td><span class="stars"><i data-i="star"></i>4.8</span></td><td><span class="b-xs c-muted nowrap">hello@teavalley.example</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-violet"><i data-i="hotel" class="i-16"></i></span><div class="stack"><span class="row g-8"><span class="lbl-m c-heading nowrap">Old Town Heritage Hotel</span><span class="stake" title="Tourism stakeholder · verified partner"><i data-i="handshake"></i>Partner</span></span><span class="b-xs c-muted nowrap">Armanitola · Dhaka</span></div></div></td><td>Hotel</td><td class="nowrap num">5,500–9,000</td><td><span class="stars"><i data-i="star"></i>4.4</span></td><td><span class="b-xs c-muted nowrap">desk@oldtown.example</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-subtle"><i data-i="building" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Lakeside Motel</span><span class="b-xs c-muted nowrap">Kaptai Road · Rangamati</span></div></div></td><td>Motel</td><td class="nowrap num">2,000–3,500</td><td><span class="stars"><i data-i="star"></i>4.1</span></td><td><span class="b-xs c-muted nowrap">+880 1800-000000</span></td><td><span class="status st-pending">Pending</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="mountain" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Hill Track Lodge</span><span class="b-xs c-muted nowrap">Sajek · Rangamati</span></div></div></td><td>Resort</td><td class="nowrap num">3,500–6,000</td><td><span class="stars"><i data-i="star"></i>4.5</span></td><td><span class="b-xs c-muted nowrap">book@hilltrack.example</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-subtle"><i data-i="building" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Riverfront Inn</span><span class="b-xs c-muted nowrap">Mongla Port · Khulna</span></div></div></td><td>Motel</td><td class="nowrap num">1,800–3,000</td><td><span class="stars"><i data-i="star"></i>3.9</span></td><td><span class="b-xs c-muted nowrap">+880 1900-000000</span></td><td><span class="status st-draft">Draft</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="panel-foot"><span class="b-xs c-muted">Showing 7 of 214 listings in Bangladesh</span><div class="pager"><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more"><i data-i="chevron-right" class="i-14"></i></a></div></div>
+      </section>
+
+      <!-- ================= RESTAURANTS ================= -->
+      <section data-pane="restaurants" class="panel clip" hidden>
+        <div class="panel-head"><div class="stack"><h2 class="h4">Restaurants</h2><span class="sub">281 listings · dining directory linked to country profiles</span></div><button class="btn btn-sm btn-primary"><i data-i="plus"></i>Add restaurant</button></div>
+        <div class="filterbar">
+          <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search by name, city or cuisine" aria-label="Search restaurants"></div>
+          <div class="control sm"><select aria-label="Cuisine"><option>All cuisines</option><option>Bengali</option><option>Seafood</option><option>Mughlai</option><option>Thai</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Country"><option>Bangladesh</option><option>All countries</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="seg sm" data-seg><button class="on">All</button><button>Stakeholders (7)</button><button>Pending (2)</button></div>
+        </div>
+        <table class="table compact">
+          <thead><tr><th>Restaurant</th><th>Cuisine</th><th>Price range</th><th>Rating</th><th>Contact</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-warning"><i data-i="utensils" class="i-16"></i></span><div class="stack"><span class="row g-8"><span class="lbl-m c-heading nowrap">Shorshe Kitchen</span><span class="stake" title="Tourism stakeholder · verified partner"><i data-i="handshake"></i>Partner</span></span><span class="b-xs c-muted nowrap">Gulshan 2 · Dhaka</span></div></div></td><td class="nowrap">Bengali</td><td class="nowrap">Mid-range</td><td><span class="stars"><i data-i="star"></i>4.6</span></td><td><span class="b-xs c-muted nowrap">+880 1600-000000</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-azure"><i data-i="utensils" class="i-16"></i></span><div class="stack"><span class="row g-8"><span class="lbl-m c-heading nowrap">Fisherman’s Wharf Grill</span><span class="stake" title="Tourism stakeholder · verified partner"><i data-i="handshake"></i>Partner</span></span><span class="b-xs c-muted nowrap">Laboni Point · Cox’s Bazar</span></div></div></td><td class="nowrap">Seafood</td><td class="nowrap">Fine dining</td><td><span class="stars"><i data-i="star"></i>4.5</span></td><td><span class="b-xs c-muted nowrap">table@fwgrill.example</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-warning"><i data-i="utensils" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Old Dhaka Biryani House</span><span class="b-xs c-muted nowrap">Nazira Bazar · Dhaka</span></div></div></td><td class="nowrap">Mughlai</td><td class="nowrap">Budget</td><td><span class="stars"><i data-i="star"></i>4.8</span></td><td><span class="b-xs c-muted nowrap">+880 1500-000000</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-teal"><i data-i="sprout" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Tea Garden Café</span><span class="b-xs c-muted nowrap">Lawachara · Sreemangal</span></div></div></td><td class="nowrap">Café</td><td class="nowrap">Budget</td><td><span class="stars"><i data-i="star"></i>4.4</span></td><td><span class="b-xs c-muted nowrap">hi@teagardencafe.example</span></td><td><span class="status st-pending">Pending</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-violet"><i data-i="utensils" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Bamboo Leaf Thai</span><span class="b-xs c-muted nowrap">Banani · Dhaka</span></div></div></td><td class="nowrap">Thai</td><td class="nowrap">Mid-range</td><td><span class="stars"><i data-i="star"></i>4.2</span></td><td><span class="b-xs c-muted nowrap">+880 1400-000000</span></td><td><span class="status st-live">Live</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="row g-10"><span class="ibox ib-36 ib-azure"><i data-i="utensils" class="i-16"></i></span><div class="stack"><span class="lbl-m c-heading nowrap">Hilsa &amp; Rice</span><span class="b-xs c-muted nowrap">Padma Ghat · Chandpur</span></div></div></td><td class="nowrap">Bengali · Fish</td><td class="nowrap">Budget</td><td><span class="stars"><i data-i="star"></i>4.6</span></td><td><span class="b-xs c-muted nowrap">+880 1300-000000</span></td><td><span class="status st-draft">Draft</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="panel-foot"><span class="b-xs c-muted">Showing 6 of 96 restaurants in Bangladesh</span><div class="pager"><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=more"><i data-i="chevron-right" class="i-14"></i></a></div></div>
+      </section>
+
+      <div class="save-bar" role="region" aria-label="Unsaved changes">
+        <span class="msg"><span class="pulse"></span>Unsaved changes to the Bangladesh profile</span>
+        <div class="row g-8 wrap"><button class="btn-text">Discard</button><button class="btn btn-sm btn-glass">Save draft</button><button class="btn btn-sm btn-primary">Publish changes <i data-i="send"></i></button></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.querySelectorAll('.c-row').forEach(function (r) {
+    r.addEventListener('click', function () { document.querySelectorAll('.c-row').forEach(function (x) { x.classList.toggle('sel', x === r); }); });
+  });
+</script>
+</body>
+</html>

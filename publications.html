@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .page-head { background: var(--surface); border-bottom: 1px solid var(--border); padding: 48px 0 40px; }
+  .crumbs { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; padding: 40px 0 96px; }
+  .filters { padding: 24px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 104px; }
+  .fgroup { display: flex; flex-direction: column; gap: 12px; }
+  .fgroup .opt { display: flex; align-items: center; justify-content: space-between; }
+  .pager { display: flex; justify-content: center; gap: 8px; }
+  .pager a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--body); }
+  .pager a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .view-toggle button { width: 34px; height: 30px; display: grid; place-items: center; padding: 0; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .filters { position: static; } }
+  @media (max-width: 860px) { .page-head { padding: 24px 0; } .page-head .searchbar .pill-select { display: none; } .pub-foot { flex-direction: column; align-items: flex-start; } }
+  #search { scroll-margin-top: 96px; }
+</style>
+</head>
+<body>
+<div data-include="nav" data-theme="light" data-active="Publications"></div>
+
+<header class="page-head">
+  <div class="container stack g-24">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><b>Publications</b></nav>
+    <div class="row between items-end wrap g-24">
+      <div class="stack g-8"><h1 class="d-l">All <em>publications</em></h1><p class="b-l c-muted">Peer-reviewed research across 16 subjects — free to read and download.</p></div>
+      <a class="btn btn-primary" href="subject-economics.html">Apply for Publication <i data-i="arrow-right"></i></a>
+    </div>
+    <form class="searchbar light" role="search" action="publications.html" id="search">
+      <i data-i="search" class="c-muted"></i>
+      <input type="search" name="q" value="innovation policy" aria-label="Search publications">
+      <span class="pill-select">Title, abstract &amp; keywords <i data-i="chevron-down" class="i-14"></i></span>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+</header>
+
+<div class="container layout">
+  <aside class="card filters" aria-label="Filters">
+    <div class="row between"><span class="row g-8 h4"><i data-i="sliders-horizontal" class="i-18"></i>Filters</span><a class="lbl-s c-azure" href="publications.html" data-reset=".filters">Reset</a></div>
+    <div class="fgroup">
+      <div class="row between"><span class="overline c-muted" style="color:var(--muted)">Subject</span><i data-i="chevron-down" class="i-14 c-muted"></i></div>
+      <label class="opt"><span class="check"><input type="checkbox" checked>Economics</span><span class="lbl-s c-muted">248</span></label>
+      <label class="opt"><span class="check"><input type="checkbox" checked>Banking and Finance</span><span class="lbl-s c-muted">205</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Business Studies</span><span class="lbl-s c-muted">196</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">ICT</span><span class="lbl-s c-muted">312</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Medical Science</span><span class="lbl-s c-muted">287</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Agriculture</span><span class="lbl-s c-muted">174</span></label>
+      <div class="stack" id="more-subjects" hidden style="gap:inherit"><label class="opt"><span class="check"><input type="checkbox">Textile</span><span class="lbl-s c-muted">88</span></label><label class="opt"><span class="check"><input type="checkbox">Marketing Studies</span><span class="lbl-s c-muted">142</span></label><label class="opt"><span class="check"><input type="checkbox">Statistics</span><span class="lbl-s c-muted">121</span></label><label class="opt"><span class="check"><input type="checkbox">Mathematics</span><span class="lbl-s c-muted">109</span></label><label class="opt"><span class="check"><input type="checkbox">Physics</span><span class="lbl-s c-muted">97</span></label><label class="opt"><span class="check"><input type="checkbox">Chemistry</span><span class="lbl-s c-muted">103</span></label><label class="opt"><span class="check"><input type="checkbox">FMCG</span><span class="lbl-s c-muted">64</span></label><label class="opt"><span class="check"><input type="checkbox">Tourism</span><span class="lbl-s c-muted">131</span></label><label class="opt"><span class="check"><input type="checkbox">Social Awareness</span><span class="lbl-s c-muted">92</span></label><label class="opt"><span class="check"><input type="checkbox">Psychology</span><span class="lbl-s c-muted">138</span></label></div>
+      <a class="lbl-s c-azure row g-6" href="#more-subjects" data-expand="#more-subjects" data-alt="Show fewer subjects" aria-expanded="false"><span data-label>Show all 16 subjects</span> <i data-i="chevron-down" class="i-14"></i></a>
+    </div>
+    <hr class="divider">
+    <div class="fgroup">
+      <span class="overline" style="color:var(--muted)">Publication year</span>
+      <div class="tags"><span class="tag tag-selected">2026</span><span class="tag">2025</span><span class="tag">2024</span><span class="tag">2023</span><span class="tag">Earlier</span></div>
+    </div>
+    <hr class="divider">
+    <div class="fgroup">
+      <span class="overline" style="color:var(--muted)">Publication type</span>
+      <label class="opt"><span class="check"><input type="checkbox" checked>Research article</span><span class="lbl-s c-muted">1840</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Review article</span><span class="lbl-s c-muted">322</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Case study</span><span class="lbl-s c-muted">256</span></label>
+    </div>
+    <hr class="divider">
+    <div class="fgroup">
+      <span class="overline" style="color:var(--muted)">Access &amp; review</span>
+      <label class="opt"><span class="check"><input type="checkbox">Open access</span><span class="lbl-s c-muted">2418</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Double-blind peer reviewed</span><span class="lbl-s c-muted">1960</span></label>
+      <label class="opt"><span class="check"><input type="checkbox">Has DOI</span><span class="lbl-s c-muted">1512</span></label>
+    </div>
+  </aside>
+
+  <main class="stack g-20">
+    <div class="row between wrap g-12">
+      <div class="row g-10"><h2 class="h3">148 results</h2><span class="b-m c-muted">for “innovation policy”</span></div>
+      <div class="row g-12">
+        <span class="row g-6 lbl-m" style="padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:#fff">Sort: Most relevant <i data-i="chevron-down" class="i-16 c-muted"></i></span>
+        <div class="seg view-toggle hide-sm" data-seg style="padding:3px"><button class="on" aria-label="List view"><i data-i="list-checks" class="i-16"></i></button><button aria-label="Grid view"><i data-i="layout-dashboard" class="i-16"></i></button></div>
+      </div>
+    </div>
+    <div class="tags"><span class="tag tag-selected">Economics <span class="x">×</span></span><span class="tag tag-selected">Banking and Finance <span class="x">×</span></span><span class="tag tag-selected">2026 <span class="x">×</span></span><span class="tag tag-selected">Research article <span class="x">×</span></span></div>
+
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">24 Nov 2026</span></div>
+      <h3 class="h3"><a href="paper.html">Economic Growth and Innovation: Evidence from Emerging Economies</a></h3>
+      <span class="b-s">Dr. Sarah Kim, Tomás Herrera</span>
+      <p class="b-s c-muted">This study examines how public R&amp;D investment and digital infrastructure jointly shape productivity growth across 42 emerging economies between 2005 and 2024, using a panel data approach…</p>
+      <div class="tags"><span class="tag">Innovation</span><span class="tag">R&amp;D policy</span><span class="tag">Panel data</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0158</span></div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Banking and Finance</span><span class="sep"></span><span class="b-xs c-muted">28 Nov 2026</span></div>
+      <h3 class="h3"><a href="paper.html">Digital Transformation in Banking: Adoption, Trust and Financial Inclusion</a></h3>
+      <span class="b-s">Dr. Sarah Kim, Rafiq Ahmed</span>
+      <p class="b-s c-muted">How mobile-first banking, digital identity and agent networks are reshaping access to finance for first-time account holders — a mixed-methods study across three markets…</p>
+      <div class="tags"><span class="tag">Digital banking</span><span class="tag">Financial inclusion</span><span class="tag">Trust</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0142</span></div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">02 Oct 2026</span></div>
+      <h3 class="h3"><a href="paper.html">Innovation Policy Mixes and SME Productivity in South Asia</a></h3>
+      <span class="b-s">Dr. Priya Nair, Omar Siddiqui</span>
+      <p class="b-s c-muted">Combining firm-level survey data with policy inventories, we evaluate how grants, tax credits and innovation vouchers interact to shape small-firm productivity outcomes…</p>
+      <div class="tags"><span class="tag">Innovation policy</span><span class="tag">SMEs</span><span class="tag">Productivity</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0103</span></div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Banking and Finance</span><span class="sep"></span><span class="b-xs c-muted">14 Sep 2026</span></div>
+      <h3 class="h3"><a href="paper.html">Green Bonds and Bank Lending: Evidence from Policy Shocks</a></h3>
+      <span class="b-s">Elena Rossi, Dr. Kwame Mensah</span>
+      <p class="b-s c-muted">We exploit staggered green-finance regulations to identify how sustainable bond issuance affects banks’ lending composition and credit risk over a ten-year horizon…</p>
+      <div class="tags"><span class="tag">Green finance</span><span class="tag">Bank lending</span><span class="tag">Regulation</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0089</span></div>
+    </article>
+
+    <nav class="pager" aria-label="Pagination"><a href="?page=prev" aria-label="Previous">‹</a><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a>…</a><a href="?page=15">15</a><a href="?page=next" aria-label="Next">›</a></nav>
+  </main>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // ?q= fills the search box; ?subject= (from subject pages) ticks that subject
+  (function () {
+    var q = new URLSearchParams(location.search), box = document.querySelector('#search input');
+    if (q.get('q') !== null) box.value = q.get('q');
+    var subj = q.get('subject');
+    if (subj) {
+      document.querySelectorAll('.filters .opt').forEach(function (o) {
+        var cb = o.querySelector('input'), name = o.querySelector('.check').textContent.trim();
+        if (cb && o.closest('.fgroup') === document.querySelector('.filters .fgroup')) cb.checked = name === subj;
+        if (name === subj && o.closest('#more-subjects')) document.getElementById('more-subjects').hidden = false;
+      });
+      if (q.get('q') === null) box.value = '';
+    }
+    if (location.hash === '#search') setTimeout(function () { box.focus(); }, 50);
+  })();
+</script>
+</body>
+</html>

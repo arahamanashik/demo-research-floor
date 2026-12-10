@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlightening the Tourism — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  /* hero */
+  .t-hero { position: relative; overflow: hidden; isolation: isolate; color: var(--on-dark-muted);
+    background: linear-gradient(90deg, rgba(10, 22, 40, .97) 0%, rgba(10, 22, 40, .86) 45%, rgba(10, 22, 40, .45) 100%), url(assets/img/coast.jpg) center 60% / cover; }
+  .t-hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 160px; background: linear-gradient(180deg, transparent, rgba(10, 22, 40, .9)); z-index: -1; }
+  .t-hero .glow { position: absolute; z-index: -1; width: 700px; height: 520px; right: -160px; top: -240px; border-radius: 50%; background: rgba(28, 142, 201, .38); filter: blur(140px); pointer-events: none; }
+  .t-hero-body { display: flex; flex-direction: column; gap: 28px; padding: 40px 0 56px; }
+  .crumbs { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; }
+  .crumbs a:hover { color: #fff; }
+  .t-hero h1 em { font-style: italic; }
+  .t-hero .lead { max-width: 640px; }
+  .t-hero .searchbar { max-width: 640px; }
+  .jump { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .jump a { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--r-lg); background: var(--glass-06); border: 1px solid var(--glass-14);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff; transition: background .2s, transform .2s; }
+  .jump a:hover { background: var(--glass-10); transform: translateY(-2px); }
+  .jump .n { font: 400 30px/34px var(--serif); color: #fff; }
+  .jump .go { margin-left: auto; color: var(--teal); }
+
+  /* places */
+  .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .place { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-2xl); background: var(--surface); border: 1px solid var(--border); }
+  .place[hidden] { display: none; }
+  .place .ph { position: relative; height: 220px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px; background-size: cover; background-position: center; }
+  .place .ph .art-ic { position: absolute; right: 22px; bottom: 18px; width: 64px; height: 64px; color: rgba(255, 255, 255, .5); }
+  .place .body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px; flex: 1; }
+  .place .where { display: flex; align-items: center; gap: 6px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .place .more { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+  .facts-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 14px; border-radius: var(--r-md); background: var(--bg); }
+  .facts-mini[hidden] { display: none; }
+  .facts-mini dt { font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .facts-mini dd { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--heading); }
+  .facts-mini .src { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .art-sea { background: linear-gradient(160deg, #0E7490 0%, #1C8EC9 55%, #7CC6F0 100%); }
+  .art-mangrove { background: radial-gradient(90% 80% at 80% 20%, rgba(61, 214, 198, .35), transparent 60%), linear-gradient(150deg, #0B3B36 0%, #17614F 60%, #2E8B57 100%); }
+  .art-heritage { background: radial-gradient(80% 70% at 20% 20%, rgba(255, 255, 255, .18), transparent 60%), linear-gradient(140deg, #6B3E1E 0%, #B7742F 60%, #F5B544 100%); }
+  .art-tea { background: radial-gradient(90% 80% at 75% 15%, rgba(245, 181, 68, .25), transparent 60%), linear-gradient(150deg, #14532D 0%, #3F7D20 60%, #84A93B 100%); }
+  .art-ruins { background: radial-gradient(90% 80% at 80% 20%, rgba(255, 255, 255, .16), transparent 60%), linear-gradient(140deg, #4A2C1F 0%, #8C5A3C 60%, #C79A6B 100%); }
+  .art-festival { background: radial-gradient(80% 80% at 20% 15%, rgba(245, 181, 68, .45), transparent 60%), linear-gradient(140deg, #7F1D1D 0%, #C2410C 55%, #F5B544 100%); }
+  .art-hills { background: radial-gradient(90% 80% at 80% 15%, rgba(255, 255, 255, .2), transparent 60%), linear-gradient(160deg, #0F2238 0%, #1C8EC9 60%, #3DD6C6 100%); }
+  .cat-seg { flex-wrap: wrap; }
+  .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .pager a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--body); }
+  .pager a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pager .gap { width: 24px; display: grid; place-items: center; color: var(--muted); }
+
+  /* countries */
+  .country-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 24px; }
+  .cchip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--heading); }
+  .cchip .code { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--azure-50); color: var(--azure-600); font: 600 11px/1 var(--sans); }
+  .cchip small { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .cchip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .cchip.on .code { background: rgba(61, 214, 198, .18); color: var(--teal); }
+  .cchip.on small { color: var(--on-dark-muted); }
+  .all-countries { margin: -8px 0 28px; padding: 24px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; }
+  .all-countries[hidden] { display: none; }
+  .all-countries h3 { font: 600 11px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .all-countries ul { display: flex; flex-direction: column; gap: 6px; }
+  .all-countries button { font: 500 14px/20px var(--sans); color: var(--heading); text-align: left; }
+  .all-countries button:hover, .all-countries button.on { color: var(--azure-600); }
+  .all-countries .live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--success); margin-left: 6px; vertical-align: middle; }
+  .profile { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+  .cp-cover { position: relative; min-height: 300px; border-radius: var(--r-2xl); overflow: hidden; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; color: #fff;
+    background-size: cover; background-position: center; }
+  .cp-cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 22, 40, .05) 20%, rgba(10, 22, 40, .88) 100%); }
+  .cp-cover > * { position: relative; }
+  .cp-cover h3 { font: 400 52px/56px var(--serif); color: #fff; }
+  .cp-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .facts div { padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); }
+  .facts div:nth-child(-n+3) { border-top: 0; }
+  .facts div:not(:nth-child(3n+1)) { border-left: 1px solid var(--border); }
+  .facts dt { font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font: 500 14px/20px var(--sans); color: var(--heading); }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .group { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .group .gh { display: flex; align-items: center; gap: 12px; }
+  .group .cnt { margin-left: auto; font: 600 12px/16px var(--sans); color: var(--muted); }
+  .group ul { display: flex; flex-direction: column; }
+  .group li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; }
+  .group li span:first-child { color: var(--heading); font-weight: 500; }
+  .group li span:last-child { color: var(--muted); font-size: 12px; text-align: right; }
+  .cp-side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
+  .guide-item { display: flex; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+  .guide-item:first-of-type { border-top: 0; padding-top: 4px; }
+  .stay-link { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); transition: border-color .2s; }
+  .stay-link:hover { border-color: var(--azure-100); }
+  .prep { padding: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+  /* stays */
+  .stay-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+  .stay-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .listing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .listing { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); }
+  .listing[hidden] { display: none; }
+  .listing .ph { height: 150px; padding: 12px; display: flex; align-items: flex-start; justify-content: space-between; background-size: cover; background-position: center; }
+  .listing .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .listing .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .listing .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .listing .rating { display: inline-flex; align-items: center; gap: 4px; font: 600 13px/18px var(--sans); color: var(--heading); }
+  .listing .rating .i { color: var(--amber); fill: var(--amber); }
+  .listing .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .listing .price { font: 600 15px/20px var(--sans); color: var(--heading); }
+  .listing .price small { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .partner { background: rgba(10, 22, 40, .72); color: #fff; }
+  .stake { margin-top: 32px; padding: 28px 32px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .stake .grow { min-width: 240px; }
+  [data-pane][hidden] { display: none !important; }
+
+  /* research band */
+  .band { padding: 48px; border-radius: var(--r-2xl); background: var(--grad-band); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+
+  @media (max-width: 1180px) {
+    .places, .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .profile { grid-template-columns: 1fr; }
+    .cp-side { position: static; }
+    .all-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .t-hero-body { padding: 24px 0 40px; gap: 22px; }
+    .t-hero .searchbar .pill-select { display: none; }
+    .jump { grid-template-columns: 1fr; gap: 10px; }
+    .jump a { padding: 14px 16px; }
+    .jump .n { font-size: 24px; line-height: 28px; }
+    .places, .listing-grid, .groups { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div:nth-child(-n+3) { border-top: 1px solid var(--border); }
+    .facts div:nth-child(-n+2) { border-top: 0; }
+    .facts div:not(:nth-child(3n+1)) { border-left: 0; }
+    .facts div:nth-child(2n) { border-left: 1px solid var(--border); }
+    .cp-cover { min-height: 220px; padding: 22px; }
+    .cp-cover h3 { font-size: 40px; line-height: 44px; }
+    .all-countries { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px; }
+    .band { grid-template-columns: 1fr; padding: 28px; }
+    .stake { padding: 22px; }
+    .sec-head .seg { max-width: 100%; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="t-hero on-dark">
+  <span class="glow" aria-hidden="true"></span>
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container t-hero-body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="index.html#tourism">Tourism</a><i data-i="chevron-right" class="i-14"></i><b>Enlightening the Tourism</b></nav>
+    <div class="stack g-16">
+      <span class="overline overline-line">Tourism knowledge &amp; information wing</span>
+      <h1 class="d-l c-white">Enlightening the <em class="grad">Tourism</em></h1>
+      <p class="b-l lead">Research-based travel knowledge: famous places, country profiles, and a verified hotel and dining directory. Every listing records its information source and last-updated date.</p>
+    </div>
+    <form class="searchbar glass" action="tourism.html" role="search" data-place-search>
+      <i data-i="search" class="c-dm"></i>
+      <input type="search" name="q" placeholder="Search places, cities or countries" aria-label="Search tourist places">
+      <span class="pill-select">All categories <i data-i="chevron-down" class="i-14"></i></span>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <div class="jump">
+      <a href="#places"><span class="ibox ib-40 ib-glass"><i data-i="mountain" class="i-18"></i></span><span class="stack"><span class="n">126</span><span class="b-xs">Famous tourist places</span></span><i data-i="arrow-down" class="i-18 go"></i></a>
+      <a href="#countries"><span class="ibox ib-40 ib-glass"><i data-i="globe" class="i-18"></i></span><span class="stack"><span class="n">48</span><span class="b-xs">Countries with profiles</span></span><i data-i="arrow-down" class="i-18 go"></i></a>
+      <a href="#stays"><span class="ibox ib-40 ib-glass"><i data-i="hotel" class="i-18"></i></span><span class="stack"><span class="n">923</span><span class="b-xs">Hotels, motels &amp; restaurants</span></span><i data-i="arrow-down" class="i-18 go"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAMOUS TOURIST PLACES ============ -->
+<section class="section" id="places">
+  <div class="container">
+    <div class="sec-head">
+      <div class="copy">
+        <span class="overline overline-line">Famous tourist places</span>
+        <h2 class="d-m">Iconic places, <em>documented by researchers</em></h2>
+        <p class="b-l">Landmarks, heritage sites and natural wonders, each with access notes, the best season to visit and the source of the information.</p>
+      </div>
+      <div class="seg cat-seg" role="group" aria-label="Filter by category" data-cat-filter>
+        <button class="on" data-cat="all">All</button><button data-cat="historical">Historical</button><button data-cat="natural">Natural</button><button data-cat="cultural">Cultural</button>
+      </div>
+    </div>
+
+    <div class="places" id="place-grid">
+      <article class="place" data-cat="natural" data-text="cox's bazar sea beach bangladesh">
+        <div class="ph" style="background-image:url(assets/img/coast.jpg)"><span class="badge badge-glass"><i data-i="tree-palm"></i>Natural attraction</span><span class="badge badge-glass"><i data-i="star"></i>Featured</span></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Cox’s Bazar · Bangladesh</span>
+          <h3 class="h3">Cox’s Bazar Sea Beach</h3>
+          <p class="b-s c-muted">The world’s longest natural sea beach: about 120 km of unbroken sand along the Bay of Bengal, studied for coastal resilience and community tourism.</p>
+          <dl class="facts-mini" id="pf-1" hidden>
+            <div><dt>Best time</dt><dd>November – March</dd></div><div><dt>Entry fee</dt><dd>Free</dd></div>
+            <div><dt>Opening hours</dt><dd>Open access</dd></div><div><dt>Location</dt><dd>21.4272° N, 92.0058° E</dd></div>
+            <span class="src">Source: Research Floor field survey · updated 2 Dec 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-1" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="historical" data-text="kantajew temple dinajpur bangladesh">
+        <div class="ph" style="background-image:url(assets/img/temple.jpg)"><span class="badge badge-glass"><i data-i="landmark"></i>Historical place</span></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Kantanagar, Dinajpur · Bangladesh</span>
+          <h3 class="h3">Kantajew Temple</h3>
+          <p class="b-s c-muted">An 18th-century Hindu temple known for the terracotta panels covering every surface, depicting scenes from epics and daily life in late-Mughal Bengal.</p>
+          <dl class="facts-mini" id="pf-2" hidden>
+            <div><dt>Best time</dt><dd>Oct – Mar</dd></div><div><dt>Entry fee</dt><dd>Free</dd></div>
+            <div><dt>Opening hours</dt><dd>Daily 6:00 – 18:00 · closed to visitors during puja</dd></div><div><dt>Location</dt><dd>25.7906° N, 88.6694° E</dd></div>
+            <span class="src">Source: heritage field study, Delta University · updated 28 Nov 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-2" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="natural" data-text="saint martin's island teknaf bangladesh">
+        <div class="ph art-sea"><span class="badge badge-glass"><i data-i="tree-palm"></i>Natural attraction</span><span class="badge badge-glass"><i data-i="star"></i>Featured</span><i data-i="tree-palm" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Teknaf · Bangladesh</span>
+          <h3 class="h3">Saint Martin’s Island</h3>
+          <p class="b-s c-muted">Bangladesh’s only coral island, nine kilometres off the coast. Visitor numbers are capped to protect reefs and nesting turtles.</p>
+          <dl class="facts-mini" id="pf-3" hidden>
+            <div><dt>Best time</dt><dd>November – February</dd></div><div><dt>Access</dt><dd>Ferry from Teknaf, about 2 hours</dd></div>
+            <div><dt>Visitor permit</dt><dd>Required in peak season</dd></div><div><dt>Location</dt><dd>20.6270° N, 92.3225° E</dd></div>
+            <span class="src">Source: coastal tourism study · updated 19 Nov 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-3" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="natural" data-text="the sundarbans khulna bangladesh unesco mangrove">
+        <div class="ph art-mangrove"><span class="badge badge-glass"><i data-i="tree-palm"></i>Natural · UNESCO</span><i data-i="sprout" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Khulna · Bangladesh</span>
+          <h3 class="h3">The Sundarbans</h3>
+          <p class="b-s c-muted">The largest mangrove forest on Earth and home of the Bengal tiger. Guided boat trips depart from Mongla and Khulna.</p>
+          <dl class="facts-mini" id="pf-4" hidden>
+            <div><dt>Best time</dt><dd>November – February</dd></div><div><dt>Entry</dt><dd>Forest department permit</dd></div>
+            <div><dt>Access</dt><dd>Launch or guided boat only</dd></div><div><dt>Location</dt><dd>21.9497° N, 89.1833° E</dd></div>
+            <span class="src">Source: Sundarbans Health Research Centre · updated 12 Nov 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-4" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="historical" data-text="mosque city of bagerhat bangladesh unesco">
+        <div class="ph art-heritage"><span class="badge badge-glass"><i data-i="landmark"></i>Historical · UNESCO</span><i data-i="landmark" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Bagerhat · Bangladesh</span>
+          <h3 class="h3">Mosque City of Bagerhat</h3>
+          <p class="b-s c-muted">A 15th-century city of more than 50 brick monuments, including the Sixty Dome Mosque, on the edge of the Sundarbans.</p>
+          <dl class="facts-mini" id="pf-5" hidden>
+            <div><dt>Best time</dt><dd>October – March</dd></div><div><dt>Entry fee</dt><dd>BDT 20 (local) · BDT 500 (foreign)</dd></div>
+            <div><dt>Opening hours</dt><dd>Sat – Thu 9:00 – 17:00</dd></div><div><dt>Location</dt><dd>22.6748° N, 89.7419° E</dd></div>
+            <span class="src">Source: Department of Archaeology records · updated 5 Nov 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-5" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="natural" data-text="sreemangal tea gardens moulvibazar bangladesh">
+        <div class="ph art-tea"><span class="badge badge-glass"><i data-i="sprout"></i>Natural attraction</span><span class="badge badge-glass"><i data-i="star"></i>Featured</span><i data-i="sprout" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Moulvibazar · Bangladesh</span>
+          <h3 class="h3">Sreemangal Tea Gardens</h3>
+          <p class="b-s c-muted">Rolling tea estates, the Lawachara rainforest and the famous seven-layer tea. A base for research on plantation livelihoods.</p>
+          <dl class="facts-mini" id="pf-6" hidden>
+            <div><dt>Best time</dt><dd>April – October (plucking season)</dd></div><div><dt>Entry fee</dt><dd>Free · estate tours by request</dd></div>
+            <div><dt>Access</dt><dd>Train from Dhaka, about 4 hours</dd></div><div><dt>Location</dt><dd>24.3065° N, 91.7296° E</dd></div>
+            <span class="src">Source: tea estate livelihoods study · updated 30 Oct 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-6" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="historical" data-text="hampi monuments karnataka india unesco">
+        <div class="ph art-ruins"><span class="badge badge-glass"><i data-i="landmark"></i>Historical · UNESCO</span><i data-i="landmark" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Karnataka · India</span>
+          <h3 class="h3">Hampi Monuments</h3>
+          <p class="b-s c-muted">Ruins of the Vijayanagara capital spread across a boulder landscape: temples, royal enclosures and market streets from the 14th–16th centuries.</p>
+          <dl class="facts-mini" id="pf-7" hidden>
+            <div><dt>Best time</dt><dd>October – February</dd></div><div><dt>Entry fee</dt><dd>INR 40 (Indian) · INR 600 (foreign)</dd></div>
+            <div><dt>Opening hours</dt><dd>Daily, sunrise – sunset</dd></div><div><dt>Location</dt><dd>15.3350° N, 76.4600° E</dd></div>
+            <span class="src">Source: heritage management study · updated 14 Nov 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-7" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=india#countries">India profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="cultural" data-text="pohela boishakh bengali new year festival bangladesh">
+        <div class="ph art-festival"><span class="badge badge-glass"><i data-i="sparkles"></i>Cultural heritage</span><i data-i="sparkles" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Nationwide · Bangladesh</span>
+          <h3 class="h3">Pohela Boishakh</h3>
+          <p class="b-s c-muted">The Bengali New Year on 14 April: processions, folk music and fairs across the country. Its Mangal Shobhajatra procession is UNESCO-listed.</p>
+          <dl class="facts-mini" id="pf-8" hidden>
+            <div><dt>When</dt><dd>14 April every year</dd></div><div><dt>Entry</dt><dd>Free public celebrations</dd></div>
+            <div><dt>Where to see it</dt><dd>Ramna Park and Dhaka University area</dd></div><div><dt>Tip</dt><dd>Arrive early; roads close by 8:00</dd></div>
+            <span class="src">Source: cultural heritage survey · updated 2 Oct 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-8" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=bangladesh#countries">Bangladesh profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+      <article class="place" data-cat="natural" data-text="chitwan national park nepal unesco">
+        <div class="ph art-hills"><span class="badge badge-glass"><i data-i="mountain"></i>Natural · UNESCO</span><i data-i="mountain" class="art-ic"></i></div>
+        <div class="body">
+          <span class="where"><i data-i="map-pin" class="i-14"></i>Chitwan · Nepal</span>
+          <h3 class="h3">Chitwan National Park</h3>
+          <p class="b-s c-muted">Subtropical forest and grassland in the Terai lowlands, known for one-horned rhinos and community-run conservation tourism.</p>
+          <dl class="facts-mini" id="pf-9" hidden>
+            <div><dt>Best time</dt><dd>October – March</dd></div><div><dt>Entry fee</dt><dd>NPR 2,000 (foreign) per day</dd></div>
+            <div><dt>Access</dt><dd>Sauraha, 5 hours by road from Kathmandu</dd></div><div><dt>Location</dt><dd>27.5000° N, 84.3333° E</dd></div>
+            <span class="src">Source: conservation tourism study · updated 21 Oct 2026</span>
+          </dl>
+          <div class="more"><button class="link" type="button" data-expand="#pf-9" aria-expanded="false"><span data-label>Visitor details</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="?country=nepal#countries">Nepal profile <i data-i="arrow-right" class="i-16"></i></a></div>
+        </div>
+      </article>
+    </div>
+    <div class="card p-32 stack g-12" id="place-empty" hidden style="align-items:flex-start">
+      <h3 class="h4">No places match your search</h3>
+      <p class="b-s c-muted">Try another place, city or country name.</p>
+      <button class="btn btn-sm btn-secondary" type="button" data-clear-search>Show all places</button>
+    </div>
+    <nav class="pager" aria-label="Tourist places pages"><a href="#places" aria-label="Previous page">‹</a><a class="on" href="#places">1</a><a href="#places">2</a><a href="#places">3</a><span class="gap">…</span><a href="#places">14</a><a href="#places" aria-label="Next page">›</a></nav>
+  </div>
+</section>
+
+<!-- ============ COUNTRY-WISE ============ -->
+<section class="section section-white" id="countries">
+  <div class="container">
+    <div class="sec-head">
+      <div class="copy">
+        <span class="overline overline-line">Country-wise tourist places</span>
+        <h2 class="d-m">48 country <em>profiles</em></h2>
+        <p class="b-l">Each profile covers famous attractions, historical places, natural attractions, cultural heritage, travel guidelines and the linked hotel and restaurant directory.</p>
+      </div>
+    </div>
+
+    <div class="country-picker" role="group" aria-label="Choose a country">
+      <a class="cchip" href="?country=bangladesh#countries" data-country="bangladesh"><span class="code">BD</span>Bangladesh <small>38 places</small></a>
+      <a class="cchip" href="?country=india#countries" data-country="india"><span class="code">IN</span>India <small>24 places</small></a>
+      <a class="cchip" href="?country=nepal#countries" data-country="nepal"><span class="code">NP</span>Nepal <small>12 places</small></a>
+      <a class="cchip" href="?country=thailand#countries" data-country="thailand"><span class="code">TH</span>Thailand <small>15 places</small></a>
+      <button class="btn btn-sm btn-ghost" type="button" data-expand="#all-countries" aria-expanded="false"><i data-i="globe" class="i-16"></i><span data-label>All 48 countries</span></button>
+    </div>
+    <div class="all-countries" id="all-countries" hidden></div>
+
+    <div id="country-profile" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ HOTELS / MOTELS / RESTAURANTS ============ -->
+<section class="section" id="stays">
+  <div class="container">
+    <div class="sec-head">
+      <div class="copy">
+        <span class="overline overline-line">Hotels / Motels / Restaurants</span>
+        <h2 class="d-m">Where to stay <em>and eat</em></h2>
+        <p class="b-l">A curated directory of 923 listings linked to each destination. Verified tourism stakeholders are marked as partners.</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="Directory">
+        <button class="on" data-tab-to="hotels" role="tab">Hotels &amp; motels · 642</button><button data-tab-to="restaurants" role="tab">Restaurants · 281</button>
+      </div>
+    </div>
+
+    <div data-pane="hotels">
+      <div class="stay-tools">
+        <div class="seg sm" role="group" aria-label="Filter by type" data-type-filter>
+          <button class="on" data-val="all">All types</button><button data-val="hotel">Hotel</button><button data-val="motel">Motel</button><button data-val="resort">Resort</button>
+        </div>
+        <span class="b-s c-muted row g-6"><i data-i="map-pin" class="i-16"></i>Showing Bangladesh · 214 hotels &amp; motels · <a class="link" href="#countries">change country</a></span>
+      </div>
+      <div class="listing-grid" data-listings>
+        <article class="listing" data-kind="resort">
+          <div class="ph" style="background-image:url(assets/img/resort.jpg)"><span class="badge partner"><i data-i="shield-check"></i>Verified partner</span><span class="badge badge-glass">Resort</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Coral Sands Resort</h3><span class="rating"><i data-i="star" class="i-14"></i>4.7</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Marine Drive · Cox’s Bazar</span><span><i data-i="mail" class="i-14"></i>stay@coralsands.example</span></div>
+            <div class="foot"><span class="price">BDT 9,000–18,000 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Coral Sands Resort">Check availability</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="resort">
+          <div class="ph art-tea"><span class="badge partner"><i data-i="shield-check"></i>Verified partner</span><span class="badge badge-glass">Resort</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Tea Valley Eco Resort</h3><span class="rating"><i data-i="star" class="i-14"></i>4.8</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Radhanagar · Sreemangal</span><span><i data-i="mail" class="i-14"></i>hello@teavalley.example</span></div>
+            <div class="foot"><span class="price">BDT 6,000–12,000 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Tea Valley Eco Resort">Check availability</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="hotel">
+          <div class="ph art-heritage"><span class="badge partner"><i data-i="shield-check"></i>Verified partner</span><span class="badge badge-glass">Hotel</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Old Town Heritage Hotel</h3><span class="rating"><i data-i="star" class="i-14"></i>4.4</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Armanitola · Dhaka</span><span><i data-i="mail" class="i-14"></i>desk@oldtown.example</span></div>
+            <div class="foot"><span class="price">BDT 5,500–9,000 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Old Town Heritage Hotel">Check availability</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="hotel">
+          <div class="ph art-sea"><span class="badge badge-glass">Hotel</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Bay View Residency</h3><span class="rating"><i data-i="star" class="i-14"></i>4.3</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Kolatoli Road · Cox’s Bazar</span><span><i data-i="smartphone" class="i-14"></i>+880 1700-000000</span></div>
+            <div class="foot"><span class="price">BDT 4,500–7,500 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Bay View Residency">Check availability</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="resort">
+          <div class="ph art-hills"><span class="badge badge-glass">Resort</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Hill Track Lodge</h3><span class="rating"><i data-i="star" class="i-14"></i>4.5</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Sajek · Rangamati</span><span><i data-i="mail" class="i-14"></i>book@hilltrack.example</span></div>
+            <div class="foot"><span class="price">BDT 3,500–6,000 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Hill Track Lodge">Check availability</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="motel">
+          <div class="ph art-mangrove"><span class="badge badge-glass">Motel</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Kuakata Sunrise Motel</h3><span class="rating"><i data-i="star" class="i-14"></i>4.0</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Beach Road · Kuakata</span><span><i data-i="smartphone" class="i-14"></i>+880 1710-000000</span></div>
+            <div class="foot"><span class="price">BDT 1,800–3,200 <small>/ night</small></span><button class="btn btn-sm btn-secondary" type="button" data-toast="Availability request sent to Kuakata Sunrise Motel">Check availability</button></div>
+          </div>
+        </article>
+      </div>
+      <nav class="pager" aria-label="Hotel pages"><a href="#stays" aria-label="Previous page">‹</a><a class="on" href="#stays">1</a><a href="#stays">2</a><a href="#stays">3</a><span class="gap">…</span><a href="#stays">36</a><a href="#stays" aria-label="Next page">›</a></nav>
+    </div>
+
+    <div data-pane="restaurants" hidden>
+      <div class="stay-tools">
+        <div class="seg sm" role="group" aria-label="Filter by cuisine" data-type-filter>
+          <button class="on" data-val="all">All cuisines</button><button data-val="bengali">Bengali</button><button data-val="seafood">Seafood</button><button data-val="mughlai">Mughlai</button><button data-val="thai">Thai</button><button data-val="cafe">Café</button>
+        </div>
+        <span class="b-s c-muted row g-6"><i data-i="map-pin" class="i-16"></i>Showing Bangladesh · 96 restaurants · <a class="link" href="#countries">change country</a></span>
+      </div>
+      <div class="listing-grid" data-listings>
+        <article class="listing" data-kind="bengali">
+          <div class="ph art-festival"><span class="badge partner"><i data-i="shield-check"></i>Verified partner</span><span class="badge badge-glass">Bengali</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Shorshe Kitchen</h3><span class="rating"><i data-i="star" class="i-14"></i>4.6</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Gulshan 2 · Dhaka</span><span><i data-i="smartphone" class="i-14"></i>+880 1600-000000</span></div>
+            <div class="foot"><span class="price">Mid-range</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Shorshe Kitchen">Reserve a table</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="seafood">
+          <div class="ph art-sea"><span class="badge partner"><i data-i="shield-check"></i>Verified partner</span><span class="badge badge-glass">Seafood</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Fisherman’s Wharf Grill</h3><span class="rating"><i data-i="star" class="i-14"></i>4.5</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Laboni Point · Cox’s Bazar</span><span><i data-i="mail" class="i-14"></i>table@fwgrill.example</span></div>
+            <div class="foot"><span class="price">Fine dining</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Fisherman’s Wharf Grill">Reserve a table</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="mughlai">
+          <div class="ph art-heritage"><span class="badge badge-glass">Mughlai</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Old Dhaka Biryani House</h3><span class="rating"><i data-i="star" class="i-14"></i>4.8</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Nazira Bazar · Dhaka</span><span><i data-i="smartphone" class="i-14"></i>+880 1500-000000</span></div>
+            <div class="foot"><span class="price">Budget</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Old Dhaka Biryani House">Reserve a table</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="thai">
+          <div class="ph art-tea"><span class="badge badge-glass">Thai</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Bamboo Leaf Thai</h3><span class="rating"><i data-i="star" class="i-14"></i>4.2</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Banani · Dhaka</span><span><i data-i="smartphone" class="i-14"></i>+880 1400-000000</span></div>
+            <div class="foot"><span class="price">Mid-range</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Bamboo Leaf Thai">Reserve a table</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="cafe">
+          <div class="ph art-hills"><span class="badge badge-glass">Café</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Lake Terrace Café</h3><span class="rating"><i data-i="star" class="i-14"></i>4.3</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Kaptai Lake · Rangamati</span><span><i data-i="mail" class="i-14"></i>hi@laketerrace.example</span></div>
+            <div class="foot"><span class="price">Budget</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Lake Terrace Café">Reserve a table</button></div>
+          </div>
+        </article>
+        <article class="listing" data-kind="bengali">
+          <div class="ph art-mangrove"><span class="badge badge-glass">Bengali · Fish</span></div>
+          <div class="body">
+            <div class="row between g-8"><h3 class="h4">Riverside Hilsa Kitchen</h3><span class="rating"><i data-i="star" class="i-14"></i>4.4</span></div>
+            <div class="meta"><span><i data-i="map-pin" class="i-14"></i>Station Road · Khulna</span><span><i data-i="smartphone" class="i-14"></i>+880 1720-000000</span></div>
+            <div class="foot"><span class="price">Budget</span><button class="btn btn-sm btn-secondary" type="button" data-toast="Table request sent to Riverside Hilsa Kitchen">Reserve a table</button></div>
+          </div>
+        </article>
+      </div>
+      <nav class="pager" aria-label="Restaurant pages"><a href="#stays" aria-label="Previous page">‹</a><a class="on" href="#stays">1</a><a href="#stays">2</a><span class="gap">…</span><a href="#stays">16</a><a href="#stays" aria-label="Next page">›</a></nav>
+    </div>
+
+    <div class="stake on-dark">
+      <span class="ibox ib-48 ib-glass"><i data-i="handshake" class="i-22"></i></span>
+      <div class="stack g-4 grow"><span class="h4 c-white">Run a hotel, motel or restaurant?</span><span class="b-s">Join as a verified tourism stakeholder. Listings are reviewed by the Research Floor team before they appear here.</span></div>
+      <a class="btn btn-ondark" href="directory.html?type=orgs#register">Apply as a partner <i data-i="arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH BAND ============ -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="band on-dark">
+      <div class="stack g-12">
+        <span class="overline">Tourism research</span>
+        <h2 class="d-s c-white">Studied a destination? <em>Publish it.</em></h2>
+        <p class="b-m">Field studies on heritage conservation, community-based tourism and coastal resilience feed these profiles. Submit your research to the Tourism subject.</p>
+      </div>
+      <div class="row wrap g-12">
+        <a class="btn btn-ondark" href="subject-economics.html?subject=Tourism">Tourism research <i data-i="arrow-right"></i></a>
+        <a class="btn btn-glass" href="submit.html">Submit a paper</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ic = function (n, c) { return window.RFicon ? window.RFicon(n, c) : ''; };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- Country profiles (sample content; Bangladesh matches the admin Tourism profile) ---------- */
+  var PROFILES = {
+    bangladesh: { name: 'Bangladesh', code: 'BD', img: 'assets/img/coast.jpg', capital: 'Dhaka', region: 'South Asia', best: 'November – February', currency: 'Taka (BDT)',
+      languages: 'Bengali, English', visa: 'Visa on arrival for many nationalities; e-visa recommended.', places: 38, hotels: 214, restaurants: 96, updated: 'Updated 6 Dec 2026',
+      overview: 'Bangladesh is a river-delta country with the world’s longest natural sea beach at Cox’s Bazar, the Sundarbans mangrove forest and three UNESCO World Heritage Sites. Research Floor contributors document its tourism through field studies on heritage conservation, community-based tourism and coastal resilience.',
+      groups: [
+        ['Famous Tourist Attractions', 'star', 6, [['Cox’s Bazar Sea Beach', 'Cox’s Bazar · Featured'], ['Saint Martin’s Island', 'Teknaf · Featured'], ['Sreemangal Tea Gardens', 'Moulvibazar'], ['Kuakata Sea Beach', 'Patuakhali'], ['Kaptai Lake', 'Rangamati'], ['Nilgiri Hills', 'Bandarban']]],
+        ['Historical Places', 'landmark', 9, [['Kantajew Temple', 'Dinajpur'], ['Mosque City of Bagerhat', 'Bagerhat · UNESCO site'], ['Paharpur Buddhist Vihara', 'Naogaon · UNESCO site'], ['Lalbagh Fort', 'Dhaka'], ['Ahsan Manzil', 'Dhaka'], ['Mahasthangarh', 'Bogura'], ['Panam City', 'Sonargaon'], ['Puthia Temple Complex', 'Rajshahi'], ['Shat Gambuj Mosque', 'Bagerhat']]],
+        ['Natural Attractions', 'tree-palm', 11, [['The Sundarbans', 'Khulna · UNESCO site'], ['Sajek Valley', 'Rangamati'], ['Ratargul Swamp Forest', 'Sylhet'], ['Lawachara National Park', 'Moulvibazar'], ['Jaflong', 'Sylhet'], ['Nijhum Dwip', 'Noakhali'], ['Tanguar Haor', 'Sunamganj'], ['Boga Lake', 'Bandarban'], ['Nafakhum Falls', 'Bandarban'], ['Himchari', 'Cox’s Bazar'], ['Bisnakandi', 'Sylhet']]],
+        ['Cultural Heritage', 'sparkles', 5, [['Pohela Boishakh (Bengali New Year)', 'Nationwide · festival'], ['Jamdani weaving', 'Narayanganj · living craft'], ['Baul songs', 'Kushtia · music tradition'], ['Nakshi Kantha embroidery', 'Jamalpur · textile craft'], ['Rickshaw art', 'Dhaka · street art']]]
+      ],
+      guide: [['plane', 'Getting around', 'Domestic flights connect Dhaka with Cox’s Bazar, Sylhet and Jashore; launches serve the Sundarbans.'],
+        ['users', 'Etiquette', 'Dress modestly at religious sites and ask before photographing people.'],
+        ['shield-check', 'Health', 'Drink bottled water; monsoon (June–September) affects coastal travel.']] },
+    india: { name: 'India', code: 'IN', art: 'art-ruins', capital: 'New Delhi', region: 'South Asia', best: 'October – March', currency: 'Indian Rupee (INR)',
+      languages: 'Hindi, English and 20 more scheduled languages', visa: 'e-Visa available for most nationalities; apply at least 4 days ahead.', places: 24, hotels: 132, restaurants: 56, updated: 'Updated 1 Dec 2026',
+      overview: 'From the Himalaya to the Kerala backwaters, India combines 40+ UNESCO World Heritage Sites with living festivals and craft traditions. Research Floor contributors study heritage management, pilgrimage tourism and the economics of rural homestays.',
+      groups: [
+        ['Famous Tourist Attractions', 'star', 5, [['Taj Mahal', 'Agra · UNESCO site'], ['Kerala Backwaters', 'Alappuzha'], ['Jaipur Old City', 'Rajasthan · UNESCO site']]],
+        ['Historical Places', 'landmark', 8, [['Hampi Monuments', 'Karnataka · UNESCO site'], ['Qutub Minar', 'Delhi · UNESCO site'], ['Ajanta Caves', 'Maharashtra · UNESCO site']]],
+        ['Natural Attractions', 'tree-palm', 7, [['Valley of Flowers', 'Uttarakhand · UNESCO site'], ['Kaziranga National Park', 'Assam · UNESCO site'], ['Radhanagar Beach', 'Andaman Islands']]],
+        ['Cultural Heritage', 'sparkles', 4, [['Diwali', 'Nationwide · festival'], ['Kathakali', 'Kerala · dance drama'], ['Madhubani painting', 'Bihar · folk art']]]
+      ],
+      guide: [['plane', 'Getting around', 'An extensive rail network links major cities; book long-distance trains well in advance.'],
+        ['users', 'Etiquette', 'Remove shoes before entering temples and homes; use your right hand to give and receive.'],
+        ['shield-check', 'Health', 'Carry oral rehydration salts; summer heat (April–June) is intense in the plains.']] },
+    nepal: { name: 'Nepal', code: 'NP', art: 'art-hills', capital: 'Kathmandu', region: 'South Asia', best: 'October – November and March – April', currency: 'Nepalese Rupee (NPR)',
+      languages: 'Nepali, English', visa: 'Visa on arrival at Kathmandu airport and main land borders.', places: 12, hotels: 46, restaurants: 18, updated: 'Updated 24 Nov 2026',
+      overview: 'Nepal holds eight of the world’s ten highest peaks, the birthplace of the Buddha and the medieval city squares of the Kathmandu Valley. Research on community forestry and trekking economies informs this profile.',
+      groups: [
+        ['Famous Tourist Attractions', 'star', 3, [['Annapurna Base Camp trek', 'Gandaki'], ['Phewa Lake', 'Pokhara'], ['Everest View Trail', 'Solukhumbu']]],
+        ['Historical Places', 'landmark', 4, [['Kathmandu Durbar Square', 'Kathmandu · UNESCO site'], ['Lumbini', 'Rupandehi · UNESCO site'], ['Bhaktapur', 'Bagmati']]],
+        ['Natural Attractions', 'tree-palm', 3, [['Chitwan National Park', 'Chitwan · UNESCO site'], ['Rara Lake', 'Mugu'], ['Sagarmatha National Park', 'Solukhumbu · UNESCO site']]],
+        ['Cultural Heritage', 'sparkles', 2, [['Dashain festival', 'Nationwide · festival'], ['Thangka painting', 'Kathmandu Valley · sacred art']]]
+      ],
+      guide: [['plane', 'Getting around', 'Domestic flights reach Pokhara and Lukla; mountain roads are slow, so allow extra days.'],
+        ['users', 'Etiquette', 'Walk clockwise around stupas and ask before entering temple courtyards.'],
+        ['shield-check', 'Health', 'Acclimatise above 3,000 m and carry trekking insurance.']] },
+    thailand: { name: 'Thailand', code: 'TH', art: 'art-festival', capital: 'Bangkok', region: 'Southeast Asia', best: 'November – February', currency: 'Thai Baht (THB)',
+      languages: 'Thai, English', visa: 'Visa exemption for many nationalities on arrival; check the current stay limit.', places: 15, hotels: 71, restaurants: 26, updated: 'Updated 20 Nov 2026',
+      overview: 'Thailand pairs royal temples and ancient capitals with island coastlines and a celebrated food culture. Studies on over-tourism, island waste management and festival economies shape this profile.',
+      groups: [
+        ['Famous Tourist Attractions', 'star', 4, [['Grand Palace', 'Bangkok'], ['Phi Phi Islands', 'Krabi'], ['Chiang Mai Old City', 'Chiang Mai']]],
+        ['Historical Places', 'landmark', 4, [['Ayutthaya Historical Park', 'Ayutthaya · UNESCO site'], ['Sukhothai Historical Park', 'Sukhothai · UNESCO site']]],
+        ['Natural Attractions', 'tree-palm', 4, [['Khao Sok National Park', 'Surat Thani'], ['Doi Inthanon', 'Chiang Mai']]],
+        ['Cultural Heritage', 'sparkles', 3, [['Songkran', 'Nationwide · festival'], ['Loy Krathong', 'Nationwide · festival'], ['Nuad Thai massage', 'Nationwide · UNESCO intangible heritage']]]
+      ],
+      guide: [['plane', 'Getting around', 'Overnight trains and budget flights connect Bangkok with the north and the islands.'],
+        ['users', 'Etiquette', 'Cover shoulders and knees at temples and never touch someone’s head.'],
+        ['shield-check', 'Health', 'Use reef-safe sunscreen and drink bottled or filtered water.']] }
+  };
+  var ALL = [
+    ['South Asia', ['Bangladesh', 'India', 'Nepal', 'Bhutan', 'Sri Lanka', 'Maldives', 'Pakistan']],
+    ['Southeast & East Asia', ['Thailand', 'Malaysia', 'Indonesia', 'Vietnam', 'Cambodia', 'Philippines', 'Japan', 'South Korea', 'China']],
+    ['Middle East', ['Turkey', 'United Arab Emirates', 'Saudi Arabia', 'Jordan', 'Oman']],
+    ['Africa', ['Egypt', 'Morocco', 'Kenya', 'Tanzania', 'South Africa', 'Nigeria', 'Ghana', 'Ethiopia']],
+    ['Europe', ['United Kingdom', 'France', 'Italy', 'Spain', 'Portugal', 'Greece', 'Germany', 'Netherlands', 'Switzerland', 'Norway', 'Denmark', 'Iceland']],
+    ['Americas & Oceania', ['United States', 'Canada', 'Mexico', 'Peru', 'Brazil', 'Australia', 'New Zealand']]
+  ];
+  function slug(n) { return n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, ''); }
+  var REGION = {}; ALL.forEach(function (g) { g[1].forEach(function (n) { REGION[slug(n)] = [n, g[0]]; }); });
+
+  var box = document.getElementById('all-countries');
+  box.innerHTML = ALL.map(function (g) {
+    return '<div><h3>' + esc(g[0]) + '</h3><ul>' + g[1].map(function (n) {
+      var s = slug(n);
+      return '<li><button type="button" data-country="' + s + '">' + esc(n) + (PROFILES[s] ? '<span class="live" title="Full profile"></span>' : '') + '</button></li>';
+    }).join('') + '</ul></div>';
+  }).join('');
+
+  function profileHtml(key) {
+    var p = PROFILES[key];
+    if (!p) {
+      var r = REGION[key] || ['Bangladesh', 'South Asia'];
+      return '<div class="card card-lg prep"><span class="overline">' + esc(r[1]) + '</span><h3 class="d-s">' + esc(r[0]) + '</h3>' +
+        '<p class="b-m c-muted" style="max-width:620px">The ' + esc(r[0]) + ' profile is being reviewed by the tourism editors. Attractions, travel guidelines and linked listings appear here once it is published.</p>' +
+        '<div class="row wrap g-12"><a class="btn btn-primary" href="?country=bangladesh#countries">See a published profile ' + ic('arrow-right') + '</a>' +
+        '<a class="btn btn-secondary" href="help.html#contact">Suggest a place in ' + esc(r[0]) + '</a></div></div>';
+    }
+    var cover = p.img ? ' style="background-image:url(' + p.img + ')"' : '';
+    var facts = [['Capital', p.capital], ['Region', p.region], ['Best time to visit', p.best], ['Currency', p.currency], ['Languages', p.languages], ['Places', p.places + ' documented']]
+      .map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+    var groups = p.groups.map(function (g) {
+      return '<div class="card group"><div class="gh"><span class="ibox ib-36 ib-azure">' + ic(g[1], 'i-18') + '</span><h4 class="h4">' + esc(g[0]) + '</h4><span class="cnt">' + g[2] + '</span></div><ul>' +
+        g[3].map(function (it) { return '<li><span>' + esc(it[0]) + '</span><span>' + esc(it[1]) + '</span></li>'; }).join('') +
+        (g[2] > g[3].length ? '<li><span class="c-muted" style="font-weight:400">+ ' + (g[2] - g[3].length) + ' more in the full guide</span><span></span></li>' : '') + '</ul></div>';
+    }).join('');
+    var guide = p.guide.map(function (g) {
+      return '<div class="guide-item"><span class="ibox ib-32 ib-teal">' + ic(g[0], 'i-16') + '</span><div class="stack g-2"><span class="lbl-m c-heading">' + esc(g[1]) + '</span><span class="b-s c-muted">' + esc(g[2]) + '</span></div></div>';
+    }).join('');
+    return '<div class="profile">' +
+      '<div class="cp-main">' +
+        '<div class="cp-cover ' + (p.img ? '' : p.art) + '"' + cover + '><span class="row wrap g-8"><span class="badge badge-glass">' + ic('map-pin') + esc(p.region) + '</span><span class="badge badge-glass">' + ic('clock') + esc(p.updated) + '</span></span><h3>' + esc(p.name) + '</h3></div>' +
+        '<dl class="facts">' + facts + '</dl>' +
+        '<div class="card p-28 stack g-10"><h4 class="h4">Overview</h4><p class="b-m c-body">' + esc(p.overview) + '</p>' +
+          '<p class="b-s c-muted row g-8">' + ic('info', 'i-16') + 'Visa &amp; entry: ' + esc(p.visa) + '</p></div>' +
+        '<div class="groups">' + groups + '</div>' +
+      '</div>' +
+      '<aside class="cp-side">' +
+        '<div class="card p-24 stack g-8"><h4 class="h4">Travel guidelines</h4>' + guide + '</div>' +
+        '<div class="card p-24 stack g-12"><h4 class="h4">Hotels &amp; restaurants in ' + esc(p.name) + '</h4>' +
+          '<a class="stay-link" href="#stays" data-open-tab="hotels"><span class="ibox ib-40 ib-azure">' + ic('hotel', 'i-18') + '</span><span class="stack grow"><span class="lbl-m c-heading">Hotels and motels</span><span class="b-xs c-muted">' + p.hotels + ' listings</span></span>' + ic('arrow-right', 'i-18 c-muted') + '</a>' +
+          '<a class="stay-link" href="#stays" data-open-tab="restaurants"><span class="ibox ib-40 ib-amber">' + ic('utensils', 'i-18') + '</span><span class="stack grow"><span class="lbl-m c-heading">Restaurants</span><span class="b-xs c-muted">' + p.restaurants + ' listings</span></span>' + ic('arrow-right', 'i-18 c-muted') + '</a>' +
+        '</div>' +
+        '<button class="btn btn-secondary btn-block" type="button" data-copy-link="' + location.href.split('?')[0].split('#')[0] + '?country=' + key + '#countries">' + ic('share-2') + 'Share this profile</button>' +
+      '</aside></div>';
+  }
+  var current = null;
+  function showCountry(key, push) {
+    if (!PROFILES[key] && !REGION[key]) key = 'bangladesh';
+    current = key;
+    document.getElementById('country-profile').innerHTML = profileHtml(key);
+    document.querySelectorAll('[data-country]').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-country') === key); });
+    if (push) history.replaceState(null, '', '?country=' + key + '#countries');
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-country]');
+    if (c) { e.preventDefault(); showCountry(c.getAttribute('data-country'), true); document.getElementById('country-profile').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    var t = e.target.closest('[data-open-tab]');
+    if (t) { var b = document.querySelector('[data-tab-to="' + t.getAttribute('data-open-tab') + '"]'); if (b) b.click(); }
+    var f = e.target.closest('[data-cat-filter] button');
+    if (f) filterPlaces(f.getAttribute('data-cat'), null);
+    var tf = e.target.closest('[data-type-filter] button');
+    if (tf) {
+      var pane = tf.closest('[data-pane]'), v = tf.getAttribute('data-val');
+      pane.querySelectorAll('.listing').forEach(function (l) { l.hidden = v !== 'all' && l.getAttribute('data-kind') !== v; });
+    }
+    if (e.target.closest('[data-clear-search]')) { document.querySelector('[data-place-search] input').value = ''; filterPlaces('all', ''); }
+  });
+
+  /* ---------- Place search + category filter ---------- */
+  var cat = 'all', query = '';
+  function filterPlaces(c, q) {
+    if (c != null) cat = c;
+    if (q != null) query = q.trim().toLowerCase();
+    var shown = 0;
+    document.querySelectorAll('#place-grid .place').forEach(function (p) {
+      var ok = (cat === 'all' || p.getAttribute('data-cat') === cat) && (!query || p.getAttribute('data-text').indexOf(query) > -1 || p.textContent.toLowerCase().indexOf(query) > -1);
+      p.hidden = !ok; if (ok) shown++;
+    });
+    document.getElementById('place-empty').hidden = shown > 0;
+    document.querySelectorAll('[data-cat-filter] button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === cat); });
+  }
+  var form = document.querySelector('[data-place-search]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = form.querySelector('input').value;
+    filterPlaces(null, q);
+    document.getElementById('places').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var params = new URLSearchParams(location.search);
+    showCountry((params.get('country') || 'bangladesh').toLowerCase(), false);
+    if (params.get('q')) { form.querySelector('input').value = params.get('q'); filterPlaces(null, params.get('q')); }
+    if (location.hash) {
+      var target = document.querySelector(location.hash);
+      if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: 'start' }); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

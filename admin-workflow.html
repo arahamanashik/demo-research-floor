@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review workflow — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .stage-row { align-items: flex-start; gap: 12px; padding: 14px 20px; cursor: pointer; }
+  .stage-row .drag { margin-top: 2px; }
+  .stage-row .num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--subtle); color: var(--body); font: 600 12px/1 var(--sans); flex: none; }
+  .stage-row.sel .num { background: var(--azure); color: #fff; }
+  .stage-row.auto .num { background: var(--teal-50); color: var(--teal-600); }
+  .stage-row .who { font-size: 12px; line-height: 18px; color: var(--muted); }
+  .sla { margin-left: auto; flex: none; padding: 2px 8px; border-radius: var(--r-pill); background: var(--subtle); font: 500 11px/16px var(--sans); color: var(--body); white-space: nowrap; }
+  .stage-row.sel .sla { background: #fff; }
+  .num-ctrl { display: flex; align-items: center; border-radius: 10px; border: 1px solid var(--border-strong); overflow: hidden; width: max-content; }
+  .num-ctrl button { display: grid; place-items: center; width: 36px; height: 38px; color: var(--muted); background: var(--bg); }
+  .num-ctrl input { width: 48px; border: 0; text-align: center; font: 600 15px/20px var(--sans); color: var(--heading); outline: 0; }
+  .dec-table td, .dec-table th { padding: 11px 12px; }
+  .dec-table th:first-child, .dec-table td:first-child { padding-left: 16px; }
+  .dec-table th:last-child, .dec-table td:last-child { padding-right: 16px; }
+  .dec-wrap { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; overflow-x: auto; }
+  .dec-table { min-width: 520px; }
+  .dec-table td, .dec-table th { white-space: nowrap; }
+  .dec-table .check { font-weight: 500; color: var(--heading); white-space: nowrap; }
+  .inline-rule { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--body); }
+  .inline-rule .control { width: auto; }
+  .inline-rule .control input { width: 36px; text-align: center; }
+  .idfmt { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 14px; }
+  .flow-note { display: flex; gap: 10px; align-items: center; padding: 12px 20px; border-top: 1px solid var(--border); background: var(--bg); font-size: 12px; line-height: 18px; color: var(--muted); }
+  @media (max-width: 760px) { .stage-row { padding: 12px 16px; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="workflow"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search stages, designations, rules…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Publishing</span><i data-i="chevron-right"></i><span>Review workflow</span></nav>
+          <h1 class="d-s">Review <em>workflow</em></h1>
+          <p class="b-m c-muted">Multi-level editorial review and approval · 8 stages · changes apply to new submissions only</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-sm btn-secondary" href="admin-audit.html">Change history <i data-i="history"></i></a>
+          <a class="btn btn-sm btn-secondary" href="reviewer.html">Open review desk <i data-i="external-link"></i></a>
+        </div>
+      </div>
+
+      <div class="split left" style="--aside:380px">
+        <section class="panel clip sticky" aria-labelledby="st-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="st-h">Workflow stages</h2><span class="sub">Drag to reorder · submission to publication</span></div></div>
+          <div>
+            <div class="list-row stage-row auto"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">01</span><div class="stack grow"><span class="lbl-m c-heading">Submission</span><span class="who">Researcher / Author</span></div><span class="sla">Author</span></div>
+            <div class="list-row stage-row auto"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">02</span><div class="stack grow"><span class="lbl-m c-heading">Submission desk checks</span><span class="who">Automatic ID · Publication Submission Desk</span></div><span class="sla">1 day</span></div>
+            <div class="list-row stage-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">03</span><div class="stack grow"><span class="lbl-m c-heading">Initial screening</span><span class="who">Associate Research Fellow</span></div><span class="sla">3 days</span></div>
+            <div class="list-row stage-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">04</span><div class="stack grow"><span class="lbl-m c-heading">Editorial assessment</span><span class="who">Research Executive Associate</span></div><span class="sla">5 days</span></div>
+            <div class="list-row stage-row sel"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">05</span><div class="stack grow"><span class="lbl-m c-heading">Peer review &amp; methodology</span><span class="who">Senior Research Consultant + 2 peer reviewers</span></div><span class="sla">14 days</span></div>
+            <div class="list-row stage-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">06</span><div class="stack grow"><span class="lbl-m c-heading">Advanced academic review</span><span class="who">Global Research Ambassador / Research Fellow</span></div><span class="sla">10 days</span></div>
+            <div class="list-row stage-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">07</span><div class="stack grow"><span class="lbl-m c-heading">Final approval &amp; e-signature</span><span class="who">Research Fellow / Principal Research Fellow</span></div><span class="sla">5 days</span></div>
+            <div class="list-row stage-row auto"><i data-i="grip-vertical" class="i-16 drag"></i><span class="num">08</span><div class="stack grow"><span class="lbl-m c-heading">Publication &amp; online release</span><span class="who">Admin · publishing desk</span></div><span class="sla">2 days</span></div>
+          </div>
+          <div class="flow-note"><i data-i="info" class="i-16"></i>Teal stages run automatically or are handled by the author/admin.</div>
+          <div class="panel-foot"><button class="btn btn-sm btn-secondary btn-block">Add stage <i data-i="plus"></i></button></div>
+        </section>
+
+        <div class="stack g-24">
+          <section class="panel" aria-labelledby="ed-h">
+            <div class="panel-head">
+              <div class="stack"><span class="overline">Stage 05 of 08</span><h2 class="h4" id="ed-h">Peer review &amp; methodology assessment</h2></div>
+              <div class="row g-8"><span class="status st-live">Active</span><div class="row-actions"><button aria-label="Duplicate stage"><i data-i="copy" class="i-16"></i></button><button aria-label="Delete stage"><i data-i="trash-2" class="i-16"></i></button></div></div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Stage basics</span><span>Shown to authors in “Track submission” and to reviewers on their desk</span></div>
+              <div class="form-grid">
+                <div class="field"><label for="w-name">Stage name</label><div class="control sm"><input id="w-name" value="Peer review & methodology assessment"></div></div>
+                <div class="field"><label for="w-status">Paper status during this stage</label><div class="control sm"><select id="w-status"><option>Under Peer Review</option><option>Under Editorial Review</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label for="w-role">Responsible designation</label><div class="control sm"><select id="w-role"><option>Senior Research Consultant</option><option>Research Executive Associate</option><option>Global Research Ambassador</option><option>Research Fellow</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label>Can also act</label><div class="chips-control" style="min-height:40px;padding:5px 8px"><span class="chip">Peer Reviewer<i data-i="x"></i></span><span class="chip">Subject Matter Expert<i data-i="x"></i></span><input placeholder="Add…" aria-label="Add designation" style="min-width:60px"></div></div>
+                <div class="field span-2"><label for="w-desc">Description for authors</label><div class="control sm textarea"><textarea id="w-desc" rows="2" style="min-height:60px">Independent subject experts assess research quality, methodology and originality. Reviewer identities are not shared with authors.</textarea></div></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Reviewers</span><span>Multiple reviewer assignment for this stage</span></div>
+              <div class="row g-24 wrap">
+                <div class="field"><span class="label">Minimum reviewers</span><div class="num-ctrl"><button aria-label="Decrease">−</button><input value="2" aria-label="Minimum reviewers"><button aria-label="Increase">+</button></div></div>
+                <div class="field"><span class="label">Maximum reviewers</span><div class="num-ctrl"><button aria-label="Decrease">−</button><input value="3" aria-label="Maximum reviewers"><button aria-label="Increase">+</button></div></div>
+                <div class="field"><span class="label">Max active reviews per reviewer</span><div class="num-ctrl"><button aria-label="Decrease">−</button><input value="4" aria-label="Max active reviews per reviewer"><button aria-label="Increase">+</button></div></div>
+              </div>
+              <div class="field"><span class="label">Review type</span>
+                <div class="radio-cards" data-seg>
+                  <label class="radio-card"><b><i data-i="eye-off" class="i-16"></i>Single-blind</b><span>Reviewers see the authors; authors don’t see reviewers</span></label>
+                  <label class="radio-card on"><b><i data-i="shield-check" class="i-16"></i>Double-blind</b><span>Neither side sees the other · recommended</span></label>
+                  <label class="radio-card"><b><i data-i="eye" class="i-16"></i>Open review</b><span>Names are visible to both sides</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Assignment rules</span><span>Used when suggesting or auto-assigning reviewers</span></div>
+              <div class="stack">
+                <div class="setting"><div class="txt"><b>Match subject expertise</b><span>Only reviewers whose research areas include the paper’s subject</span></div><label class="switch"><input type="checkbox" checked aria-label="Match subject expertise"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Exclude reviewers from the author’s institution</b><span>Also excludes co-authors from the last 3 years</span></div><label class="switch"><input type="checkbox" checked aria-label="Exclude same institution"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Conflict-of-interest declaration required</b><span>Reviewers must declare before they can open the manuscript</span></div><label class="switch"><input type="checkbox" checked aria-label="Require COI declaration"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Assign automatically</b><span>Off: the system suggests reviewers and an admin confirms</span></div><label class="switch"><input type="checkbox" aria-label="Assign automatically"><span></span></label></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Timing &amp; escalation</span></div>
+              <div class="form-grid cols-3">
+                <div class="field"><label for="w-sla">Time limit (SLA)</label><div class="control sm"><input id="w-sla" value="14"><span class="suffix">days</span></div></div>
+                <div class="field" style="grid-column:span 2"><label>Reminder emails</label><div class="chips-control" style="min-height:40px;padding:5px 8px"><span class="chip">7 days before<i data-i="x"></i></span><span class="chip">2 days before<i data-i="x"></i></span><span class="chip">On due date<i data-i="x"></i></span><input placeholder="Add…" aria-label="Add reminder" style="min-width:60px"></div></div>
+              </div>
+              <div class="stack g-6"><div class="inline-rule">
+                <span>If a review is overdue by</span>
+                <div class="control sm"><input value="3" aria-label="Days overdue"></div>
+                <span>days, escalate to</span>
+                <div class="control sm"><select aria-label="Escalate to"><option>Research Fellow</option><option>Principal Research Fellow</option><option>Super Admin</option></select><i data-i="chevron-down" class="i-16"></i></div>
+              </div><span class="helper">The escalation contact is notified and can reassign the review.</span></div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Allowed decisions</span><span>Every decision is stored with the reviewer’s comment, date and time in the audit trail</span></div>
+              <div class="dec-wrap">
+                <table class="table dec-table">
+                  <thead><tr><th>Decision</th><th>Moves to</th><th>New status</th><th>Comment</th></tr></thead>
+                  <tbody>
+                    <tr><td><label class="check"><input type="checkbox" checked>Approve / Recommend</label></td><td class="b-s nowrap">Stage 06</td><td><span class="status st-recommended">Recommended</span></td><td class="b-s c-muted">Optional</td></tr>
+                    <tr><td><label class="check"><input type="checkbox" checked>Forward to next reviewer</label></td><td class="b-s nowrap">Next reviewer</td><td><span class="status st-peer">Under Peer Review</span></td><td class="b-s c-muted">Optional</td></tr>
+                    <tr><td><label class="check"><input type="checkbox" checked>Request revision</label></td><td class="b-s">Author</td><td><span class="status st-revision">Revision Required</span></td><td class="b-s c-heading">Required</td></tr>
+                    <tr><td><label class="check"><input type="checkbox" checked>Reject submission</label></td><td class="b-s">Closed</td><td><span class="status st-rejected">Rejected</span></td><td class="b-s c-heading">Required</td></tr>
+                    <tr><td><label class="check"><input type="checkbox" checked>Hold for further assessment</label></td><td class="b-s nowrap">On hold</td><td><span class="status st-peer">Under Peer Review</span></td><td class="b-s c-heading">Required</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Email notifications</span></div>
+              <div class="stack">
+                <div class="setting"><div class="txt"><b>Author · stage started</b><span>“Your paper is now under peer review”</span></div><label class="switch"><input type="checkbox" checked aria-label="Notify author when stage starts"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Reviewer · invitation &amp; assignment</b><span>Includes the abstract only until the COI declaration is accepted</span></div><label class="switch"><input type="checkbox" checked aria-label="Notify reviewers"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Author · decision made</b><span>Sent after approve, revision or reject decisions</span></div><label class="switch"><input type="checkbox" checked aria-label="Notify author of decision"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Admin · review overdue</b><span>Daily digest to Super Admins</span></div><label class="switch"><input type="checkbox" checked aria-label="Notify admin when overdue"><span></span></label></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="gl-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="gl-h">Global workflow settings</h2><span class="sub">Apply to every subject and every stage</span></div></div>
+            <div class="form-section">
+              <div class="form-grid">
+                <div class="field"><label for="g-sub">Submission ID format</label><div class="control sm"><input id="g-sub" class="idfmt" value="RF-SUB-{YYYY}-{####}"></div><span class="hint"><span>Next: <b class="c-heading">RF-SUB-2026-0904</b></span></span></div>
+                <div class="field"><label for="g-pub">Publication ID format</label><div class="control sm"><input id="g-pub" class="idfmt" value="RF-PUB-{YYYY}-{####}"></div><span class="hint"><span>Next: <b class="c-heading">RF-PUB-2026-1285</b></span></span></div>
+                <div class="field"><label for="g-rounds">Maximum revision rounds</label><div class="control sm"><input id="g-rounds" value="3"><span class="suffix">rounds</span></div></div>
+                <div class="field"><label for="g-due">Revision deadline</label><div class="control sm"><input id="g-due" value="21"><span class="suffix">days</span></div></div>
+              </div>
+              <div class="stack">
+                <div class="setting"><div class="txt"><b>Electronic signature required for final approval</b><span>Stage 07 decisions are signed and stored as approval records</span></div><label class="switch"><input type="checkbox" checked aria-label="Require electronic signature"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Final approval only by Research Fellow or Principal Research Fellow</b><span>Recommendations from other designations can’t publish a paper</span></div><label class="switch"><input type="checkbox" checked aria-label="Restrict final approval"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Block publication until the plagiarism check passes</b><span>Turnitin similarity must be below 15%</span></div><label class="switch"><input type="checkbox" checked aria-label="Require plagiarism check"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Keep a version for every resubmission</b><span>Version history is visible to editors and in the audit log</span></div><label class="switch"><input type="checkbox" checked aria-label="Keep versions"><span></span></label></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="save-bar"><span class="msg"><span class="pulse"></span>Unsaved changes to Stage 05</span><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save workflow</button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subjects — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; padding: 20px 24px 24px; }
+  .subj { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); cursor: pointer; transition: border-color .15s, box-shadow .15s; min-width: 0; }
+  .subj:hover { border-color: var(--azure-100); }
+  .subj.sel { border: 1.5px solid var(--azure); box-shadow: var(--sh-card); }
+  .subj .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .subj .top .row { gap: 6px; }
+  .subj .name { font: 500 14px/20px var(--sans); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subj .meta { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .subj .cat { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; align-self: flex-start; padding: 2px 8px; border-radius: var(--r-pill); background: var(--subtle); font: 500 11px/16px var(--sans); color: var(--body); }
+  .subj.add { align-items: center; justify-content: center; text-align: center; border: 1.5px dashed var(--border-strong); background: var(--bg); color: var(--muted); font: 500 13px/18px var(--sans); min-height: 150px; }
+  .subj.add .ibox { background: var(--surface); color: var(--azure); }
+  .icon-pick { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .icon-pick button { display: grid; place-items: center; height: 40px; border-radius: 10px; border: 1px solid var(--border); color: var(--body); }
+  .icon-pick button.on { border: 1.5px solid var(--azure); background: var(--azure-50); color: var(--azure); }
+  .rte-body ul { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .ed-head { display: flex; align-items: center; gap: 12px; }
+  .pool { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .pool .avatar-stack .avatar { width: 28px; height: 28px; font-size: 10px; }
+  @media (max-width: 760px) { .subj-grid { grid-template-columns: 1fr 1fr; padding: 16px; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="subjects"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search subjects, editors, reviewers…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Publishing</span><i data-i="chevron-right"></i><span>Subjects</span></nav>
+          <h1 class="d-s">Research <em>subjects</em></h1>
+          <p class="b-m c-muted">16 subjects · drag to change the order in the Publications menu and on the homepage</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary">Manage categories <i data-i="layers"></i></button>
+          <button class="btn btn-sm btn-primary">Add subject <i data-i="plus"></i></button>
+        </div>
+      </div>
+
+      <div class="split" style="--aside:470px">
+        <section class="panel clip" aria-labelledby="sg-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="sg-h">All subjects</h2><span class="sub">2,507 published papers across 16 subjects</span></div><div class="seg sm" data-seg><button class="on">Grid</button><button>List</button></div></div>
+          <div class="filterbar">
+            <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Filter subjects" aria-label="Filter subjects"></div>
+            <div class="control sm"><select aria-label="Category"><option>All categories</option><option>Social Sciences</option><option>Natural Sciences</option><option>Applied &amp; Professional</option><option>Health Sciences</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          </div>
+          <div class="subj-grid" id="subj-grid"></div>
+        </section>
+
+        <aside class="panel sticky" aria-labelledby="se-h">
+          <div class="panel-head">
+            <div class="ed-head"><span class="ibox ib-40 ib-azure"><i data-i="trending-up" class="i-18"></i></span><div class="stack"><span class="b-xs c-muted">Editing subject</span><h2 class="h4" id="se-h">Economics</h2></div></div>
+            <div class="row g-8"><span class="status st-live">Visible</span><div class="row-actions"><a href="subject-economics.html" aria-label="View subject page"><i data-i="external-link" class="i-16"></i></a><button aria-label="Delete subject"><i data-i="trash-2" class="i-16"></i></button></div></div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Basics</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="s-name">Subject name</label><div class="control sm"><input id="s-name" value="Economics"></div></div>
+              <div class="field"><label for="s-code">Subject code</label><div class="control sm"><input id="s-code" value="ECO"></div></div>
+              <div class="field span-2"><label for="s-slug">URL</label><div class="control sm"><span class="prefix">researchfloor.com/subjects/</span><input id="s-slug" value="economics"></div></div>
+              <div class="field span-2"><label for="s-cat">Subject category</label><div class="control sm"><select id="s-cat"><option>Social Sciences</option><option>Natural Sciences</option><option>Applied &amp; Professional</option><option>Health Sciences</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            </div>
+            <div class="field"><span class="label">Icon</span>
+              <div class="icon-pick" data-seg id="icon-pick"></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Subject page</span><span>Shown on /subjects/economics</span></div>
+            <div class="field"><div class="row between"><label class="label" for="s-desc">Description</label><span class="helper">126 / 300</span></div><div class="control sm textarea"><textarea id="s-desc" rows="3" style="min-height:76px">Research on growth, development, public policy, trade and labour markets — with a focus on emerging and South Asian economies.</textarea></div></div>
+            <div class="field"><span class="label">Submission guidelines</span>
+              <div class="rte">
+                <div class="rte-bar" role="toolbar" aria-label="Formatting">
+                  <button aria-label="Heading"><i data-i="heading-2" class="i-16"></i></button><button class="on" aria-label="Bold"><i data-i="bold" class="i-16"></i></button><button aria-label="Italic"><i data-i="italic" class="i-16"></i></button><span class="sep"></span>
+                  <button class="on" aria-label="Bulleted list"><i data-i="list" class="i-16"></i></button><button aria-label="Numbered list"><i data-i="list-ordered" class="i-16"></i></button><span class="sep"></span><button aria-label="Link"><i data-i="link-2" class="i-16"></i></button>
+                </div>
+                <div class="rte-body" contenteditable="true" style="min-height:120px">
+                  <ul>
+                    <li><b>Length:</b> 6,000–9,000 words including references.</li>
+                    <li>Structured abstract of up to 250 words and 4–6 JEL-coded keywords.</li>
+                    <li>Data and code must be shared or available on request.</li>
+                    <li>APA 7th edition referencing.</li>
+                  </ul>
+                </div>
+                <div class="rte-foot"><span>Shown on the subject page and in the submission form</span><span>64 words</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Editorial team</span></div>
+            <div class="field"><span class="label">Subject editors</span>
+              <div class="chips-control">
+                <span class="chip"><span class="avatar">LR</span>Prof. Leila Rahman<i data-i="x"></i></span>
+                <span class="chip"><span class="avatar">KM</span>Dr. Kwame Mensah<i data-i="x"></i></span>
+                <span class="chip"><span class="avatar">AY</span>Dr. Amina Yusuf<i data-i="x"></i></span>
+                <input placeholder="Add editor…" aria-label="Add editor">
+              </div>
+            </div>
+            <div class="field"><span class="label">Reviewer pool</span>
+              <div class="pool"><div class="avatar-stack"><span class="avatar">PR</span><span class="avatar">JO</span><span class="avatar">SB</span><span class="avatar">FA</span></div><div class="stack grow"><span class="lbl-m c-heading">38 peer reviewers</span><span class="b-xs c-muted">Matched by declared research areas · 6 available now</span></div><a class="btn btn-sm btn-secondary" href="admin-users.html">Manage</a></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="title"><span class="h5">Visibility</span></div>
+            <div class="stack">
+              <div class="setting"><div class="txt"><b>Show on homepage</b><span>Research Subjects grid</span></div><label class="switch"><input type="checkbox" checked aria-label="Show on homepage"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Featured subject</b><span>Highlighted tile on the homepage</span></div><label class="switch"><input type="checkbox" checked aria-label="Featured subject"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Accepting submissions</b><span>Off: the subject stays visible but “Apply for Publication” is closed</span></div><label class="switch"><input type="checkbox" checked aria-label="Accepting submissions"><span></span></label></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="save-bar"><span class="msg"><span class="pulse"></span>Unsaved changes to Economics</span><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save subject</button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var CAT = { 'Economics': 'Social Sciences', 'Business Studies': 'Applied & Professional', 'ICT': 'Applied & Professional', 'Agriculture': 'Natural Sciences',
+      'Textile': 'Applied & Professional', 'Marketing Studies': 'Applied & Professional', 'Statistics': 'Natural Sciences', 'Mathematics': 'Natural Sciences',
+      'Physics': 'Natural Sciences', 'Chemistry': 'Natural Sciences', 'FMCG': 'Applied & Professional', 'Tourism': 'Social Sciences',
+      'Medical Science': 'Health Sciences', 'Social Awareness': 'Social Sciences', 'Banking and Finance': 'Applied & Professional', 'Psychology': 'Health Sciences' };
+    var grid = document.getElementById('subj-grid');
+    grid.innerHTML = window.RF_SUBJECTS.map(function (s, i) {
+      var editors = 2 + (i % 3 === 0 ? 1 : 0);
+      return '<div class="subj' + (s[0] === 'Economics' ? ' sel' : '') + '" tabindex="0">' +
+        '<div class="top"><div class="row">' + RFicon('grip-vertical', 'i-16 drag') + '<span class="ibox ib-36 ib-azure">' + RFicon(s[1], 'i-18') + '</span></div>' +
+        '<label class="switch sm" onclick="event.stopPropagation()"><input type="checkbox" checked aria-label="Show ' + s[0] + '"><span></span></label></div>' +
+        '<div class="stack g-2"><span class="name">' + s[0] + '</span><span class="meta">' + s[2] + ' papers · ' + editors + ' editors</span></div>' +
+        '<span class="cat">' + CAT[s[0]] + '</span></div>';
+    }).join('') + '<button class="subj add" type="button"><span class="ibox ib-40">' + RFicon('plus', 'i-18') + '</span>Add subject<span class="b-xs">Dynamic — no code changes needed</span></button>';
+    grid.addEventListener('click', function (e) {
+      var c = e.target.closest('.subj:not(.add)'); if (!c) return;
+      grid.querySelectorAll('.subj').forEach(function (x) { x.classList.toggle('sel', x === c); });
+    });
+    var icons = ['trending-up', 'chart-column', 'chart-line', 'chart-pie', 'landmark', 'banknote', 'calculator', 'briefcase', 'scale', 'globe', 'building-2', 'library'];
+    document.getElementById('icon-pick').innerHTML = icons.map(function (n, i) { return '<button type="button" class="' + (i === 0 ? 'on' : '') + '" aria-label="' + n + '">' + RFicon(n, 'i-18') + '</button>'; }).join('');
+  })();
+</script>
+</body>
+</html>

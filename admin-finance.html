@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donations &amp; payments — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .camps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .camp { display: flex; flex-direction: column; border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface); overflow: hidden; min-width: 0; }
+  .camp .cover { position: relative; height: 92px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between; color: #fff; background: var(--grad-band); }
+  .camp .cover.c2 { background: linear-gradient(120deg, #0F2238 0%, #1C8EC9 100%); }
+  .camp .cover.c3 { background: linear-gradient(120deg, #16304D 0%, #B7791F 120%); }
+  .camp .cover .status { background: rgba(255, 255, 255, .92); }
+  .camp .body { display: flex; flex-direction: column; gap: 10px; padding: 16px; flex: 1; }
+  .camp .amt { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .camp .amt b { font: 600 20px/24px var(--sans); color: var(--heading); font-variant-numeric: tabular-nums; }
+  .camp .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--muted); }
+  .camp.add { align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed var(--border-strong); background: var(--bg); color: var(--muted); font: 500 14px/20px var(--sans); min-height: 220px; }
+  .camp.add .ibox { background: var(--surface); color: var(--azure); }
+  .amounts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .amounts span { padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--border-strong); font: 500 14px/20px var(--sans); color: var(--heading); }
+  .amounts span.on { border-color: var(--azure); background: var(--azure-50); color: var(--azure-600); }
+  .covers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tbl-wrap { overflow-x: auto; }
+  .don { min-width: 880px; }
+  .donor { display: flex; align-items: center; gap: 10px; }
+  .donor .avatar { width: 32px; height: 32px; font-size: 11px; }
+  .donor .anon { background: var(--subtle); color: var(--muted); }
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) 160px 170px 48px; gap: 16px; align-items: center; padding: 16px 24px; border-top: 1px solid var(--border); }
+  .svc.head { padding-top: 10px; padding-bottom: 10px; background: var(--bg); font: 600 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .svc .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .svc .txt b { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .svc .txt span { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .gw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gw { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--r-lg); border: 1px solid var(--border); }
+  .free-row b + span { display: block; }
+  .free-tag { font: 600 13px/18px var(--sans); color: var(--success); }
+  .fees-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 1320px) { .kpis, .camps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fees-top { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .kpis { gap: 10px; } .camps, .gw-grid { grid-template-columns: 1fr; } .svc { grid-template-columns: 1fr auto; padding: 14px 16px; } .svc .amount, .svc .applies { grid-column: 1 / -1; } .svc.head { display: none; } .covers { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="?tab:donations"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search donors, receipts, campaigns…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Finance</span><i data-i="chevron-right"></i><span>Donations &amp; payments</span></nav>
+          <h1 class="d-s">Donations &amp; <em>payments</em></h1>
+          <p class="b-m c-muted">Donation campaigns, donor history and receipts · publication-fee setup for later phases</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary">Export CSV <i data-i="download"></i></button>
+          <a class="btn btn-sm btn-primary" href="#new-campaign">New campaign <i data-i="plus"></i></a>
+        </div>
+      </div>
+
+      <div class="seg" role="tablist" style="align-self:flex-start">
+        <button data-tab-to="donations" class="on" role="tab">Donations</button>
+        <button data-tab-to="fees" role="tab">Payments &amp; Fees</button>
+      </div>
+
+      <!-- ===================== DONATIONS ===================== -->
+      <section data-pane="donations" class="stack g-24">
+        <div class="kpis">
+          <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Raised this month</span><span class="ibox ib-36 ib-warning"><i data-i="hand-heart" class="i-18"></i></span></div><span class="val">$8,420</span><span class="delta down"><i data-i="arrow-down"></i>−6% vs last month</span></div>
+          <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Raised in 2026</span><span class="ibox ib-36 ib-success"><i data-i="hand-coins" class="i-18"></i></span></div><span class="val">$96,300</span><span class="delta up"><i data-i="arrow-up"></i>+22% vs 2025</span></div>
+          <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Monthly donors</span><span class="ibox ib-36 ib-teal"><i data-i="repeat" class="i-18"></i></span></div><span class="val">186</span><span class="delta up"><i data-i="arrow-up"></i>+11 this month</span></div>
+          <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Registered donors</span><span class="ibox ib-36 ib-azure"><i data-i="users" class="i-18"></i></span></div><span class="val">1,042</span><span class="delta flat">31% give anonymously</span></div>
+        </div>
+
+        <div class="stack g-12">
+          <div class="row between wrap g-12"><h2 class="h3">Campaigns</h2><div class="seg sm" data-seg><button class="on">Live 3</button><button>Scheduled 1</button><button>Ended 6</button></div></div>
+          <div class="camps">
+            <article class="camp">
+              <div class="cover"><span class="ibox ib-40 ib-glass"><i data-i="heart-handshake" class="i-18"></i></span><span class="status st-live">Live</span></div>
+              <div class="body"><span class="h4">Rural Health Research Fund</span><div class="amt"><b>$18,400</b><span class="b-xs c-muted">of $20,000</span></div><div class="progress amber"><span style="width:92%"></span></div><span class="b-xs c-muted">92% · 214 donors · monthly giving on</span></div>
+              <div class="foot"><span class="row g-6"><i data-i="calendar" class="i-14"></i>Ends 31 Dec 2026</span><button class="btn btn-sm btn-ghost">Edit</button></div>
+            </article>
+            <article class="camp">
+              <div class="cover c2"><span class="ibox ib-40 ib-glass"><i data-i="graduation-cap" class="i-18"></i></span><span class="status st-live">Live</span></div>
+              <div class="body"><span class="h4">Young Researcher Grants 2027</span><div class="amt"><b>$27,650</b><span class="b-xs c-muted">of $50,000</span></div><div class="progress amber"><span style="width:55%"></span></div><span class="b-xs c-muted">55% · 341 donors · monthly giving on</span></div>
+              <div class="foot"><span class="row g-6"><i data-i="calendar" class="i-14"></i>Ends 31 Mar 2027</span><button class="btn btn-sm btn-ghost">Edit</button></div>
+            </article>
+            <article class="camp">
+              <div class="cover c3"><span class="ibox ib-40 ib-glass"><i data-i="book-open" class="i-18"></i></span><span class="status st-live">Live</span></div>
+              <div class="body"><span class="h4">Research Floor Magazine · Print Edition</span><div class="amt"><b>$4,120</b><span class="b-xs c-muted">of $12,000</span></div><div class="progress amber"><span style="width:34%"></span></div><span class="b-xs c-muted">34% · 58 donors · one-time only</span></div>
+              <div class="foot"><span class="row g-6"><i data-i="calendar" class="i-14"></i>Ends 28 Feb 2027</span><button class="btn btn-sm btn-ghost">Edit</button></div>
+            </article>
+            <a class="camp add" href="#new-campaign"><span class="ibox ib-48"><i data-i="plus" class="i-22"></i></span>Create a campaign<span class="b-xs">Goal, dates, cover and story</span></a>
+          </div>
+        </div>
+
+        <div class="split" style="--aside:400px" id="new-campaign">
+          <section class="panel" aria-labelledby="nc-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="nc-h">New campaign</h2><span class="sub">Appears on the Donate page once published</span></div><span class="status st-draft">Draft</span></div>
+            <div class="form-section">
+              <div class="form-grid">
+                <div class="field span-2"><label for="c-title">Campaign title</label><div class="control sm"><input id="c-title" value="Coastal Climate Research Fund"></div></div>
+                <div class="field"><label for="c-goal">Goal</label><div class="control sm"><span class="prefix">$</span><input id="c-goal" value="25,000"></div></div>
+                <div class="field"><label for="c-cur">Currency</label><div class="control sm"><select id="c-cur"><option>USD — US dollar</option><option>BDT — Bangladeshi taka</option><option>EUR — Euro</option><option>GBP — Pound sterling</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label for="c-start">Start date</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="c-start" value="01 Jan 2027"></div></div>
+                <div class="field"><label for="c-end">End date</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="c-end" value="30 Jun 2027"></div></div>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="title"><span class="h5">Cover &amp; story</span></div>
+              <div class="covers">
+                <div class="media-tile" style="background-image:url(assets/img/coast.jpg)"><div class="tools"><button aria-label="Replace image"><i data-i="refresh-cw" class="i-14"></i></button><button aria-label="Remove image"><i data-i="trash-2" class="i-14"></i></button></div><span class="badge badge-glass">Cover · 1600 × 900</span></div>
+                <div class="media-add"><i data-i="cloud-upload" class="i-22"></i>Add gallery images<span class="b-xs">JPG or PNG, up to 5 MB</span></div>
+              </div>
+              <div class="field"><div class="row between"><label class="label" for="c-desc">Description</label><span class="helper">190 / 600</span></div><div class="control sm textarea"><textarea id="c-desc" rows="3" style="min-height:80px">Fund field research on sea-level rise, salinity and livelihoods in coastal communities. Every gift supports data collection by young researchers and is reported in our annual impact summary.</textarea></div></div>
+              <div class="field"><span class="label">Suggested amounts</span><div class="amounts" data-seg><span>$10</span><span class="on">$25</span><span>$50</span><span>$100</span><span>Custom</span></div></div>
+            </div>
+            <div class="form-section">
+              <div class="title"><span class="h5">Options</span></div>
+              <div class="stack">
+                <div class="setting"><div class="txt"><b>Allow monthly donations</b><span>Donors can choose a recurring monthly gift</span></div><label class="switch"><input type="checkbox" checked aria-label="Allow monthly donations"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Allow anonymous donations</b><span>The donor’s name is hidden on public pages and lists</span></div><label class="switch"><input type="checkbox" checked aria-label="Allow anonymous donations"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Show on Donate page</b><span>With a public progress bar</span></div><label class="switch"><input type="checkbox" checked aria-label="Show on Donate page"><span></span></label></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel" aria-labelledby="dp-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="dp-h">Donate page &amp; receipts</h2><span class="sub">Applies to every campaign</span></div></div>
+            <div class="panel-body stack">
+              <div class="setting"><div class="txt"><b>One-time donations</b><span>Card, mobile banking or bank transfer</span></div><label class="switch"><input type="checkbox" checked aria-label="One-time donations"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Monthly donations</b><span>Donors can pause or cancel any time</span></div><label class="switch"><input type="checkbox" checked aria-label="Monthly donations"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Donation history for donors</b><span>Shown in the donor’s dashboard</span></div><label class="switch"><input type="checkbox" checked aria-label="Donation history"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Email receipt automatically</b><span>PDF receipt after every successful gift</span></div><label class="switch"><input type="checkbox" checked aria-label="Email receipt"><span></span></label></div>
+              <div class="stack g-16" style="padding-top:16px;border-top:1px solid var(--border)">
+                <div class="field"><label for="d-reg">Donor registration</label><div class="control sm"><select id="d-reg"><option>Optional — guests can donate</option><option>Required — account needed</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label for="d-rcpt">Receipt number format</label><div class="control sm"><input id="d-rcpt" value="RCPT-{YYYY}-{####}"></div><span class="hint"><span>Next: <b class="c-heading">RCPT-2026-0419</b></span></span></div>
+                <div class="field"><label for="d-def">Default currency</label><div class="control sm"><select id="d-def"><option>USD — US dollar</option><option>BDT — Bangladeshi taka</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="panel clip" aria-labelledby="dh-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="dh-h">Donation history</h2><span class="sub">2,316 donations in 2026</span></div><div class="seg sm" data-seg><button class="on">All</button><button>One-time</button><button>Monthly</button><button>Anonymous</button></div></div>
+          <div class="filterbar">
+            <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search donor, email or receipt number" aria-label="Search donations"></div>
+            <div class="control sm"><select aria-label="Campaign"><option>All campaigns</option><option>Rural Health Research Fund</option><option>Young Researcher Grants 2027</option><option>Magazine · Print Edition</option></select><i data-i="chevron-down" class="i-16"></i></div>
+            <div class="control sm"><i data-i="calendar" class="i-16"></i><select aria-label="Period"><option>December 2026</option><option>November 2026</option><option>2026</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="table compact don" id="receipts">
+              <thead><tr><th>Donor</th><th>Type</th><th class="num">Amount</th><th>Campaign</th><th>Method</th><th>Date</th><th>Receipt</th></tr></thead>
+              <tbody>
+                <tr><td><div class="donor"><span class="avatar">MA</span><div class="stack"><span class="lbl-m c-heading">Mahfuz Alam</span><span class="b-xs c-muted">Registered donor</span></div></div></td><td><span class="badge badge-teal"><i data-i="repeat"></i>Monthly</span></td><td class="num lbl-m c-heading">$50.00</td><td class="b-s">Young Researcher Grants 2027</td><td class="b-s">Card</td><td class="b-s c-muted nowrap">7 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0418 downloaded (demo)">RCPT-2026-0418 <i data-i="download" class="i-14"></i></a></td></tr>
+                <tr><td><div class="donor"><span class="avatar anon"><i data-i="eye-off" class="i-14"></i></span><div class="stack"><span class="lbl-m c-heading">Anonymous</span><span class="b-xs c-muted">Name hidden publicly</span></div></div></td><td><span class="badge badge-subtle">One-time</span></td><td class="num lbl-m c-heading">$500.00</td><td class="b-s">Rural Health Research Fund</td><td class="b-s">Bank transfer</td><td class="b-s c-muted nowrap">6 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0417 downloaded (demo)">RCPT-2026-0417 <i data-i="download" class="i-14"></i></a></td></tr>
+                <tr><td><div class="donor"><span class="avatar">SK</span><div class="stack"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted">Researcher · registered</span></div></div></td><td><span class="badge badge-subtle">One-time</span></td><td class="num lbl-m c-heading">$25.00</td><td class="b-s">Magazine · Print Edition</td><td class="b-s">Card</td><td class="b-s c-muted nowrap">6 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0416 downloaded (demo)">RCPT-2026-0416 <i data-i="download" class="i-14"></i></a></td></tr>
+                <tr><td><div class="donor"><span class="avatar">NR</span><div class="stack"><span class="lbl-m c-heading">Nabila Rahman</span><span class="b-xs c-muted">Guest donor</span></div></div></td><td><span class="badge badge-teal"><i data-i="repeat"></i>Monthly</span></td><td class="num lbl-m c-heading">$10.00</td><td class="b-s">Rural Health Research Fund</td><td class="b-s">Mobile banking</td><td class="b-s c-muted nowrap">5 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0415 downloaded (demo)">RCPT-2026-0415 <i data-i="download" class="i-14"></i></a></td></tr>
+                <tr><td><div class="donor"><span class="avatar anon"><i data-i="eye-off" class="i-14"></i></span><div class="stack"><span class="lbl-m c-heading">Anonymous</span><span class="b-xs c-muted">Name hidden publicly</span></div></div></td><td><span class="badge badge-teal"><i data-i="repeat"></i>Monthly</span></td><td class="num lbl-m c-heading">$100.00</td><td class="b-s">Young Researcher Grants 2027</td><td class="b-s">Card</td><td class="b-s c-muted nowrap">4 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0414 downloaded (demo)">RCPT-2026-0414 <i data-i="download" class="i-14"></i></a></td></tr>
+                <tr><td><div class="donor"><span class="avatar">JO</span><div class="stack"><span class="lbl-m c-heading">James Okafor</span><span class="b-xs c-muted">Registered donor</span></div></div></td><td><span class="badge badge-subtle">One-time</span></td><td class="num lbl-m c-heading">$250.00</td><td class="b-s">Rural Health Research Fund</td><td class="b-s">PayPal</td><td class="b-s c-muted nowrap">3 Dec 2026</td><td><a class="link" href="#receipts" data-toast="Receipt RCPT-2026-0413 downloaded (demo)">RCPT-2026-0413 <i data-i="download" class="i-14"></i></a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-foot"><span class="b-s c-muted">Showing 1–6 of 214 this month</span><div class="pager"><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more">…</a><a href="?page=36">36</a><a href="?page=next" aria-label="Next page"><i data-i="chevron-right" class="i-16"></i></a></div></div>
+        </section>
+      </section>
+
+      <!-- ===================== PAYMENTS & FEES ===================== -->
+      <section data-pane="fees" class="stack g-24" hidden>
+        <div class="note-box amber"><i data-i="scale"></i><span><b>Fees never influence academic decisions.</b> Review, acceptance and approval stay independent of payment, and the Phase 2 services only apply after academic approval or as optional extras.</span></div>
+
+        <div class="fees-top">
+          <section class="panel" aria-labelledby="p1-h">
+            <div class="panel-head"><div class="stack"><span class="overline">Phase 1</span><h2 class="h4" id="p1-h">Free publication</h2></div><span class="status st-live">Active</span></div>
+            <div class="panel-body stack">
+              <div class="setting"><div class="txt"><b>Submission fee</b><span>Charged when a paper is submitted</span></div><div class="row g-12"><span class="free-tag">Free</span><label class="switch"><input type="checkbox" aria-label="Charge submission fee"><span></span></label></div></div>
+              <div class="setting"><div class="txt"><b>Review fee</b><span>Charged when peer review starts</span></div><div class="row g-12"><span class="free-tag">Free</span><label class="switch"><input type="checkbox" aria-label="Charge review fee"><span></span></label></div></div>
+              <div class="setting"><div class="txt"><b>Publication fee</b><span>Charged after final approval</span></div><div class="row g-12"><span class="free-tag">Free</span><label class="switch"><input type="checkbox" aria-label="Charge publication fee"><span></span></label></div></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="wv-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="wv-h">Waiver rules</h2><span class="sub">Applied automatically when Phase 2 is active</span></div></div>
+            <div class="panel-body stack">
+              <div class="setting"><div class="txt"><b>Low- and middle-income countries</b><span>100% waiver based on the author’s country</span></div><label class="switch"><input type="checkbox" checked aria-label="Country waiver"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Students &amp; early-career researchers</b><span>50% waiver with institution verification</span></div><label class="switch"><input type="checkbox" checked aria-label="Student waiver"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Global Research Council members</b><span>Exempt from all optional services</span></div><label class="switch"><input type="checkbox" checked aria-label="Council exemption"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Manual waiver requests</b><span>Authors can apply; an admin decides</span></div><label class="switch"><input type="checkbox" checked aria-label="Manual waivers"><span></span></label></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel clip" aria-labelledby="p2-h">
+          <div class="panel-head"><div class="stack"><span class="overline">Phase 2</span><h2 class="h4" id="p2-h">Optional paid services</h2></div><div class="row g-8"><span class="status st-draft">Not active</span><button class="btn btn-sm btn-secondary">Enable Phase 2</button></div></div>
+          <div class="svc head"><span>Service</span><span>Amount</span><span>Charged</span><span>On</span></div>
+          <div class="svc"><div class="txt"><b>Publication Processing Fee</b><span>Only after final approval · covers DOI, typesetting and hosting</span></div><div class="control sm amount"><select aria-label="Currency" style="flex:none;width:44px"><option>$</option><option>৳</option></select><input value="50.00" aria-label="Amount"></div><div class="control sm applies"><select aria-label="When charged"><option>After approval</option><option>On submission</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch"><input type="checkbox" aria-label="Enable Publication Processing Fee"><span></span></label></div>
+          <div class="svc"><div class="txt"><b>Premium Editorial Service</b><span>Optional language and formatting support before submission</span></div><div class="control sm amount"><select aria-label="Currency" style="flex:none;width:44px"><option>$</option><option>৳</option></select><input value="80.00" aria-label="Amount"></div><div class="control sm applies"><select aria-label="When charged"><option>On request</option><option>On submission</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch"><input type="checkbox" aria-label="Enable Premium Editorial Service"><span></span></label></div>
+          <div class="svc"><div class="txt"><b>Certificate Processing</b><span>Printed and couriered certificate · the digital certificate stays free</span></div><div class="control sm amount"><select aria-label="Currency" style="flex:none;width:44px"><option>$</option><option>৳</option></select><input value="15.00" aria-label="Amount"></div><div class="control sm applies"><select aria-label="When charged"><option>On request</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch"><input type="checkbox" aria-label="Enable Certificate Processing"><span></span></label></div>
+          <div class="svc"><div class="txt"><b>Special Publication Services</b><span>Special issues, conference proceedings and priority print</span></div><div class="control sm amount"><select aria-label="Currency" style="flex:none;width:44px"><option>$</option><option>৳</option></select><input value="Quote" aria-label="Amount"></div><div class="control sm applies"><select aria-label="When charged"><option>By agreement</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch"><input type="checkbox" aria-label="Enable Special Publication Services"><span></span></label></div>
+        </section>
+
+        <div class="fees-top">
+          <section class="panel" aria-labelledby="gw-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="gw-h">Payment gateways</h2><span class="sub">Connect at least one before enabling paid services</span></div></div>
+            <div class="panel-body gw-grid">
+              <div class="gw"><div class="row g-12"><span class="logo-sq" style="background:#635BFF">S</span><div class="stack grow"><span class="lbl-m c-heading">Stripe</span><span class="b-xs c-muted">International cards</span></div></div><div class="row between"><span class="status st-draft">Not connected</span><button class="btn btn-sm btn-secondary">Connect</button></div></div>
+              <div class="gw"><div class="row g-12"><span class="logo-sq" style="background:#003087">P</span><div class="stack grow"><span class="lbl-m c-heading">PayPal</span><span class="b-xs c-muted">Wallet &amp; cards</span></div></div><div class="row between"><span class="status st-draft">Not connected</span><button class="btn btn-sm btn-secondary">Connect</button></div></div>
+              <div class="gw"><div class="row g-12"><span class="logo-sq" style="background:#1E3A5C">SC</span><div class="stack grow"><span class="lbl-m c-heading">SSLCommerz</span><span class="b-xs c-muted">Local cards &amp; banking</span></div></div><div class="row between"><span class="status st-draft">Not connected</span><button class="btn btn-sm btn-secondary">Connect</button></div></div>
+              <div class="gw"><div class="row g-12"><span class="logo-sq" style="background:#C2185B">bK</span><div class="stack grow"><span class="lbl-m c-heading">bKash</span><span class="b-xs c-muted">Mobile wallet</span></div></div><div class="row between"><span class="status st-draft">Not connected</span><button class="btn btn-sm btn-secondary">Connect</button></div></div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="inv-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="inv-h">Invoices &amp; receipts</h2><span class="sub">Used for paid services and donation receipts</span></div></div>
+            <div class="panel-body stack g-16">
+              <div class="form-grid">
+                <div class="field"><label for="i-fmt">Invoice number format</label><div class="control sm"><input id="i-fmt" value="RF-INV-{YYYY}-{####}"></div></div>
+                <div class="field"><label for="i-tax">Tax / VAT number</label><div class="control sm"><input id="i-tax" placeholder="Optional"></div></div>
+                <div class="field span-2"><label for="i-name">Name on invoices</label><div class="control sm"><input id="i-name" value="Research Floor"></div></div>
+                <div class="field span-2"><label for="i-foot">Footer note</label><div class="control sm textarea"><textarea id="i-foot" rows="2" style="min-height:56px">Thank you for supporting independent research. Questions: info@researchfloor.com</textarea></div></div>
+              </div>
+              <div class="setting" style="padding-bottom:0"><div class="txt"><b>Email invoices automatically</b><span>Sent with a PDF copy</span></div><label class="switch"><input type="checkbox" checked aria-label="Email invoices"><span></span></label></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="save-bar"><span class="msg"><span class="pulse"></span>Unsaved changes</span><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save changes</button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // keep the sidebar and URL in sync with the Donations / Payments & Fees tabs
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-tab-to]'); if (!t) return;
+    var tab = t.getAttribute('data-tab-to');
+    document.querySelectorAll('.sidebar .side-item').forEach(function (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('admin-finance.html') === 0) a.classList.toggle('active', (tab === 'fees') === (h.indexOf('tab=fees') > -1));
+    });
+    if (history.replaceState) history.replaceState(null, '', tab === 'fees' ? '?tab=fees' : location.pathname.split('/').pop());
+  });
+</script>
+</body>
+</html>

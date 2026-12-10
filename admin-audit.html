@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit logs — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .app > div { min-width: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .kpi-card .val { font-size: 24px; line-height: 28px; }
+  .tbl-wrap { overflow-x: auto; }
+  .status.act-signin { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--body); }
+  .audit td { white-space: nowrap; }
+  .audit .when { display: flex; flex-direction: column; font-variant-numeric: tabular-nums; }
+  .audit .who { display: flex; align-items: center; gap: 10px; }
+  .audit .who .avatar { width: 30px; height: 30px; font-size: 11px; }
+  .audit .who .sys { background: var(--ink); color: var(--teal); }
+  .audit .ent { max-width: 330px; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .audit .ent a { color: var(--heading); font-weight: 500; }
+  .audit .ent a:hover { color: var(--azure-600); text-decoration: underline; text-underline-offset: 3px; }
+  .audit .ip { font: 500 12px/16px ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--muted); }
+  .audit .exp { color: var(--muted); }
+  .audit tr.open td { background: var(--azure-50); border-bottom: 0; }
+  .audit tr.open .exp .i { transform: rotate(90deg); color: var(--azure-600); }
+  .audit tr.detail td { padding: 0 24px 20px; background: var(--azure-50); border-top: 0; white-space: normal; }
+  .audit tr.detail:hover td { background: var(--azure-50); }
+  .diff-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; gap: 16px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--azure-100); }
+  .diff { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .diff .hd { font: 600 12px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .dl { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; font: 500 13px/18px ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--body); background: var(--bg); }
+  .dl b { width: 12px; flex: none; font-weight: 700; }
+  .dl.del { background: var(--danger-50); color: #991B1B; }
+  .dl.add { background: var(--success-50); color: #166534; }
+  .dl .v { margin-left: auto; font-family: var(--sans); font-size: 12px; }
+  .meta-col { display: flex; flex-direction: column; gap: 10px; padding-left: 16px; border-left: 1px solid var(--border); }
+  .meta-col .kv { grid-template-columns: 92px minmax(0, 1fr); font-size: 13px; line-height: 18px; }
+  @media (max-width: 1320px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .diff-wrap { grid-template-columns: 1fr 1fr; } .meta-col { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-top: 12px; border-top: 1px solid var(--border); } }
+  @media (max-width: 760px) { .kpis { gap: 10px; } .diff-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="admin-sidebar" data-active="audit"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search the audit log…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>System</span><i data-i="chevron-right"></i><span>Audit Logs</span></nav>
+          <h1 class="d-s">Audit <em>logs</em></h1>
+          <p class="b-m c-muted">Every administrative and editorial action, with who did it, when, and from where</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary">Export CSV <i data-i="download"></i></button>
+        </div>
+      </div>
+
+      <div class="note-box"><i data-i="lock"></i><span><b class="c-heading">Logs are append-only.</b> Entries can’t be edited or deleted by any role, including Super Admin. They’re kept for 7 years and included in the daily encrypted backup.</span></div>
+
+      <section class="kpis" aria-label="Activity today">
+        <div class="kpi-card"><span class="lbl-m c-muted">Events today</span><span class="val">248</span><span class="b-xs c-muted">Across all modules</span></div>
+        <div class="kpi-card"><span class="lbl-m c-muted">Admin actions</span><span class="val">37</span><span class="b-xs c-muted">By 3 administrators</span></div>
+        <div class="kpi-card"><span class="lbl-m c-muted">E-signed approvals</span><span class="val">4</span><span class="b-xs c-muted">Final publication approvals</span></div>
+        <div class="kpi-card"><span class="lbl-m c-muted">Failed sign-ins</span><span class="val">3</span><span class="delta down"><i data-i="triangle-alert"></i>All on one suspended account</span></div>
+      </section>
+
+      <section class="panel clip" aria-label="Audit log entries">
+        <div class="filterbar">
+          <label class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search entity, ID or IP address" aria-label="Search log"></label>
+          <div class="control sm"><select aria-label="Actor"><option>All actors</option><option>Tanvir Hasan</option><option>Nadia Islam</option><option>Rafiq Ahmed</option><option>System</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Module"><option>All modules</option><option>Review workflow</option><option>Users</option><option>Roles &amp; permissions</option><option>News</option><option>Network</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Action"><option>All actions</option><option>Created</option><option>Updated</option><option>Deleted</option><option>Approved</option><option>Published</option><option>Permission changed</option><option>Signed in</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><i data-i="calendar" class="i-16"></i><select aria-label="Date range"><option>Last 7 days</option><option>Today</option><option>Last 30 days</option><option>Custom range…</option></select><i data-i="chevron-down" class="i-16"></i></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="table compact audit">
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Entity</th><th>Module · IP</th><th><span class="sr-only">Details</span></th></tr></thead>
+            <tbody>
+              <tr><td><div class="when"><span class="b-s c-heading">10:42</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar">NI</span><span class="b-s c-heading">Nadia Islam</span></div></td><td><span class="status st-published">Published</span></td><td><span class="ent b-s"><a href="admin-content.html?type=news">News · “Research Floor opens 2027 call for papers”</a></span></td><td><div class="stack"><span class="b-s c-body">News</span><span class="ip">103.48.16.22</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">10:05</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar">EP</span><span class="b-s c-heading">Dr. Elena Petrova</span></div></td><td><span class="status st-recommended">E-signed</span></td><td><span class="ent b-s"><a href="admin-publications.html">Final approval · RF-SUB-2026-0871</a></span></td><td><div class="stack"><span class="b-s c-body">Review workflow</span><span class="ip">85.130.4.61</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr class="open"><td><div class="when"><span class="b-s c-heading">09:15</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar">TH</span><span class="b-s c-heading">Tanvir Hasan</span></div></td><td><span class="status st-editorial">Permission changed</span></td><td><span class="ent b-s"><a href="admin-roles.html">Role · Research Fellow</a></span></td><td><div class="stack"><span class="b-s c-body">Roles &amp; permissions</span><span class="ip">103.48.16.9</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr class="detail"><td colspan="6">
+                <div class="diff-wrap">
+                  <div class="diff"><span class="hd">Before</span>
+                    <div class="dl del"><b>−</b>assign_reviewers<span class="v">Not granted</span></div>
+                    <div class="dl"><b></b>advanced_review<span class="v">Granted</span></div>
+                    <div class="dl"><b></b>final_approval_esign<span class="v">Granted</span></div>
+                  </div>
+                  <div class="diff"><span class="hd">After</span>
+                    <div class="dl add"><b>+</b>assign_reviewers<span class="v">Granted</span></div>
+                    <div class="dl"><b></b>advanced_review<span class="v">Granted</span></div>
+                    <div class="dl"><b></b>final_approval_esign<span class="v">Granted</span></div>
+                  </div>
+                  <div class="meta-col">
+                    <dl class="kv">
+                      <dt>Event ID</dt><dd>AUD-2026-1207-0193</dd>
+                      <dt>Affects</dt><dd>86 members</dd>
+                      <dt>Device</dt><dd>Chrome 131 · Windows</dd>
+                      <dt>Reason</dt><dd>Research Fellows coordinate reviewer pools in their subjects</dd>
+                    </dl>
+                  </div>
+                </div>
+              </td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">09:02</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar">TH</span><span class="b-s c-heading">Tanvir Hasan</span></div></td><td><span class="status act-signin">Signed in</span></td><td><span class="ent b-s">Admin Panel · two-factor verified</span></td><td><div class="stack"><span class="b-s c-body">Authentication</span><span class="ip">103.48.16.9</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">08:47</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar">AY</span><span class="b-s c-heading">Dr. Amina Yusuf</span></div></td><td><span class="status st-draft">Updated</span></td><td><span class="ent b-s"><a href="admin-publications.html">RF-SUB-2026-0794 · reviewer withdrew (conflict of interest)</a></span></td><td><div class="stack"><span class="b-s c-body">Review workflow</span><span class="ip">41.203.72.15</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">08:30</span><span class="b-xs c-muted">Today</span></div></td><td><div class="who"><span class="avatar sys">RF</span><span class="b-s c-heading">System</span></div></td><td><span class="status st-revision">Failed sign-in ×3</span></td><td><span class="ent b-s">Sign-in blocked · suspended account omar.haddad@levant-bs.edu</span></td><td><div class="stack"><span class="b-s c-body">Authentication</span><span class="ip">196.77.10.204</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">16:20</span><span class="b-xs c-muted">Yesterday</span></div></td><td><div class="who"><span class="avatar">RA</span><span class="b-s c-heading">Rafiq Ahmed</span></div></td><td><span class="status st-approved">Approved</span></td><td><span class="ent b-s"><a href="admin-directory.html">Institute · Chittagong Centre for Marine Studies</a></span></td><td><div class="stack"><span class="b-s c-body">Network</span><span class="ip">103.48.16.31</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">14:12</span><span class="b-xs c-muted">Yesterday</span></div></td><td><div class="who"><span class="avatar">RA</span><span class="b-s c-heading">Rafiq Ahmed</span></div></td><td><span class="status st-draft">Updated</span></td><td><span class="ent b-s"><a href="admin-content.html?type=events">Event · Global Research Conference 2027</a></span></td><td><div class="stack"><span class="b-s c-body">Events</span><span class="ip">103.48.16.31</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">11:03</span><span class="b-xs c-muted">Yesterday</span></div></td><td><div class="who"><span class="avatar">NI</span><span class="b-s c-heading">Nadia Islam</span></div></td><td><span class="status st-screening">Created</span></td><td><span class="ent b-s"><a href="admin-tourism.html">Tourist place · Sixty Dome Mosque, Bagerhat</a></span></td><td><div class="stack"><span class="b-s c-body">Tourism</span><span class="ip">103.48.16.22</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">10:18</span><span class="b-xs c-muted">Yesterday</span></div></td><td><div class="who"><span class="avatar">NI</span><span class="b-s c-heading">Nadia Islam</span></div></td><td><span class="status st-rejected">Deleted</span></td><td><span class="ent b-s">Draft news · “Office closure notice”</span></td><td><div class="stack"><span class="b-s c-body">News</span><span class="ip">103.48.16.22</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">14:48</span><span class="b-xs c-muted">5 Dec</span></div></td><td><div class="who"><span class="avatar">TH</span><span class="b-s c-heading">Tanvir Hasan</span></div></td><td><span class="status st-screening">Created</span></td><td><span class="ent b-s"><a href="admin-subjects.html">Subject category · Environmental Science</a></span></td><td><div class="stack"><span class="b-s c-body">Subjects</span><span class="ip">103.48.16.9</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">12:30</span><span class="b-xs c-muted">5 Dec</span></div></td><td><div class="who"><span class="avatar">TH</span><span class="b-s c-heading">Tanvir Hasan</span></div></td><td><span class="status st-draft">Updated</span></td><td><span class="ent b-s"><a href="admin-finance.html?tab=fees">Payment settings · Phase 1 free publication confirmed</a></span></td><td><div class="stack"><span class="b-s c-body">Payments &amp; fees</span><span class="ip">103.48.16.9</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">09:55</span><span class="b-xs c-muted">5 Dec</span></div></td><td><div class="who"><span class="avatar">RA</span><span class="b-s c-heading">Rafiq Ahmed</span></div></td><td><span class="status st-approved">Approved</span></td><td><span class="ent b-s"><a href="admin-users.html">Account · Priya Raman (Research Executive Associate)</a></span></td><td><div class="stack"><span class="b-s c-body">Users</span><span class="ip">103.48.16.31</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+              <tr><td><div class="when"><span class="b-s c-heading">17:40</span><span class="b-xs c-muted">4 Dec</span></div></td><td><div class="who"><span class="avatar">TH</span><span class="b-s c-heading">Tanvir Hasan</span></div></td><td><span class="status st-suspended">Suspended</span></td><td><span class="ent b-s"><a href="admin-users.html">Account · Omar Haddad</a></span></td><td><div class="stack"><span class="b-s c-body">Users</span><span class="ip">103.48.16.9</span></div></td><td class="exp"><i data-i="chevron-right" class="i-16"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-foot"><span class="b-s c-muted">Showing 1–14 of 18,342 entries</span><nav class="pager" aria-label="Pagination"><a href="?page=prev" aria-label="Previous page"><span style="display:grid;transform:rotate(180deg)"><i data-i="chevron-right" class="i-16"></i></span></a><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more">…</a><a href="?page=1311">1,311</a><a href="?page=next" aria-label="Next page"><i data-i="chevron-right" class="i-16"></i></a></nav></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

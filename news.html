@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News, awards &amp; events — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  /* header */
+  .nhead { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); }
+  .nhead .blob { z-index: -1; }
+  .nhead-body { padding: 56px 0 40px; display: flex; flex-direction: column; gap: 24px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .on-dark .crumbs { color: var(--on-dark-muted); } .on-dark .crumbs b { color: #fff; } .on-dark .crumbs a:hover { color: #fff; }
+  .nhead .lead { max-width: 640px; }
+  .tabs-wrap { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tabs-wrap .seg button { display: inline-flex; align-items: center; gap: 8px; }
+  .tabs-wrap .seg button .i { width: 16px; height: 16px; }
+  .pane { padding: 56px 0 96px; }
+  .pane[hidden] { display: none !important; }
+
+  /* shared cards */
+  .ph { background-size: cover; background-position: center; background-color: var(--navy); }
+  .ph-grad { background: radial-gradient(120% 120% at 85% 0%, rgba(28, 142, 201, .55), transparent 60%), radial-gradient(90% 90% at 0% 100%, rgba(61, 214, 198, .28), transparent 60%), var(--ink); display: grid; place-items: center; color: var(--teal); }
+  .ph-grad .i { width: 40px; height: 40px; opacity: .9; }
+  .chip-soft { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; border-radius: var(--r-pill); background: var(--azure-50); color: var(--azure-600); font: 500 12px/16px var(--sans); white-space: nowrap; }
+  .chip-soft .i { width: 14px; height: 14px; }
+  .chip-soft.amber { background: var(--amber-50); color: var(--amber-600); }
+  .chip-soft.teal { background: var(--teal-50); color: var(--teal-600); }
+  .chip-soft.muted { background: var(--subtle); color: var(--muted); }
+  .pane-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+
+  /* news */
+  .news-top { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; margin-bottom: 40px; }
+  .feature { display: grid; grid-template-rows: 300px auto; overflow: hidden; border-radius: var(--r-2xl); background: var(--surface); border: 1px solid var(--border); transition: box-shadow .2s, transform .2s; }
+  .feature:hover, .ncard:hover, .prog:hover, .ecard:hover { box-shadow: var(--sh-card); transform: translateY(-2px); }
+  .feature .body { padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .side-box { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .up-row { display: flex; gap: 14px; align-items: flex-start; padding-top: 14px; border-top: 1px solid var(--border); }
+  .up-row:first-of-type { border-top: 0; padding-top: 0; }
+  .datebox { width: 52px; flex: none; border-radius: var(--r-md); background: var(--azure-50); color: var(--azure-600); display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+  .datebox b { font: 600 20px/24px var(--sans); color: var(--heading); }
+  .datebox span { font: 600 11px/14px var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+  .ngrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .ncard { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); transition: box-shadow .2s, transform .2s; }
+  .ncard .ph { height: 190px; }
+  .ncard .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .ncard .more { margin-top: auto; padding-top: 6px; }
+  .list-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+  .pager { display: flex; justify-content: center; gap: 8px; }
+  .pager button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--body); cursor: pointer; }
+  .pager button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .subscribe { margin-top: 56px; padding: 32px 36px; border-radius: var(--r-2xl); background: var(--grad-band); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 24px; align-items: center; }
+  .subscribe form { display: flex; gap: 10px; }
+  .subscribe .control { flex: 1; border-color: transparent; }
+  .subscribe .done { display: flex; align-items: center; gap: 10px; font: 500 15px/22px var(--sans); }
+
+  /* awards */
+  .award-hero { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 420px; border-radius: var(--r-2xl); background: var(--ink); color: var(--on-dark-muted); margin-bottom: 40px; }
+  .award-hero .copy { padding: 44px; display: flex; flex-direction: column; gap: 18px; }
+  .award-hero .ph { min-height: 380px; background-image: linear-gradient(90deg, var(--ink) 0%, rgba(10, 22, 40, 0) 40%), url(assets/img/trophy.jpg); }
+  .kpis { display: flex; flex-wrap: wrap; gap: 28px; }
+  .kpis div { display: flex; flex-direction: column; gap: 2px; }
+  .kpis b { font: 600 26px/30px var(--sans); color: #fff; }
+  .acat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 48px; }
+  .acat .card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .acat .card .foot { margin-top: auto; padding-top: 8px; }
+  .winners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 56px; }
+  .winner { padding: 24px; display: flex; gap: 18px; align-items: flex-start; }
+  .medal { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: var(--ink); }
+  .medal.silver { background: var(--subtle); color: var(--muted); }
+  .nominate { scroll-margin-top: 24px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; padding: 40px; border-radius: var(--r-2xl); background: var(--surface); border: 1px solid var(--border); }
+  .nominate .aside { display: flex; flex-direction: column; gap: 16px; }
+  .crit { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; }
+  .crit .i { flex: none; color: var(--teal-600); margin-top: 1px; }
+  .success { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 32px; border-radius: var(--r-xl); background: var(--teal-50); }
+  .success[hidden] { display: none; }
+  .success .h2:focus { outline: none; }
+  .radios { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+
+  /* programs */
+  .prog-list { display: flex; flex-direction: column; gap: 20px; }
+  .prog { display: grid; grid-template-columns: 320px minmax(0, 1fr); overflow: hidden; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); transition: box-shadow .2s, transform .2s; }
+  .prog .ph { min-height: 240px; }
+  .prog .body { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .prog .facts { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 500 13px/18px var(--sans); color: var(--muted); }
+  .prog .facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .prog .facts .i { width: 15px; height: 15px; color: var(--azure); }
+  .prog .more-txt { padding: 16px; border-radius: var(--r-md); background: var(--bg); display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 21px; }
+  .prog .more-txt[hidden] { display: none; }
+  .prog .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+  .meter { display: flex; align-items: center; gap: 10px; }
+  .meter .bar { flex: 1; max-width: 260px; height: 6px; border-radius: 6px; background: var(--subtle); overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; border-radius: 6px; background: var(--teal); }
+
+  /* events */
+  .ev-group { margin-bottom: 44px; }
+  .ev-group > .h3 { margin-bottom: 18px; }
+  .egrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .ecard { display: grid; grid-template-columns: 200px minmax(0, 1fr); overflow: hidden; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); transition: box-shadow .2s, transform .2s; }
+  .ecard .ph { min-height: 200px; position: relative; }
+  .ecard .ph .datebox { position: absolute; left: 14px; top: 14px; background: #fff; }
+  .ecard .body { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .ecard .facts { display: flex; flex-direction: column; gap: 6px; font: 500 13px/18px var(--sans); color: var(--muted); }
+  .ecard .facts span { display: inline-flex; align-items: center; gap: 6px; }
+  .ecard .facts .i { width: 15px; height: 15px; color: var(--azure); }
+  .ecard.big { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .ecard.big .ph { min-height: 320px; }
+  .ecard.big .body { padding: 36px; gap: 14px; justify-content: center; }
+  .ecard.past { opacity: .92; }
+  .ecard.past .ph { filter: grayscale(.35); }
+
+  @media (max-width: 1100px) {
+    .news-top, .award-hero, .nominate { grid-template-columns: minmax(0, 1fr); }
+    .award-hero .ph { min-height: 220px; order: -1; background-image: linear-gradient(0deg, var(--ink) 0%, rgba(10, 22, 40, 0) 50%), url(assets/img/trophy.jpg); }
+    .ngrid, .acat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .egrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .nhead-body { padding: 32px 0 28px; gap: 18px; }
+    .pane { padding: 32px 0 64px; }
+    .feature { grid-template-rows: 200px auto; }
+    .feature .body { padding: 22px; }
+    .ngrid, .acat, .winners { grid-template-columns: minmax(0, 1fr); }
+    .award-hero .copy, .nominate { padding: 24px; }
+    .prog, .ecard, .ecard.big { grid-template-columns: minmax(0, 1fr); }
+    .prog .ph, .ecard .ph, .ecard.big .ph { min-height: 180px; }
+    .ecard.big .body, .prog .body { padding: 22px; }
+    .subscribe { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+    .subscribe form { flex-direction: column; }
+    .list-foot { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nhead on-dark">
+  <span class="blob" style="width:820px;height:620px;right:-200px;top:-320px;background:rgba(28,142,201,.38)"></span>
+  <span class="blob" style="width:520px;height:420px;left:-180px;bottom:-260px;background:rgba(61,214,198,.18)"></span>
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container nhead-body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><b>News, awards &amp; events</b></nav>
+    <div class="stack g-12">
+      <span class="overline overline-line">News · Awards · Research Programs · Events</span>
+      <h1 class="d-l">What’s happening on <em>the floor</em></h1>
+      <p class="b-l lead">Announcements, award ceremonies, research programs, conferences, seminars and workshops from the Research Floor network.</p>
+    </div>
+    <div class="tabs-wrap">
+      <div class="seg dark" role="tablist" aria-label="Sections">
+        <button class="on" data-tab-to="news" role="tab"><i data-i="newspaper"></i>News</button>
+        <button data-tab-to="awards" role="tab"><i data-i="award"></i>Awards</button>
+        <button data-tab-to="programs" role="tab"><i data-i="graduation-cap"></i>Research Programs</button>
+        <button data-tab-to="events" role="tab"><i data-i="calendar"></i>Events</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= NEWS ================= -->
+  <section class="pane" data-pane="news" aria-label="News">
+    <div class="container">
+      <div class="news-top">
+        <a class="feature" href="article.html?id=1">
+          <div class="ph" style="background-image:url(assets/img/conference.jpg)" role="img" aria-label="Researchers presenting in a conference hall"></div>
+          <div class="body">
+            <div class="row wrap g-10"><span class="chip-soft"><i data-i="megaphone"></i>Call for papers</span><span class="b-xs c-muted">7 Dec 2026 · 3 min read</span></div>
+            <h2 class="d-s">Research Floor opens 2027 call for papers</h2>
+            <p class="b-m c-muted">Submissions for the 2027 volume are open across all 16 subjects, and publication stays free of charge.</p>
+            <span class="link">Read article <i data-i="arrow-right" class="i-16"></i></span>
+          </div>
+        </a>
+        <aside class="card side-box" aria-label="Upcoming events">
+          <div class="row between"><h2 class="h4">Coming up</h2><a class="lbl-s c-azure" href="news.html?tab=events">All events</a></div>
+          <a class="up-row" href="event.html?id=2"><span class="datebox"><b>20</b><span>Dec</span></span><span class="stack g-4"><span class="lbl-m c-heading">Young Researchers Workshop: Writing for Peer Review</span><span class="b-xs c-muted">Online · 14:00–17:00 BST</span></span></a>
+          <a class="up-row" href="event.html"><span class="datebox"><b>14</b><span>Jan</span></span><span class="stack g-4"><span class="lbl-m c-heading">Global Research Conference 2027</span><span class="b-xs c-muted">Dhaka · Hybrid · 212 of 300 seats taken</span></span></a>
+          <a class="up-row" href="news.html?tab=awards#nominate"><span class="datebox" style="background:var(--amber-50);color:var(--amber-600)"><b>10</b><span>Dec</span></span><span class="stack g-4"><span class="lbl-m c-heading">Young Researcher Award 2026 — nominations close</span><span class="b-xs c-muted">41 nominations received</span></span></a>
+          <a class="btn btn-sm btn-secondary" href="event.html#register" style="align-self:flex-start">Register for the conference <i data-i="arrow-right"></i></a>
+        </aside>
+      </div>
+
+      <div class="pane-head"><h2 class="h2">Latest news</h2><span class="b-s c-muted">Showing 6 of 22 articles</span></div>
+      <div class="ngrid">
+        <a class="ncard" href="article.html?id=2">
+          <div class="ph ph-grad" role="img" aria-label="Illustration of the Young Researchers Mentorship Program"><i data-i="graduation-cap"></i></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft teal"><i data-i="graduation-cap"></i>Research program</span><span class="b-xs c-muted">4 Dec 2026</span></div>
+            <h3 class="h3">Young Researchers Mentorship Program 2027 receives 64 applications</h3>
+            <p class="b-s c-muted">Applications for the 40 mentee places stay open until 31 December 2026.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+        <a class="ncard" href="article.html?id=3">
+          <div class="ph ph-grad" role="img" aria-label="Illustration of the publication portal"><i data-i="layout-grid"></i></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft"><i data-i="megaphone"></i>Announcement</span><span class="b-xs c-muted">2 Dec 2026</span></div>
+            <h3 class="h3">Research Floor opens its redesigned publication portal to all 16 subjects</h3>
+            <p class="b-s c-muted">Faster search, live status tracking and verified certificates for every author.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+        <a class="ncard" href="article.html?id=4">
+          <div class="ph" style="background-image:url(assets/img/coast.jpg)" role="img" aria-label="Fishing boats on a coastline"></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft"><i data-i="handshake"></i>Press release</span><span class="b-xs c-muted">2 Dec 2026</span></div>
+            <h3 class="h3">New partnership with Chittagong Centre for Marine Studies</h3>
+            <p class="b-s c-muted">A joint program on coastal livelihoods, fisheries and climate adaptation.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+        <a class="ncard" href="article.html?id=5">
+          <div class="ph" style="background-image:url(assets/img/conference.jpg)" role="img" aria-label="Award ceremony stage"></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft amber"><i data-i="award"></i>Awards</span><span class="b-xs c-muted">29 Nov 2026</span></div>
+            <h3 class="h3">Annual Award Ceremony 2026 honours this year’s winners</h3>
+            <p class="b-s c-muted">Best Paper, Young Researcher and Social Awareness awards presented in Dhaka.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+        <a class="ncard" href="article.html?id=6">
+          <div class="ph" style="background-image:url(assets/img/resort.jpg)" role="img" aria-label="Resort by the water"></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft"><i data-i="megaphone"></i>Announcement</span><span class="b-xs c-muted">26 Nov 2026</span></div>
+            <h3 class="h3">Tourism research grants open for young researchers</h3>
+            <p class="b-s c-muted">Ten small grants for field studies on sustainable and heritage tourism.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+        <a class="ncard" href="article.html?id=7">
+          <div class="ph" style="background-image:url(assets/img/trophy.jpg)" role="img" aria-label="Cover of the Research Floor Magazine"></div>
+          <div class="body"><div class="row between g-8"><span class="chip-soft"><i data-i="book-open"></i>Article</span><span class="b-xs c-muted">18 Nov 2026</span></div>
+            <h3 class="h3">Research Floor Magazine: Winter 2026 print edition</h3>
+            <p class="b-s c-muted">Twelve papers, three interviews and a special section on tourism research.</p><span class="link more">Read more <i data-i="arrow-right" class="i-16"></i></span></div>
+        </a>
+      </div>
+      <div class="list-foot">
+        <span class="b-s c-muted">Page 1 of 4</span>
+        <nav class="pager" aria-label="News pages"><button type="button" aria-label="Previous page">‹</button><button type="button" class="on" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button" aria-label="Next page">›</button></nav>
+      </div>
+
+      <div class="subscribe on-dark">
+        <div class="stack g-6"><h2 class="h3">Get Research Floor news by email</h2><p class="b-s" style="color:rgba(255,255,255,.8)">Calls for papers, award nominations and event invitations — about twice a month.</p></div>
+        <form data-success="#sub-done">
+          <label class="control"><i data-i="mail" class="i-18"></i><input type="email" required placeholder="you@university.edu" aria-label="Email address"></label>
+          <button class="btn btn-ondark" type="submit">Subscribe</button>
+        </form>
+        <div class="done" id="sub-done" hidden><i data-i="circle-check" class="i-22" style="color:var(--teal)"></i><h3 class="h4" style="color:#fff">You’re subscribed. Check your inbox to confirm.</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AWARDS ================= -->
+  <section class="pane" data-pane="awards" aria-label="Awards" hidden>
+    <div class="container">
+      <div class="award-hero on-dark">
+        <div class="copy">
+          <div class="row wrap g-8"><span class="badge badge-glass"><i data-i="award"></i>Research Floor Excellence Awards 2026</span><span class="badge" style="background:rgba(245,181,68,.16);color:var(--amber)"><i data-i="clock"></i>Nominations close 10 Dec</span></div>
+          <h2 class="d-s">Young Researcher Award 2026</h2>
+          <p class="b-m">Recognising outstanding researchers aged 35 or under whose work brings innovation to their field. Nominations can be made by any registered researcher or institute; a jury drawn from the Global Research Council selects the winners.</p>
+          <div class="kpis"><div><b>41</b><span class="b-xs">nominations received</span></div><div><b>16</b><span class="b-xs">subjects eligible</span></div><div><b>3</b><span class="b-xs">award categories in 2026</span></div></div>
+          <div class="row wrap g-10"><a class="btn btn-accent" href="#nominate">Nominate a researcher <i data-i="arrow-right"></i></a><a class="btn btn-glass" href="event.html?id=4">2026 ceremony recap</a></div>
+        </div>
+        <div class="ph" role="img" aria-label="Gold award trophy on a stage"></div>
+      </div>
+
+      <div class="pane-head"><h2 class="h2">Award categories</h2><a class="link" href="council.html">Meet the jury: Global Research Council <i data-i="arrow-right" class="i-16"></i></a></div>
+      <div class="acat">
+        <article class="card">
+          <span class="ibox ib-40" style="background:var(--amber-50);color:var(--amber-600)"><i data-i="star"></i></span>
+          <h3 class="h3">Young Researcher Award 2026</h3>
+          <p class="b-s c-muted">For researchers aged 35 or under with at least one paper published on Research Floor.</p>
+          <div class="foot row between wrap g-8"><span class="status st-approved">Nominations open</span><a class="lbl-s c-azure" href="#nominate">Nominate</a></div>
+        </article>
+        <article class="card">
+          <span class="ibox ib-40 ib-azure"><i data-i="file-text"></i></span>
+          <h3 class="h3">Best Paper Award 2026 — Economics</h3>
+          <p class="b-s c-muted">The most original and rigorous paper published in Economics during the award year.</p>
+          <div class="foot row between wrap g-8"><span class="status st-published">Winners announced 28 Nov</span><a class="lbl-s c-azure" href="#winners">See winners</a></div>
+        </article>
+        <article class="card">
+          <span class="ibox ib-40 ib-teal"><i data-i="mountain"></i></span>
+          <h3 class="h3">Tourism Research Excellence Award</h3>
+          <p class="b-s c-muted">For research that advances sustainable, heritage or community-based tourism.</p>
+          <div class="foot row between wrap g-8"><span class="status st-awaiting">Opens 1 Feb 2027</span><button class="lbl-s c-azure" type="button" data-toast="We’ll email you when nominations open on 1 Feb 2027">Remind me</button></div>
+        </article>
+      </div>
+
+      <div class="pane-head" id="winners"><h2 class="h2">2026 winners · Best Paper — Economics</h2><span class="b-s c-muted">Announced 28 Nov 2026 · presented at the Annual Award Ceremony in Dhaka</span></div>
+      <div class="winners">
+        <article class="card winner">
+          <span class="medal"><i data-i="award" class="i-22"></i></span>
+          <div class="stack g-6"><span class="overline">Winner</span><a class="h3" href="paper.html">Remittances, Household Resilience and Rural Consumption</a><span class="b-s c-muted"><a class="c-azure" href="profile.html">Dr. Sarah Kim</a> · Northbridge University</span></div>
+        </article>
+        <article class="card winner">
+          <span class="medal silver"><i data-i="star" class="i-22"></i></span>
+          <div class="stack g-6"><span class="overline" style="color:var(--muted)">Highly commended</span><a class="h3" href="paper.html">Innovation Policy Mixes and SME Productivity in South Asia</a><span class="b-s c-muted">Dr. Priya Nair, Omar Siddiqui</span></div>
+        </article>
+      </div>
+
+      <section class="nominate" id="nominate" aria-labelledby="nom-title">
+        <div class="aside">
+          <span class="overline">Nominations · close 10 Dec 2026</span>
+          <h2 class="d-xs" id="nom-title">Nominate a researcher</h2>
+          <p class="b-s c-muted">Any registered researcher or institute can nominate. Self-nominations are welcome. The jury reviews every nomination against the published criteria.</p>
+          <div class="stack g-10">
+            <span class="crit"><i data-i="circle-check" class="i-16"></i>Aged 35 or under on 31 Dec 2026</span>
+            <span class="crit"><i data-i="circle-check" class="i-16"></i>At least one paper published on Research Floor</span>
+            <span class="crit"><i data-i="circle-check" class="i-16"></i>Evidence of originality and real-world impact</span>
+            <span class="crit"><i data-i="circle-check" class="i-16"></i>No conflict of interest with jury members</span>
+          </div>
+          <a class="link" href="help.html#guidelines">Read the award guidelines <i data-i="arrow-right" class="i-16"></i></a>
+        </div>
+        <div>
+          <form class="form-grid" data-success="#nominate-done">
+            <div class="field span-2"><label for="n-award">Award *</label><div class="control"><i data-i="award" class="i-18"></i><select id="n-award" required><option>Young Researcher Award 2026</option><option disabled>Tourism Research Excellence Award (opens 1 Feb 2027)</option></select></div></div>
+            <div class="field"><label for="n-name">Nominee full name *</label><div class="control"><input id="n-name" required placeholder="e.g. Kavya Iyer"></div></div>
+            <div class="field"><label for="n-email">Nominee email *</label><div class="control"><input id="n-email" type="email" required placeholder="name@institute.edu"></div></div>
+            <div class="field"><label for="n-aff">Institution / affiliation *</label><div class="control"><input id="n-aff" required placeholder="University or institute"></div></div>
+            <div class="field"><label for="n-subj">Subject *</label><div class="control"><select id="n-subj" required><option value="">Choose a subject</option><option>Economics</option><option>Business Studies</option><option>ICT</option><option>Agriculture</option><option>Textile</option><option>Marketing Studies</option><option>Statistics</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>FMCG</option><option>Tourism</option><option>Medical Science</option><option>Social Awareness</option><option>Banking and Finance</option><option>Psychology</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            <div class="field span-2"><label for="n-pub">Published work on Research Floor *</label><div class="control"><i data-i="link" class="i-18"></i><input id="n-pub" required placeholder="Publication ID or DOI, e.g. RF-PUB-2026-0142"></div></div>
+            <div class="field span-2"><label for="n-why">Why does this researcher deserve the award? *</label><div class="control textarea"><textarea id="n-why" rows="4" required placeholder="Originality, impact and contribution to the field (max 300 words)"></textarea></div></div>
+            <div class="field"><label for="n-you">Your name *</label><div class="control"><input id="n-you" required></div></div>
+            <div class="field"><label for="n-youmail">Your email *</label><div class="control"><input id="n-youmail" type="email" required></div></div>
+            <div class="field span-2"><span class="label">You are nominating as</span><div class="radios"><label class="check"><input type="radio" name="n-as" checked>Researcher</label><label class="check"><input type="radio" name="n-as">Institute</label><label class="check"><input type="radio" name="n-as">Self-nomination</label></div></div>
+            <label class="check span-2"><input type="checkbox" required>I confirm the nominee meets the criteria and I have no conflict of interest with the jury.</label>
+            <div class="span-2 row wrap g-12"><button class="btn btn-primary" type="submit">Submit nomination <i data-i="send"></i></button><span class="b-xs c-muted">You’ll get a confirmation email with your reference number.</span></div>
+          </form>
+          <div class="success" id="nominate-done" hidden>
+            <span class="ibox ib-48 ib-teal ib-round"><i data-i="circle-check" class="i-22"></i></span>
+            <h2 class="h2">Nomination received</h2>
+            <p class="b-m">Reference <b class="c-heading">NOM-2026-0042</b>. The jury will review it after nominations close on 10 December 2026, and we’ll email you the result before the 2027 ceremony.</p>
+            <div class="row wrap g-10"><a class="btn btn-secondary" href="news.html?tab=awards">Back to awards</a><a class="btn btn-ghost" href="news.html?tab=events">Browse events <i data-i="arrow-right"></i></a></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMS ================= -->
+  <section class="pane" data-pane="programs" aria-label="Research programs" hidden>
+    <div class="container">
+      <div class="pane-head"><div class="stack g-6"><h2 class="h2">Research programs</h2><p class="b-m c-muted">Ongoing and upcoming research projects, initiatives, trainings and mentorships.</p></div><span class="b-s c-muted">4 active · 4 more in planning</span></div>
+      <div class="prog-list">
+        <article class="prog">
+          <div class="ph" style="background-image:url(assets/img/conference.jpg)" role="img" aria-label="Mentors and young researchers in a workshop"></div>
+          <div class="body">
+            <div class="row wrap g-8"><span class="chip-soft teal"><i data-i="graduation-cap"></i>Mentorship</span><span class="status st-approved">Applications open</span></div>
+            <h3 class="h2">Young Researchers Mentorship Program 2027</h3>
+            <div class="facts"><span><i data-i="calendar"></i>15 Jan – 30 Jun 2027</span><span><i data-i="map-pin"></i>Hybrid · Research Floor Learning Centre, Dhaka</span><span><i data-i="users"></i>40 mentees</span></div>
+            <p class="b-s c-muted">A six-month program pairing early-career researchers with Research Fellows, from proposal to publication.</p>
+            <div class="meter"><div class="bar"><i style="width:100%"></i></div><span class="b-xs c-muted">64 applications for 40 places · apply by 31 Dec 2026</span></div>
+            <div class="more-txt" id="prog-1" hidden><p>Each mentee is matched with a Research Fellow or Senior Research Consultant in their subject. Over six months they work through a research proposal, methodology review and a first submission to Research Floor.</p><p>Monthly online sessions are combined with two in-person workshops in Dhaka.</p></div>
+            <div class="actions"><a class="btn btn-sm btn-primary" href="auth.html?tab=register">Apply now <i data-i="arrow-right"></i></a><button class="btn btn-sm btn-secondary" type="button" data-expand="#prog-1" data-alt="Show less"><span data-label>Learn more</span> <i data-i="chevron-down"></i></button></div>
+          </div>
+        </article>
+        <article class="prog">
+          <div class="ph" style="background-image:url(assets/img/coast.jpg)" role="img" aria-label="Coastal village and fishing boats"></div>
+          <div class="body">
+            <div class="row wrap g-8"><span class="chip-soft"><i data-i="microscope"></i>Research initiative</span><span class="status st-peer">Ongoing</span></div>
+            <h3 class="h2">Coastal Livelihoods Research Initiative</h3>
+            <div class="facts"><span><i data-i="calendar"></i>2026 – 2028</span><span><i data-i="map-pin"></i>Cox’s Bazar</span><span><i data-i="handshake"></i>with Chittagong Centre for Marine Studies</span></div>
+            <p class="b-s c-muted">Field research on fisheries, climate adaptation and alternative incomes in coastal communities.</p>
+            <div class="more-txt" id="prog-2" hidden><p>Researchers from Agriculture, Economics and Social Awareness work with local communities over three seasons. Findings will be published open access on Research Floor and shared with local partners.</p></div>
+            <div class="actions"><a class="btn btn-sm btn-primary" href="help.html#contact">Join the research team <i data-i="arrow-right"></i></a><button class="btn btn-sm btn-secondary" type="button" data-expand="#prog-2" data-alt="Show less"><span data-label>Learn more</span> <i data-i="chevron-down"></i></button></div>
+          </div>
+        </article>
+        <article class="prog">
+          <div class="ph" style="background-image:url(assets/img/temple.jpg)" role="img" aria-label="Historic temple architecture"></div>
+          <div class="body">
+            <div class="row wrap g-8"><span class="chip-soft"><i data-i="landmark"></i>Research project</span><span class="status st-peer">Ongoing</span></div>
+            <h3 class="h2">Heritage Tourism Documentation Project</h3>
+            <div class="facts"><span><i data-i="calendar"></i>Ongoing</span><span><i data-i="map-pin"></i>Bagerhat</span><span><i data-i="image"></i>320 sites documented</span></div>
+            <p class="b-s c-muted">Mapping and documenting heritage sites to support responsible tourism research.</p>
+            <div class="more-txt" id="prog-3" hidden><p>Volunteer researchers record site histories, visitor numbers and conservation needs. The records feed the <a class="c-azure" href="tourism.html#places">Famous Tourist Places</a> directory.</p></div>
+            <div class="actions"><a class="btn btn-sm btn-primary" href="tourism.html#places">See documented places <i data-i="arrow-right"></i></a><button class="btn btn-sm btn-secondary" type="button" data-expand="#prog-3" data-alt="Show less"><span data-label>Learn more</span> <i data-i="chevron-down"></i></button></div>
+          </div>
+        </article>
+        <article class="prog">
+          <div class="ph" style="background-image:url(assets/img/resort.jpg)" role="img" aria-label="Green hills in Sylhet"></div>
+          <div class="body">
+            <div class="row wrap g-8"><span class="chip-soft"><i data-i="heart-handshake"></i>CSR partnership</span><span class="status st-awaiting">Starts Feb 2027</span></div>
+            <h3 class="h2">CSR Partnership: Rural Health Research</h3>
+            <div class="facts"><span><i data-i="calendar"></i>Starts Feb 2027</span><span><i data-i="map-pin"></i>Sylhet</span><span><i data-i="stethoscope"></i>Medical Science · Social Awareness</span></div>
+            <p class="b-s c-muted">Corporate partners fund community health studies led by Research Floor researchers.</p>
+            <div class="more-txt" id="prog-4" hidden><p>Associate organizations can sponsor a study, a field team or a training series. Partners are recognised in every resulting publication.</p></div>
+            <div class="actions"><a class="btn btn-sm btn-primary" href="directory.html?type=orgs#register">Become a partner <i data-i="arrow-right"></i></a><button class="btn btn-sm btn-secondary" type="button" data-expand="#prog-4" data-alt="Show less"><span data-label>Learn more</span> <i data-i="chevron-down"></i></button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVENTS ================= -->
+  <section class="pane" data-pane="events" aria-label="Events" hidden>
+    <div class="container">
+      <div class="ev-group">
+        <h2 class="h3">Upcoming</h2>
+        <div class="egrid">
+          <a class="ecard big" href="event.html">
+            <div class="ph" style="background-image:url(assets/img/conference.jpg)" role="img" aria-label="Delegates seated in a conference hall facing the stage"><span class="datebox"><b>14</b><span>Jan</span></span></div>
+            <div class="body">
+              <div class="row wrap g-8"><span class="chip-soft"><i data-i="presentation"></i>Conference</span><span class="status st-approved">Registration open</span></div>
+              <h3 class="d-xs">Global Research Conference 2027</h3>
+              <p class="b-m c-muted">Three days of keynotes, paper sessions and workshops bringing researchers from 60+ countries to Dhaka.</p>
+              <div class="facts"><span><i data-i="calendar"></i>14 – 16 Jan 2027</span><span><i data-i="map-pin"></i>Research Floor Convention Hall, Dhaka · Hybrid</span><span><i data-i="users"></i>212 of 300 seats registered · closes 5 Jan</span></div>
+              <span class="link">View event &amp; register <i data-i="arrow-right" class="i-16"></i></span>
+            </div>
+          </a>
+          <a class="ecard" href="event.html?id=2">
+            <div class="ph ph-grad" role="img" aria-label="Online workshop"><i data-i="monitor"></i><span class="datebox"><b>20</b><span>Dec</span></span></div>
+            <div class="body">
+              <div class="row wrap g-8"><span class="chip-soft"><i data-i="pen-line"></i>Workshop</span><span class="status st-approved">Registration open</span></div>
+              <h3 class="h3">Young Researchers Workshop: Writing for Peer Review</h3>
+              <div class="facts"><span><i data-i="calendar"></i>20 Dec 2026 · 14:00–17:00 BST</span><span><i data-i="globe"></i>Online</span></div>
+            </div>
+          </a>
+          <a class="ecard" href="event.html?id=3">
+            <div class="ph" style="background-image:url(assets/img/coast.jpg)" role="img" aria-label="Beach at Cox’s Bazar"><span class="datebox"><b>8</b><span>Dec</span></span></div>
+            <div class="body">
+              <div class="row wrap g-8"><span class="chip-soft"><i data-i="mountain"></i>Seminar</span><span class="status st-peer">Today</span></div>
+              <h3 class="h3">Seminar on Sustainable Tourism Research</h3>
+              <div class="facts"><span><i data-i="calendar"></i>8 Dec 2026 · 10:00–16:00</span><span><i data-i="map-pin"></i>Cox’s Bazar</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="ev-group">
+        <h2 class="h3">Past events</h2>
+        <div class="egrid">
+          <a class="ecard past" href="event.html?id=4">
+            <div class="ph" style="background-image:url(assets/img/trophy.jpg)" role="img" aria-label="Award trophy"><span class="datebox"><b>28</b><span>Nov</span></span></div>
+            <div class="body">
+              <div class="row wrap g-8"><span class="chip-soft amber"><i data-i="award"></i>Award ceremony</span><span class="status" style="background:var(--subtle);color:var(--muted)">Ended</span></div>
+              <h3 class="h3">Annual Award Ceremony 2026</h3>
+              <div class="facts"><span><i data-i="calendar"></i>28 Nov 2026</span><span><i data-i="map-pin"></i>Dhaka</span></div>
+            </div>
+          </a>
+          <a class="ecard past" href="event.html?id=5">
+            <div class="ph" style="background-image:url(assets/img/resort.jpg)" role="img" aria-label="Venue in Sylhet"><span class="datebox"><b>12</b><span>Oct</span></span></div>
+            <div class="body">
+              <div class="row wrap g-8"><span class="chip-soft"><i data-i="heart-handshake"></i>Forum</span><span class="status" style="background:var(--subtle);color:var(--muted)">Ended</span></div>
+              <h3 class="h3">CSR &amp; Social Awareness Forum</h3>
+              <div class="facts"><span><i data-i="calendar"></i>12 Oct 2026</span><span><i data-i="map-pin"></i>Sylhet</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="list-foot">
+        <span class="b-s c-muted">Showing 5 of 13 events</span>
+        <nav class="pager" aria-label="Event pages"><button type="button" aria-label="Previous page">‹</button><button type="button" class="on" aria-current="page">1</button><button type="button">2</button><button type="button">3</button><button type="button" aria-label="Next page">›</button></nav>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    // keep ?tab= in the address bar so a tab can be shared or bookmarked
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tab-to]');
+      if (!t) return;
+      var u = new URL(location.href);
+      u.searchParams.set('tab', t.getAttribute('data-tab-to')); u.hash = '';
+      history.replaceState(null, '', u);
+    });
+    // news.html#nominate (with or without ?tab=awards) opens the Awards pane and scrolls to the form
+    document.addEventListener('DOMContentLoaded', function () {
+      if (location.hash !== '#nominate') return;
+      var pane = document.querySelector('[data-pane="awards"]');
+      if (pane && pane.hidden) { var b = document.querySelector('[data-tab-to="awards"]'); if (b) b.click(); history.replaceState(null, '', '?tab=awards#nominate'); }
+      setTimeout(function () { var n = document.getElementById('nominate'); if (n) n.scrollIntoView({ block: 'start' }); }, 60);
+    });
+  })();
+</script>
+</body>
+</html>

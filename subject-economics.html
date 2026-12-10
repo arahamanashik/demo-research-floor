@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economics — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .subject-hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--azure-50), var(--bg)); padding: 40px 0 56px; }
+  .subject-hero .blob { width: 700px; height: 500px; right: -100px; top: -200px; background: rgba(61, 214, 198, .18); filter: blur(160px); }
+  .crumbs { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .hero-row { display: grid; grid-template-columns: 1fr 480px; gap: 48px; align-items: end; margin-top: 32px; position: relative; }
+  .action-card { display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: var(--r-xl); transition: transform .2s, box-shadow .2s; }
+  .action-card:hover { transform: translateY(-2px); }
+  .action-card.light { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-card); }
+  .action-card.dark { background: var(--ink); box-shadow: var(--sh-elev); }
+  .action-card .go { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .tabs-wrap { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .tabs-wrap .tabs-line { border-bottom: 0; overflow-x: auto; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; padding: 48px 0 96px; }
+  .person { display: flex; align-items: center; gap: 12px; }
+  .guide { display: flex; gap: 10px; align-items: flex-start; }
+  .guide .tick { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-50); color: var(--teal-600); flex: none; }
+  @media (max-width: 1100px) { .hero-row, .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .subject-hero { padding: 24px 0 32px; } .layout { padding: 24px 0 56px; } .pub-foot { flex-direction: column; align-items: flex-start; } .meta-row { gap: 12px 20px !important; } }
+  .tabs-line a { display: inline-flex; align-items: center; }
+</style>
+</head>
+<body>
+<div data-include="nav" data-theme="light" data-active="Publications"></div>
+
+<section class="subject-hero">
+  <span class="blob" aria-hidden="true"></span>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="publications.html">Publications</a><i data-i="chevron-right" class="i-14"></i><b>Economics</b></nav>
+    <div class="hero-row">
+      <div class="stack g-20">
+        <span class="ibox ib-72 ib-grad"><i data-i="trending-up" class="i-34"></i></span>
+        <span class="overline">Research subject</span>
+        <h1 class="d-l">Economics</h1>
+        <p class="b-l" style="max-width:620px">Economics is the branch of knowledge concerned with the production, allocation and consumption of goods and services. Explore peer-reviewed research on growth, development, policy, markets and more.</p>
+        <div class="row wrap g-24 lbl-m meta-row">
+          <span class="row g-8"><i data-i="file-text" class="i-16 c-azure"></i>248 publications</span>
+          <span class="row g-8"><i data-i="users" class="i-16 c-azure"></i>36 contributors</span>
+          <span class="row g-8"><i data-i="star" class="i-16 c-azure"></i>12 featured</span>
+          <span class="row g-8"><i data-i="clock" class="i-16 c-azure"></i>Updated 2 days ago</span>
+        </div>
+      </div>
+      <div class="stack g-16">
+        <a class="action-card light" href="publications.html?subject=Economics" data-subj-link>
+          <span class="ibox ib-52 ib-azure" style="border-radius:16px"><i data-i="book-open" class="i-24"></i></span>
+          <span class="stack g-6 grow"><span class="h3">View All Publications</span><span class="b-s c-muted">Browse all approved and published Economics research papers.</span></span>
+          <span class="go" style="background:var(--subtle);color:var(--heading)"><i data-i="arrow-up-right"></i></span>
+        </a>
+        <a class="action-card dark on-dark" href="submit.html" data-modal-open="login-modal">
+          <span class="ibox ib-52 ib-glass" style="border-radius:16px"><i data-i="file-plus" class="i-24"></i></span>
+          <span class="stack g-6 grow"><span class="h3">Apply for Publication</span><span class="b-s">Submit a new research paper for editorial assessment and peer review.</span></span>
+          <span class="go" style="background:var(--azure);color:#fff"><i data-i="arrow-up-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tabs-wrap"><div class="container"><div class="tabs-line" data-seg>
+  <button class="on">Latest Publications</button><button>Featured Publications</button><button>All Publications</button><button>Research Contributors</button><a href="help.html#guidelines">Research Guidelines</a>
+</div></div></div>
+
+<div class="container layout">
+  <main class="stack g-20">
+    <div class="row between wrap g-12">
+      <div class="tags" data-seg><span class="tag tag-selected">All</span><span class="tag">2026</span><span class="tag">Open access</span><span class="tag">Most cited</span></div>
+      <span class="row g-6 lbl-m">Sort: Newest <i data-i="chevron-down" class="i-16 c-muted"></i></span>
+    </div>
+
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">24 Nov 2026</span></div>
+      <h2 class="h3"><a href="paper.html">Economic Growth and Innovation: Evidence from Emerging Economies</a></h2>
+      <span class="b-s">Dr. Sarah Kim, Tomás Herrera</span>
+      <p class="b-s c-muted">This study examines how public R&amp;D investment and digital infrastructure jointly shape productivity growth across 42 emerging economies between 2005 and 2024, using a panel data approach…</p>
+      <div class="tags"><span class="tag">Innovation</span><span class="tag">R&amp;D policy</span><span class="tag">Panel data</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0158</span></div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">09 Nov 2026</span></div>
+      <h2 class="h3"><a href="paper.html">Remittances, Household Resilience and Rural Consumption Patterns</a></h2>
+      <span class="b-s">Farhana Akter, Dr. Liam O’Connor</span>
+      <p class="b-s c-muted">Using a three-wave household survey, we estimate how remittance inflows buffer consumption shocks in rural districts and identify the channels through which they support resilience…</p>
+      <div class="tags"><span class="tag">Remittances</span><span class="tag">Household survey</span><span class="tag">Rural development</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0131</span></div>
+    </article>
+    <article class="pub-card">
+      <div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">27 Oct 2026</span></div>
+      <h2 class="h3"><a href="paper.html">Informal Labour Markets and the Gig Economy: A Comparative Study</a></h2>
+      <span class="b-s">Dr. Amina Yusuf, Daniel Novak</span>
+      <p class="b-s c-muted">We compare platform-based and traditional informal work across five cities, examining earnings volatility, social protection coverage and transitions into formal employment…</p>
+      <div class="tags"><span class="tag">Gig economy</span><span class="tag">Labour markets</span><span class="tag">Social protection</span></div>
+      <div class="pub-foot"><div class="row g-8"><a class="btn btn-sm btn-secondary" href="paper.html">PDF <i data-i="download"></i></a><a class="btn btn-sm btn-ghost" href="paper.html">Cite <i data-i="quote"></i></a></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0117</span></div>
+    </article>
+    <a class="btn btn-secondary" href="publications.html?subject=Economics" data-subj-link style="align-self:flex-start">Load more publications</a>
+  </main>
+
+  <aside class="stack g-20">
+    <div class="card card-dark p-24 stack g-16 on-dark">
+      <h3 class="h3">Ready to publish in Economics?</h3>
+      <p class="b-s">You’ll be asked to log in or create an account first. Logged-in researchers go straight to the submission form.</p>
+      <a class="btn btn-primary btn-block" href="submit.html" data-modal-open="login-modal">Apply for Publication <i data-i="arrow-right"></i></a>
+      <span class="row g-8 b-xs"><i data-i="lock" class="i-14 c-teal"></i>Free to submit · no publication fee</span>
+    </div>
+    <div class="card p-24 stack g-16">
+      <div class="row between"><h3 class="h4">Research contributors</h3><a class="lbl-s c-azure" href="publications.html?subject=Economics" data-subj-link>View all</a></div>
+      <div class="person"><span class="avatar">SK</span><div class="stack"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted">Research Fellow · 8 papers</span></div></div>
+      <div class="person"><span class="avatar">TH</span><div class="stack"><span class="lbl-m c-heading">Tomás Herrera</span><span class="b-xs c-muted">Associate Research Fellow · 5 papers</span></div></div>
+      <div class="person"><span class="avatar">FA</span><div class="stack"><span class="lbl-m c-heading">Farhana Akter</span><span class="b-xs c-muted">Researcher · 3 papers</span></div></div>
+      <div class="person"><span class="avatar">AY</span><div class="stack"><span class="lbl-m c-heading">Dr. Amina Yusuf</span><span class="b-xs c-muted">Senior Research Consultant · 6 papers</span></div></div>
+    </div>
+    <div class="card p-24 stack g-16">
+      <h3 class="h4">Research guidelines</h3>
+      <div class="guide"><span class="tick"><i data-i="check" class="i-12"></i></span><span class="b-s">Original, unpublished work only</span></div>
+      <div class="guide"><span class="tick"><i data-i="check" class="i-12"></i></span><span class="b-s">Abstract of 150–300 words with 4–6 keywords</span></div>
+      <div class="guide"><span class="tick"><i data-i="check" class="i-12"></i></span><span class="b-s">Full paper as PDF (max 1 MB)</span></div>
+      <div class="guide"><span class="tick"><i data-i="check" class="i-12"></i></span><span class="b-s">Declare conflicts of interest</span></div>
+      <div class="guide"><span class="tick"><i data-i="check" class="i-12"></i></span><span class="b-s">Agree to the copyright &amp; originality policy</span></div>
+      <a class="btn btn-sm btn-secondary" href="assets/docs/research-guidelines.pdf" download style="align-self:flex-start">Download guidelines (PDF) <i data-i="download"></i></a>
+      <a class="lbl-s c-azure" href="help.html#guidelines">Read the full guidelines online</a>
+    </div>
+  </aside>
+</div>
+
+<div data-include="footer"></div>
+
+<div class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="lm-title">
+  <div class="dialog">
+    <div class="row between items-start"><span class="ibox ib-48 ib-azure"><i data-i="lock" class="i-24"></i></span><button class="icon-btn" style="width:32px;height:32px" data-modal-close aria-label="Close"><i data-i="x" class="i-16"></i></button></div>
+    <h2 class="h2" id="lm-title">Log in to apply for publication</h2>
+    <p class="b-m c-muted">Submitting to Economics requires a Research Floor account. Log in to continue to the submission form, or create a free account in two minutes.</p>
+    <a class="btn btn-lg btn-primary btn-block" href="auth.html?tab=login&amp;next=submit.html">Log in &amp; continue <i data-i="arrow-right"></i></a>
+    <a class="btn btn-lg btn-secondary btn-block" href="auth.html?next=submit.html">Create an account</a>
+    <span class="row g-8 b-xs c-muted"><i data-i="shield-check" class="i-14 c-teal-600"></i>Logged-in researchers skip this step automatically</span>
+  </div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // one subject template for all 16 subjects: subject-economics.html?subject=Physics
+  (function () {
+    var q = new URLSearchParams(location.search).get('subject'), S = window.RF_SUBJECTS || [];
+    var m = S.filter(function (s) { return s[0] === q; })[0];
+    if (!m || m[0] === 'Economics') return;
+    var name = m[0], T = {"Business Studies": [["Family Firms and Succession Planning in South Asian SMEs", "Interviews with 64 owner-managers show how informal succession norms shape investment horizons and the survival of second-generation firms\u2026", ["SMEs", "Succession", "Family business"]], ["Supply-chain Resilience after Port Disruptions", "Using shipment-level data, we trace how exporters re-route orders after port closures and which buyer relationships survive the shock\u2026", ["Supply chains", "Logistics", "Resilience"]], ["Women-led Start-ups and Access to Seed Funding", "A matched sample of 410 start-ups compares funding outcomes by founder gender and the role of accelerator networks in closing gaps\u2026", ["Entrepreneurship", "Gender", "Venture funding"]]], "ICT": [["Federated Learning for Privacy-preserving Health Records", "We train diagnostic models across five hospitals without moving patient data and compare accuracy with a centralised baseline\u2026", ["Federated learning", "Privacy", "Health data"]], ["Low-bandwidth Learning Platforms for Rural Schools", "Field trials in 38 schools test offline-first content delivery and measure learning gains where connectivity is intermittent\u2026", ["EdTech", "Offline-first", "Rural access"]], ["Detecting Phishing in Bangla-language SMS", "A labelled corpus of 52,000 messages supports a lightweight classifier that runs on entry-level phones\u2026", ["Security", "NLP", "Mobile"]]], "Agriculture": [["Climate-resilient Agriculture in South Asian Deltas", "Plot-level trials across three delta regions compare saline-tolerant rice varieties and adjusted sowing calendars under rising salinity\u2026", ["Climate adaptation", "Rice", "Salinity"]], ["Soil Salinity Mapping with Low-cost Sensors in Coastal Farms", "A network of 120 sensors validated against laboratory samples produces weekly salinity maps farmers can read on a phone\u2026", ["Soil science", "Sensors", "Coastal farming"]], ["Smallholder Credit and Fertiliser Use", "Panel data from 1,800 households estimate how seasonal credit changes fertiliser timing and yields\u2026", ["Smallholders", "Credit", "Yields"]]], "Textile": [["Water Reuse in Denim Finishing Plants", "We audit eleven finishing lines and model the cost of closed-loop water reuse at different production volumes\u2026", ["Sustainability", "Water", "Denim"]], ["Worker Safety Training and Accident Rates in Garment Factories", "A staggered roll-out of safety training across 46 factories allows a difference-in-differences estimate of accident reduction\u2026", ["Safety", "Garments", "Labour"]], ["Natural Dyes from Agricultural Waste", "Extraction trials compare colour fastness of dyes from onion skins, jackfruit and mango bark on cotton and silk\u2026", ["Natural dyes", "Circularity", "Materials"]]], "Marketing Studies": [["Global Market Research: Consumer Trust in Cross-border E-commerce", "Survey experiments in four markets test how return policies, ratings and local payment options shape trust in foreign sellers\u2026", ["E-commerce", "Trust", "Cross-border"]], ["Influencer Disclosure and Purchase Intention", "A randomised online study measures how clear sponsorship labels change trust and purchase intention among young consumers\u2026", ["Influencers", "Disclosure", "Consumer behaviour"]], ["Rural Retail and the Rise of Mobile Ordering", "Shopkeeper interviews and order data show how wholesale apps are changing stock decisions in rural markets\u2026", ["Retail", "Mobile commerce", "Rural markets"]]], "Statistics": [["Small-area Estimation of Poverty with Satellite Data", "We combine census microdata with night-light and land-cover imagery to estimate poverty for 4,500 unions\u2026", ["Small-area estimation", "Remote sensing", "Poverty"]], ["Handling Missing Data in Longitudinal Health Surveys", "A simulation study compares multiple imputation strategies when dropout is related to health status\u2026", ["Missing data", "Imputation", "Surveys"]], ["Bayesian Forecasting of Monsoon Rainfall Extremes", "Hierarchical models pool station records to produce district-level forecasts of extreme rainfall\u2026", ["Bayesian methods", "Forecasting", "Climate"]]], "Mathematics": [["Graph Colouring Bounds for Sparse Networks", "We prove improved upper bounds for the chromatic number of graphs with bounded maximum average degree\u2026", ["Graph theory", "Combinatorics", "Networks"]], ["Numerical Schemes for Shallow-water Flood Models", "A well-balanced finite-volume scheme preserves steady states and reduces artificial diffusion in flood simulations\u2026", ["Numerical analysis", "PDEs", "Floods"]], ["Optimal Routing for Last-mile Delivery", "We formulate a stochastic vehicle-routing problem with time windows and solve it with a column-generation heuristic\u2026", ["Optimisation", "Operations research", "Logistics"]]], "Physics": [["Low-cost Perovskite Solar Cells under Humid Conditions", "Encapsulation trials measure efficiency loss over 1,000 hours at tropical humidity levels\u2026", ["Photovoltaics", "Perovskites", "Materials"]], ["Acoustic Monitoring of River-bank Erosion", "Hydrophone arrays detect sediment movement and give early warning of bank collapse along a braided river\u2026", ["Acoustics", "Geophysics", "Erosion"]], ["Thermal Comfort in Naturally Ventilated Classrooms", "Measurements in 30 classrooms inform a simple model that predicts indoor temperature from building form\u2026", ["Building physics", "Ventilation", "Comfort"]]], "Chemistry": [["Arsenic Removal with Iron-coated Sand Filters", "Column experiments optimise coating and flow rate for household filters treating groundwater\u2026", ["Water treatment", "Arsenic", "Adsorption"]], ["Green Synthesis of Silver Nanoparticles from Plant Extracts", "We compare particle size and antibacterial activity across five plant extracts used as reducing agents\u2026", ["Nanomaterials", "Green chemistry", "Antibacterial"]], ["Microplastics in Urban Lake Sediments", "Spectroscopic analysis of sediment cores quantifies microplastic types and their likely sources\u2026", ["Microplastics", "Environment", "Spectroscopy"]]], "FMCG": [["Shelf Placement and Sales of Fortified Foods", "Store-level experiments in 120 outlets test how eye-level placement changes sales of fortified products\u2026", ["Retail", "Nutrition", "Merchandising"]], ["Sachet Packaging and Plastic Waste", "We estimate the waste footprint of sachet sales and evaluate refill-station pilots in two cities\u2026", ["Packaging", "Sustainability", "Consumer goods"]], ["Distributor Networks in Hard-to-reach Markets", "Route data from a national distributor show how van-sales coverage affects stock-outs in remote areas\u2026", ["Distribution", "Supply chain", "Rural markets"]]], "Tourism": [["Community-based Tourism and Livelihoods in the Sundarbans", "Household surveys in eight villages compare income and conservation attitudes between participating and non-participating families\u2026", ["Community tourism", "Livelihoods", "Conservation"]], ["Visitor Pressure at Heritage Sites", "Ticketing and footfall data model crowding at three heritage sites and test timed-entry scenarios\u2026", ["Heritage", "Visitor management", "Sustainability"]], ["Online Reviews and Hotel Pricing in Coastal Resorts", "Scraped review and price data show how rating changes feed into room prices across seasons\u2026", ["Hospitality", "Pricing", "Online reviews"]]], "Medical Science": [["Community Health Workers and Maternal Outcomes in Rural Districts", "A cluster-randomised evaluation measures antenatal visits and facility births where trained community health workers were deployed\u2026", ["Maternal health", "Community health", "Trials"]], ["Machine Learning for Early Sepsis Detection in Low-resource ICUs", "A model trained on routinely collected vital signs flags sepsis risk hours earlier than standard scores\u2026", ["Sepsis", "Machine learning", "Critical care"]], ["Dengue Seasonality and Hospital Capacity", "Admission records from 14 hospitals link rainfall patterns to dengue peaks and bed shortages\u2026", ["Dengue", "Epidemiology", "Health systems"]]], "Social Awareness": [["Road Safety Campaigns and Helmet Use", "Roadside observations before and after a school campaign measure changes in helmet use among young riders\u2026", ["Road safety", "Campaigns", "Behaviour change"]], ["Digital Literacy Clubs for Older Adults", "A mixed-methods study follows 22 clubs and the confidence of older members in spotting online scams\u2026", ["Digital literacy", "Ageing", "Community"]], ["Menstrual Health Education in Secondary Schools", "School-level data show attendance changes after a combined education and supplies programme\u2026", ["Health education", "Gender", "Schools"]]], "Banking and Finance": [["Digital Transformation in Banking: Adoption, Trust and Financial Inclusion", "Survey and interview data from three markets examine how mobile-first banking and digital identity shape account use by first-time holders\u2026", ["Digital banking", "Financial inclusion", "Trust"]], ["Green Bonds and Bank Lending: Evidence from Policy Shocks", "We exploit staggered green-finance regulations to identify how sustainable bond issuance affects banks\u2019 lending composition\u2026", ["Green finance", "Bank lending", "Regulation"]], ["Microfinance Repayment after Climate Shocks", "Loan-level data show how repayment flexibility after floods affects default and client retention\u2026", ["Microfinance", "Climate risk", "Credit"]]], "Psychology": [["Digital Wellbeing Interventions for University Students", "A randomised trial tests a four-week app-based programme on sleep, screen time and reported stress\u2026", ["Wellbeing", "Students", "Interventions"]], ["Exam Anxiety and Peer Support Groups", "Pre- and post-exam surveys measure anxiety among students joining weekly peer support sessions\u2026", ["Anxiety", "Education", "Peer support"]], ["Resilience after Flood Displacement", "Interviews with displaced families map coping strategies and the role of community ties in recovery\u2026", ["Resilience", "Displacement", "Mental health"]]]}[name] || [];
+    document.title = name + ' — Research Floor';
+    document.querySelector('.crumbs b').textContent = name;
+    document.querySelector('.subject-hero h1').textContent = name;
+    document.querySelector('.subject-hero h1').nextElementSibling.textContent = 'Peer-reviewed research in ' + name + ' from the Research Floor network: latest and featured papers, contributors and submission guidelines.';
+    var ico = document.querySelector('.subject-hero .ibox i[data-i]'); if (ico) ico.setAttribute('data-i', m[1]);
+    document.querySelector('.meta-row span').lastChild.textContent = m[2] + ' publications';
+    document.querySelectorAll('.pub-meta .overline').forEach(function (o) { o.textContent = name; });
+    document.querySelectorAll('.pub-card').forEach(function (c, i) {
+      if (!T[i]) return;
+      c.querySelector('h2 a').textContent = T[i][0]; c.querySelector('p.b-s').textContent = T[i][1];
+      c.querySelector('.tags').innerHTML = T[i][2].map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
+    });
+    document.querySelectorAll('[data-subj-link]').forEach(function (a) { a.href = 'publications.html?subject=' + encodeURIComponent(name); });
+    document.querySelector('.action-card.light .b-s').textContent = 'Browse all approved and published ' + name + ' research papers.';
+    document.querySelector('aside .h3').textContent = 'Ready to publish in ' + name + '?';
+    var lm = document.querySelector('#login-modal p'); if (lm) lm.textContent = 'Submitting to ' + name + ' requires a Research Floor account. Log in to continue to the submission form, or create a free account in two minutes.';
+  })();
+</script>
+</body>
+</html>

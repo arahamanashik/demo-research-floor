@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website CMS — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .tabbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .sec-row { padding: 12px 20px; gap: 12px; cursor: pointer; }
+  .sec-row .name { font: 500 14px/20px var(--sans); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .src { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .src b { font-weight: 600; color: var(--teal-600); }
+  .src b.man { color: var(--violet); }
+  .order { width: 20px; font: 600 12px/16px var(--sans); color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; flex: none; }
+  .head-preview { padding: 22px 24px; border-radius: var(--r-md); background: radial-gradient(120% 140% at 85% 0%, rgba(28, 142, 201, .45), transparent 60%), var(--ink); display: flex; flex-direction: column; gap: 6px; }
+  .head-preview .h { font: 400 44px/48px var(--serif); color: #fff; letter-spacing: -0.01em; }
+  .head-preview .h em { font-style: italic; background: var(--grad-aurora); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .head-preview .t { font: 400 italic 18px/24px var(--serif); color: var(--on-dark-muted); }
+  .cta-grid { display: grid; grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1fr) 150px 40px; gap: 10px 12px; align-items: center; }
+  .cta-grid .th { font: 600 11px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .stat-grid { display: grid; grid-template-columns: 16px 130px minmax(0, 1fr) 150px; gap: 10px 12px; align-items: center; }
+  .stat-grid .th { font: 600 11px/16px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .shot { aspect-ratio: 16 / 10; background: url(assets/img/thumbs/home.jpg) center top / cover no-repeat; }
+  .shot.mob { aspect-ratio: 16 / 10; background: var(--bg); display: grid; place-items: center; }
+  .menu-row { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--border); }
+  .menu-row:first-child { border-top: 0; }
+  .menu-row .lbl { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .menu-row .url { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .foot-col { border: 1px solid var(--border); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+  .foot-col .lnk { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font: 500 13px/18px var(--sans); color: var(--heading); }
+  .foot-col .lnk .u { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+  .soc { display: grid; grid-template-columns: 36px minmax(0, 1fr) 40px; gap: 12px; align-items: center; }
+  [data-pane="media"] .filterbar .search { flex-basis: 160px; }
+  .foot-col .lnk span.t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .mcard { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 12px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+  .mcard.sel { border: 1.5px solid var(--azure); box-shadow: var(--sh-card); }
+  .mcard .media-tile { aspect-ratio: 4 / 3; }
+  .mcard .fn { font: 500 13px/18px var(--sans); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+  .mcard .meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 4px; font-size: 12px; line-height: 16px; color: var(--muted); }
+  .alt-ok, .alt-miss { display: inline-flex; align-items: center; gap: 4px; font: 500 11px/16px var(--sans); white-space: nowrap; }
+  .alt-ok { color: var(--success); } .alt-miss { color: var(--warning); }
+  .alt-ok .i, .alt-miss .i { width: 13px; height: 13px; }
+  .mcard .media-add { aspect-ratio: 4 / 3; }
+  .used { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 1320px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .cta-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cta-grid .th, .cta-grid .drag { display: none; }
+    .cta-grid .lnk-in { grid-column: 1 / -1; }
+    .stat-grid { grid-template-columns: 90px minmax(0, 1fr); }
+    .stat-grid .th, .stat-grid .drag, .stat-grid .srcsel { display: none; }
+    .foot-cols { grid-template-columns: 1fr; }
+    .head-preview .h { font-size: 34px; line-height: 38px; }
+    .sec-row { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="cms"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search pages, sections, menu links, media…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Website content</span><i data-i="chevron-right"></i><span>Website CMS</span></nav>
+          <h1 class="d-s">Website <em>CMS</em></h1>
+          <p class="b-m c-muted">Edit homepage sections, static pages, navigation and media — no developer needed.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary"><i data-i="history"></i>Version history</button>
+          <a class="btn btn-sm btn-secondary" href="index.html" target="_blank" rel="noopener"><i data-i="eye"></i>Preview site</a>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="seg" role="tablist" aria-label="CMS areas">
+          <button data-tab-to="homepage" class="on" role="tab">Homepage sections</button>
+          <button data-tab-to="pages" role="tab">Pages</button>
+          <button data-tab-to="navigation" role="tab">Navigation &amp; footer</button>
+          <button data-tab-to="media" role="tab">Media library</button>
+        </div>
+        <span class="row g-8 b-xs c-muted"><i data-i="circle-check" class="i-14 c-success"></i>Homepage last published 3 Dec 2026 by Nadia Islam</span>
+      </div>
+
+      <!-- ================= HOMEPAGE ================= -->
+      <section data-pane="homepage" class="split left" style="--aside:380px">
+        <div class="stack g-24 sticky">
+          <div class="panel clip">
+            <div class="panel-head"><div class="stack"><h2 class="h5">Homepage sections</h2><span class="sub">Drag to reorder · toggle to show or hide</span></div><button class="btn btn-sm btn-ghost"><i data-i="plus"></i>Add</button></div>
+            <div>
+              <div class="list-row sec-row off"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">0</span><div class="stack grow"><span class="name">Announcement bar</span><span class="src"><b class="man">Manual</b>· hidden</span></div><label class="switch sm"><input type="checkbox" aria-label="Show announcement bar"><span></span></label></div>
+              <div class="list-row sec-row sel"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">1</span><div class="stack grow"><span class="name">Hero &amp; stats strip</span><span class="src"><b class="man">Manual</b>· editing now</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show hero"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">2</span><div class="stack grow"><span class="name">Research subjects</span><span class="src"><b>Auto</b>· 16 subjects from Subjects</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show research subjects"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">3</span><div class="stack grow"><span class="name">Latest publications</span><span class="src"><b>Auto</b>· latest 4 published papers</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show latest publications"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">4</span><div class="stack grow"><span class="name">Who we are · Mission &amp; Vision</span><span class="src"><b class="man">Manual</b>· incl. What we do</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show who we are"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">5</span><div class="stack grow"><span class="name">Global Research Council</span><span class="src"><b>Auto</b>· from Positions &amp; Council</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show council"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">6</span><div class="stack grow"><span class="name">How a paper gets published</span><span class="src"><b>Auto</b>· 8-stage review workflow</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show workflow"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">7</span><div class="stack grow"><span class="name">Institutes &amp; organizations</span><span class="src"><b>Auto</b>· approved directory listings</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show network"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">8</span><div class="stack grow"><span class="name">News, awards &amp; events</span><span class="src"><b>Auto</b>· featured items, newest first</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show news"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">9</span><div class="stack grow"><span class="name">Enlightening the Tourism</span><span class="src"><b>Auto</b>· featured tourist places</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show tourism"><span></span></label></div>
+              <div class="list-row sec-row"><i data-i="grip-vertical" class="i-16 drag"></i><span class="order">10</span><div class="stack grow"><span class="name">Donate band</span><span class="src"><b class="man">Manual</b>· linked to active campaign</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show donate band"><span></span></label></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2 class="h5">Live preview</h2><div class="seg sm" data-seg><button class="on" aria-label="Desktop preview"><i data-i="monitor" class="i-14"></i></button><button aria-label="Mobile preview"><i data-i="smartphone" class="i-14"></i></button></div></div>
+            <div class="panel-body">
+              <div class="preview-frame"><div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">researchfloor.com</span></div><div class="shot" role="img" aria-label="Preview of the homepage hero"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="row g-12"><span class="ibox ib-40 ib-azure"><i data-i="panel-top" class="i-18"></i></span><div class="stack"><div class="row g-8"><h2 class="h4">Hero &amp; stats strip</h2><span class="status st-live">Live</span></div><span class="sub">Last edited by Nadia Islam · 3 days ago</span></div></div>
+            <div class="row-actions"><button aria-label="Section history"><i data-i="history" class="i-18"></i></button><button aria-label="Duplicate"><i data-i="copy" class="i-18"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-18"></i></button></div>
+          </div>
+          <div>
+            <div class="form-section">
+              <div class="title"><span class="h5">Headline</span><span>The first thing visitors read. One word can be set in the italic accent style.</span></div>
+              <div class="head-preview" aria-hidden="true"><span class="lbl-s c-teal">GLOBAL RESEARCH &amp; KNOWLEDGE-SHARING PLATFORM</span><span class="h">Research <em>Floor</em></span><span class="t">Research for bringing innovation.</span></div>
+              <div class="form-grid">
+                <div class="field span-2"><label for="h-eyebrow">Eyebrow</label><div class="control sm"><i data-i="sparkles" class="i-16"></i><input id="h-eyebrow" value="Global research & knowledge-sharing platform"></div></div>
+                <div class="field"><label for="h-title">Headline</label><div class="control sm"><input id="h-title" value="Research Floor"></div><span class="hint"><span>Shown in Instrument Serif</span><span>14 / 40</span></span></div>
+                <div class="field"><label for="h-accent">Accent word (italic)</label><div class="control sm"><i data-i="italic" class="i-16"></i><select id="h-accent"><option>Floor</option><option>Research</option><option>None</option></select><i data-i="chevron-down" class="i-16"></i></div><span class="hint"><span>Gradient italic, as in the preview</span></span></div>
+                <div class="field span-2"><label for="h-tag">Tagline</label><div class="control sm"><input id="h-tag" value="Research for bringing innovation."></div></div>
+                <div class="field span-2"><label for="h-support">Supporting text</label><div class="control sm textarea"><textarea id="h-support" rows="2" style="min-height:64px">A global platform for researchers, academicians, professionals and innovators to share knowledge, publish research and create a better future.</textarea></div><span class="hint"><span>Keep it to one or two lines on desktop</span><span>148 / 180</span></span></div>
+                <div class="field span-2"><label for="h-search">Search placeholder</label><div class="control sm"><i data-i="search" class="i-16"></i><input id="h-search" value="Search papers, authors, keywords or DOI"></div></div>
+                <div class="field span-2"><label for="h-scope">Search scope</label><div class="control sm"><select id="h-scope"><option>All subjects (with subject filter)</option><option>Publications only</option><option>Whole site</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="row between wrap g-8"><div class="stack g-2"><span class="h5">Calls to action</span><span class="c-muted" style="font-size:13px;line-height:18px">Two buttons and two text links under the search bar.</span></div><button class="btn btn-sm btn-ghost"><i data-i="plus"></i>Add link</button></div>
+              <div class="cta-grid">
+                <span></span><span class="th">Label</span><span class="th">Link</span><span class="th">Style</span><span class="th">Show</span>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="Explore Publications" aria-label="CTA 1 label"></div><div class="control sm lnk-in"><i data-i="link" class="i-16"></i><input value="/publications" aria-label="CTA 1 link"></div><div class="control sm"><select aria-label="CTA 1 style"><option>Primary button</option><option>Glass button</option><option>Link · teal</option><option>Link · amber</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch sm"><input type="checkbox" checked aria-label="Show CTA 1"><span></span></label>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="Join Research Floor" aria-label="CTA 2 label"></div><div class="control sm lnk-in"><i data-i="link" class="i-16"></i><input value="/register" aria-label="CTA 2 link"></div><div class="control sm"><select aria-label="CTA 2 style"><option>Glass button</option><option>Primary button</option><option>Link · teal</option><option>Link · amber</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch sm"><input type="checkbox" checked aria-label="Show CTA 2"><span></span></label>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="Become a Researcher" aria-label="CTA 3 label"></div><div class="control sm lnk-in"><i data-i="link" class="i-16"></i><input value="/join/researcher" aria-label="CTA 3 link"></div><div class="control sm"><select aria-label="CTA 3 style"><option>Link · teal</option><option>Primary button</option><option>Glass button</option><option>Link · amber</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch sm"><input type="checkbox" checked aria-label="Show CTA 3"><span></span></label>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="Donate Now" aria-label="CTA 4 label"></div><div class="control sm lnk-in"><i data-i="link" class="i-16"></i><input value="/#donate" aria-label="CTA 4 link"></div><div class="control sm"><select aria-label="CTA 4 style"><option>Link · amber</option><option>Primary button</option><option>Glass button</option><option>Link · teal</option></select><i data-i="chevron-down" class="i-16"></i></div><label class="switch sm"><input type="checkbox" checked aria-label="Show CTA 4"><span></span></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Stats strip</span><span>Four figures under the hero. Switch a row to live data once the platform reports it.</span></div>
+              <div class="stat-grid">
+                <span></span><span class="th">Value</span><span class="th">Label</span><span class="th srcsel">Source</span>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="2,400+" aria-label="Stat 1 value"></div><div class="control sm"><input value="Peer-reviewed publications" aria-label="Stat 1 label"></div><div class="control sm srcsel"><select aria-label="Stat 1 source"><option>Manual</option><option>Live · published papers</option></select><i data-i="chevron-down" class="i-16"></i></div>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="16" aria-label="Stat 2 value"></div><div class="control sm"><input value="Research subjects" aria-label="Stat 2 label"></div><div class="control sm srcsel"><select aria-label="Stat 2 source"><option>Live · subjects</option><option>Manual</option></select><i data-i="chevron-down" class="i-16"></i></div>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="1,200+" aria-label="Stat 3 value"></div><div class="control sm"><input value="Researchers & reviewers" aria-label="Stat 3 label"></div><div class="control sm srcsel"><select aria-label="Stat 3 source"><option>Manual</option><option>Live · active users</option></select><i data-i="chevron-down" class="i-16"></i></div>
+                <i data-i="grip-vertical" class="i-16 drag"></i><div class="control sm"><input value="60+" aria-label="Stat 4 value"></div><div class="control sm"><input value="Countries represented" aria-label="Stat 4 label"></div><div class="control sm srcsel"><select aria-label="Stat 4 source"><option>Manual</option><option>Live · user countries</option></select><i data-i="chevron-down" class="i-16"></i></div>
+              </div>
+              <div class="setting" style="border-top:0;padding:4px 0 0"><div class="txt"><b>Show sample-data label</b><span>Adds “Concept figures — to be replaced with live platform data” under the strip.</span></div><label class="switch"><input type="checkbox" checked aria-label="Show sample-data label"><span></span></label></div>
+            </div>
+
+            <div class="form-section">
+              <div class="title"><span class="h5">Background</span><span>Motion respects visitors’ reduced-motion settings automatically.</span></div>
+              <div>
+                <div class="setting"><div class="txt"><b>Animated globe &amp; research network</b><span>Generative globe with pulsing nodes and arcs on the right of the hero.</span></div><label class="switch"><input type="checkbox" checked aria-label="Animated globe"><span></span></label></div>
+                <div class="setting"><div class="txt"><b>Floating proof cards</b><span>Peer-review status, double-blind badge and researcher count (desktop only).</span></div><label class="switch"><input type="checkbox" checked aria-label="Floating proof cards"><span></span></label></div>
+              </div>
+              <div class="field"><span class="label">Aurora glow intensity</span>
+                <div class="radio-cards" data-seg>
+                  <label class="radio-card"><b><i data-i="circle-pause" class="i-16"></i>Subtle</b><span>Quiet, best for long headlines</span></label>
+                  <label class="radio-card on"><b><i data-i="sparkles" class="i-16"></i>Balanced</b><span>Default brand look</span></label>
+                  <label class="radio-card"><b><i data-i="star" class="i-16"></i>Vivid</b><span>For campaigns and events</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PAGES ================= -->
+      <section data-pane="pages" class="panel clip" hidden>
+        <div class="panel-head"><div class="stack"><h2 class="h4">Static pages</h2><span class="sub">9 pages · linked from the main menu and footer</span></div><button class="btn btn-sm btn-primary"><i data-i="plus"></i>New page</button></div>
+        <div class="filterbar">
+          <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search pages" aria-label="Search pages"></div>
+          <div class="control sm"><select aria-label="Status"><option>All statuses</option><option>Live</option><option>Draft</option><option>Scheduled</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <div class="control sm"><select aria-label="Template"><option>All templates</option><option>Standard</option><option>FAQ</option><option>Contact form</option><option>Legal</option></select><i data-i="chevron-down" class="i-16"></i></div>
+        </div>
+        <table class="table compact">
+          <thead><tr><th>Page</th><th>Template</th><th>Status</th><th>Last edited</th><th>Edited by</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">About Us</span><span class="b-xs c-muted">/about</span></div></td><td>Standard</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">3 Dec 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">NI</span>Nadia Islam</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Mission &amp; Vision</span><span class="b-xs c-muted">/about#mission</span></div></td><td>Standard</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">3 Dec 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">NI</span>Nadia Islam</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr class="sel"><td><div class="stack"><span class="lbl-m c-heading">User Guide</span><span class="b-xs c-muted">/user-guide · 2 unpublished changes</span></div></td><td>Standard</td><td><span class="status st-draft">Draft</span></td><td class="c-muted nowrap">Today, 09:40</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">TH</span>Tanvir Hasan</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">FAQ</span><span class="b-xs c-muted">/faq · 24 questions</span></div></td><td>FAQ</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">28 Nov 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">NI</span>Nadia Islam</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Contact Us</span><span class="b-xs c-muted">/contact · sends to info@researchfloor.com</span></div></td><td>Contact form</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">12 Nov 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">RA</span>Rafiq Ahmed</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Editors</span><span class="b-xs c-muted">/editors · list built from Positions &amp; Council</span></div></td><td>Standard</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">5 Dec 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">TH</span>Tanvir Hasan</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Publication Policy</span><span class="b-xs c-muted">/publication-policy · v3 goes live 1 Jan 2027</span></div></td><td>Legal</td><td><span class="status st-scheduled">Scheduled</span></td><td class="c-muted nowrap">4 Dec 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">RA</span>Rafiq Ahmed</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Terms of Use</span><span class="b-xs c-muted">/terms</span></div></td><td>Legal</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">2 Sep 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">TH</span>Tanvir Hasan</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+            <tr><td><div class="stack"><span class="lbl-m c-heading">Privacy Policy</span><span class="b-xs c-muted">/privacy · data privacy &amp; consent</span></div></td><td>Legal</td><td><span class="status st-live">Live</span></td><td class="c-muted nowrap">2 Sep 2026</td><td class="nowrap"><span class="row g-8"><span class="avatar av-s">TH</span>Tanvir Hasan</span></td><td><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button><button aria-label="View"><i data-i="external-link" class="i-16"></i></button><button aria-label="More"><i data-i="ellipsis" class="i-16"></i></button></div></td></tr>
+          </tbody>
+        </table>
+        <div class="panel-foot"><span class="b-xs c-muted">Legal pages keep every published version for the audit trail.</span><div class="pager"><a class="on" href="?page=1">1</a></div></div>
+      </section>
+
+      <!-- ================= NAVIGATION & FOOTER ================= -->
+      <section data-pane="navigation" class="split" style="--aside:380px" hidden>
+        <div class="panel">
+          <div class="panel-head"><div class="stack"><h2 class="h4">Footer</h2><span class="sub">Four link columns, contact and copyright</span></div><button class="btn btn-sm btn-ghost"><i data-i="plus"></i>Add column</button></div>
+          <div class="panel-body stack g-20">
+            <div class="foot-cols">
+              <div class="foot-col"><div class="row between"><div class="control sm grow"><input value="Research Floor" aria-label="Column 1 title"></div><button class="btn btn-sm btn-ghost" aria-label="Add link to column 1"><i data-i="plus"></i></button></div>
+                <span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Home<span class="u">/</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>About Us<span class="u">/about</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Global Research Council<span class="u">/#council</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Publications<span class="u">/publications</span></span></div>
+              <div class="foot-col"><div class="row between"><div class="control sm grow"><input value="Research Resources" aria-label="Column 2 title"></div><button class="btn btn-sm btn-ghost" aria-label="Add link to column 2"><i data-i="plus"></i></button></div>
+                <span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>User Guide<span class="u">/user-guide</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>FAQ<span class="u">/faq</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Research Guidelines<span class="u">/guidelines</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Publication Policy<span class="u">/publication-policy</span></span></div>
+              <div class="foot-col"><div class="row between"><div class="control sm grow"><input value="Explore" aria-label="Column 3 title"></div><button class="btn btn-sm btn-ghost" aria-label="Add link to column 3"><i data-i="plus"></i></button></div>
+                <span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Researchers Institute<span class="u">/institutes</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Associate Organizations<span class="u">/organizations</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>News<span class="u">/news</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Awards<span class="u">/awards</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Events<span class="u">/events</span></span></div>
+              <div class="foot-col"><div class="row between"><div class="control sm grow"><input value="Support" aria-label="Column 4 title"></div><button class="btn btn-sm btn-ghost" aria-label="Add link to column 4"><i data-i="plus"></i></button></div>
+                <span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Donate<span class="u">/#donate</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Contact Us<span class="u">/contact</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Editors<span class="u">/editors</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Login<span class="u">/login</span></span><span class="lnk"><i data-i="grip-vertical" class="i-14 drag"></i>Register<span class="u">/register</span></span></div>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2"><label for="f-email">Contact email</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="f-email" value="info@researchfloor.com"></div></div>
+              <div class="field span-2"><label for="f-copy">Copyright line</label><div class="control sm"><input id="f-copy" value="© 2015–2026 Research Floor. All rights reserved."></div><span class="hint"><span>End year updates automatically each January</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack g-24">
+          <div class="panel clip">
+            <div class="panel-head"><div class="stack"><h2 class="h4">Main menu</h2><span class="sub">Shown on every public page</span></div><button class="btn btn-sm btn-ghost"><i data-i="plus"></i>Add item</button></div>
+            <div>
+              <div class="menu-row"><i data-i="grip-vertical" class="i-16 drag"></i><div class="stack grow"><span class="lbl">Home</span><span class="url">/</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show Home"><span></span></label></div>
+              <div class="menu-row"><i data-i="grip-vertical" class="i-16 drag"></i><div class="stack grow"><span class="lbl">Publications</span><span class="url">Mega-menu · auto-built from 16 subjects</span></div><span class="badge badge-teal">Auto</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Publications"><span></span></label></div>
+              <div class="menu-row"><i data-i="grip-vertical" class="i-16 drag"></i><div class="stack grow"><span class="lbl">Global Research Council</span><span class="url">/#council</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show Global Research Council"><span></span></label></div>
+              <div class="menu-row"><i data-i="grip-vertical" class="i-16 drag"></i><div class="stack grow"><span class="lbl">Donate</span><span class="url">/#donate</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show Donate"><span></span></label></div>
+              <div class="menu-row"><i data-i="grip-vertical" class="i-16 drag"></i><div class="stack grow"><span class="lbl">About Us</span><span class="url">/about</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show About Us"><span></span></label></div>
+              <div class="menu-row" style="background:var(--bg)"><i data-i="lock" class="i-16 c-muted"></i><div class="stack grow"><span class="lbl">Log in · Register buttons</span><span class="url">Right side of the menu bar</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Show account buttons"><span></span></label></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2 class="h5">Social links</h2></div>
+            <div class="panel-body stack g-12">
+              <div class="soc"><span class="ibox ib-36 ib-subtle"><i data-i="facebook" class="i-16"></i></span><div class="control sm"><input value="facebook.com/researchfloor" aria-label="Facebook URL"></div><label class="switch sm"><input type="checkbox" checked aria-label="Show Facebook"><span></span></label></div>
+              <div class="soc"><span class="ibox ib-36 ib-subtle"><i data-i="twitter" class="i-16"></i></span><div class="control sm"><input value="x.com/researchfloor" aria-label="X URL"></div><label class="switch sm"><input type="checkbox" checked aria-label="Show X"><span></span></label></div>
+              <div class="soc"><span class="ibox ib-36 ib-subtle"><i data-i="linkedin" class="i-16"></i></span><div class="control sm"><input value="linkedin.com/company/researchfloor" aria-label="LinkedIn URL"></div><label class="switch sm"><input type="checkbox" checked aria-label="Show LinkedIn"><span></span></label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MEDIA ================= -->
+      <section data-pane="media" class="split" style="--aside:340px" hidden>
+        <div class="panel">
+          <div class="filterbar">
+            <div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search by file name or alt text" aria-label="Search media"></div>
+            <div class="control sm"><select aria-label="Type"><option>All files</option><option>Images</option><option>PDF</option><option>Logos</option></select><i data-i="chevron-down" class="i-16"></i></div>
+            <div class="seg sm" data-seg><button class="on">All (128)</button><button>No alt text (3)</button></div>
+            <button class="btn btn-sm btn-primary"><i data-i="cloud-upload"></i>Upload</button>
+          </div>
+          <div class="panel-body media-grid">
+            <div class="mcard sel"><div class="media-tile" style="background-image:url(assets/img/coast.jpg)"></div><span class="fn">harbour-town-sunset.jpg</span><span class="meta"><span>1600×1000 · 412 KB</span><span class="alt-ok"><i data-i="check"></i>Alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/temple.jpg)"></div><span class="fn">heritage-temple-mist.jpg</span><span class="meta"><span>1600×1000 · 388 KB</span><span class="alt-ok"><i data-i="check"></i>Alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/resort.jpg)"></div><span class="fn">beach-resort-sunset.jpg</span><span class="meta"><span>1600×1000 · 356 KB</span><span class="alt-miss"><i data-i="triangle-alert"></i>No alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/conference.jpg)"></div><span class="fn">grc-2027-conference.jpg</span><span class="meta"><span>1600×1000 · 401 KB</span><span class="alt-ok"><i data-i="check"></i>Alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/trophy.jpg)"></div><span class="fn">excellence-awards-2026.jpg</span><span class="meta"><span>1600×1000 · 297 KB</span><span class="alt-ok"><i data-i="check"></i>Alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/thumbs/home.jpg)"></div><span class="fn">share-card-home.jpg</span><span class="meta"><span>1200×630 · 184 KB</span><span class="alt-miss"><i data-i="triangle-alert"></i>No alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/thumbs/publications.jpg)"></div><span class="fn">share-card-publications.jpg</span><span class="meta"><span>1200×630 · 176 KB</span><span class="alt-ok"><i data-i="check"></i>Alt</span></span></div>
+            <div class="mcard"><div class="media-tile" style="background-image:url(assets/img/thumbs/subject.jpg)"></div><span class="fn">share-card-economics.jpg</span><span class="meta"><span>1200×630 · 171 KB</span><span class="alt-miss"><i data-i="triangle-alert"></i>No alt</span></span></div>
+            <div class="mcard"><div class="media-add"><i data-i="cloud-upload" class="i-22"></i>Drop images or PDFs<br>JPG, PNG, SVG, PDF · max 10 MB</div><span class="fn c-muted">Upload new</span><span class="meta"><span>Auto-compressed to WebP</span></span></div>
+          </div>
+          <div class="panel-foot"><span class="b-xs c-muted">Showing 9 of 128 files · 214 MB used</span><div class="pager"><a class="on" href="?page=1">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=more"><i data-i="chevron-right" class="i-14"></i></a></div></div>
+        </div>
+
+        <div class="panel sticky">
+          <div class="panel-head"><h2 class="h5">File details</h2><div class="row-actions"><button aria-label="Copy URL"><i data-i="link" class="i-16"></i></button><button aria-label="Delete"><i data-i="trash-2" class="i-16"></i></button></div></div>
+          <div class="panel-body stack g-16">
+            <div class="media-tile" style="background-image:url(assets/img/coast.jpg)"><div class="tools"><button aria-label="Replace"><i data-i="refresh-cw" class="i-14"></i></button></div></div>
+            <dl class="kv" style="grid-template-columns:96px minmax(0,1fr)"><dt>File</dt><dd>harbour-town-sunset.jpg</dd><dt>Size</dt><dd>1600×1000 · 412 KB</dd><dt>Uploaded</dt><dd>Nadia Islam · 6 Dec 2026</dd><dt>Credit</dt><dd>Concept image (AI-generated)</dd></dl>
+            <div class="field"><label for="m-alt">Alt text</label><div class="control sm textarea"><textarea id="m-alt" rows="2" style="min-height:64px">Colourful harbour town at sunset with fishing boats moored in the bay</textarea></div><span class="hint"><span>Describe the image for screen readers</span><span>70 / 125</span></span></div>
+            <div class="field"><label for="m-cap">Caption</label><div class="control sm"><input id="m-cap" value="Country-wise Tourist Places — cover image"></div></div>
+            <div class="stack g-8"><span class="lbl-m c-heading">Used in</span><div class="used"><span class="tag">Homepage · Tourism</span><span class="tag">Tourism · Country-wise</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="save-bar" role="region" aria-label="Unsaved changes">
+        <span class="msg"><span class="pulse"></span>3 unsaved changes in Hero &amp; stats strip</span>
+        <div class="row g-8 wrap"><button class="btn-text">Discard</button><button class="btn btn-sm btn-glass">Save draft</button><button class="btn btn-sm btn-primary">Publish to website <i data-i="send"></i></button></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // select a homepage section row
+  document.querySelectorAll('.sec-row').forEach(function (r) {
+    r.addEventListener('click', function (e) { if (e.target.closest('.switch')) return; document.querySelectorAll('.sec-row').forEach(function (x) { x.classList.toggle('sel', x === r); }); });
+  });
+  document.querySelectorAll('.mcard').forEach(function (c) {
+    c.addEventListener('click', function () { document.querySelectorAll('.mcard').forEach(function (x) { x.classList.toggle('sel', x === c); }); });
+  });
+</script>
+</body>
+</html>

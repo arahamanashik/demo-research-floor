@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial review desk — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .integrity { margin-top: auto; padding: 16px; border-radius: var(--r-lg); background: rgba(61, 214, 198, .1); border: 1px solid rgba(61, 214, 198, .25); display: flex; flex-direction: column; gap: 8px; }
+  .me { display: flex; align-items: center; gap: 10px; padding: 12px 4px 0; }
+  .search-sm { display: flex; align-items: center; gap: 10px; width: 420px; max-width: 100%; padding: 10px 16px; border-radius: var(--r-pill); background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+  .search-sm input { border: 0; outline: 0; background: transparent; flex: 1; font-size: 14px; }
+  .kpi { padding: 10px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .cols { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .qitem { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .qitem:hover { border-color: var(--azure-100); }
+  .qitem.sel { border: 1.5px solid var(--azure); box-shadow: var(--sh-card); }
+  .qitem .status { align-self: flex-start; }
+  .detail { padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+  .tracker { display: grid; grid-template-columns: repeat(8, 1fr); padding: 16px 12px; border-radius: var(--r-lg); background: var(--bg); }
+  .tracker .s { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; text-align: center; }
+  .tracker .s::before { content: ""; position: absolute; top: 11px; left: -50%; width: 100%; height: 2px; background: var(--border); z-index: 0; }
+  .tracker .s:first-child::before { display: none; }
+  .tracker .s.done::before, .tracker .s.cur::before { background: var(--success); }
+  .tracker .dot-step { position: relative; z-index: 1; width: 24px; height: 24px; font-size: 11px; }
+  .file { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .crit { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); }
+  .dots { display: flex; gap: 4px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: block; }
+  .dots i.on { background: var(--azure); }
+  .decision { padding: 16px; border-radius: var(--r-lg); background: var(--bg); display: flex; flex-direction: column; gap: 10px; }
+  .audit { display: flex; align-items: center; gap: 12px; }
+  .audit .ibox { width: 28px; height: 28px; border-radius: 50%; }
+  @media (max-width: 1280px) { .cols { grid-template-columns: 1fr; } .kpis { display: none !important; } }
+  @media (max-width: 760px) { .app-content { padding: 20px 16px; } .topbar { padding: 0 16px; } .detail { padding: 20px; } .tracker { grid-template-columns: repeat(4, 1fr); row-gap: 16px; } .tracker .s:nth-child(5)::before { display: none; } }
+  .as-role select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: #fff; font: 500 14px/20px var(--sans); padding: 0; cursor: pointer; width: 100%; }
+  .as-role select option { color: #0F172A; }
+  .as-role { cursor: pointer; }
+  .qitem:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; }
+  button.file { width: 100%; background: var(--surface); text-align: left; }
+  a.file:hover, button.file:hover { border-color: var(--azure-100); }
+  .rtabs { align-self: flex-start; }
+  .inv-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: var(--warning); vertical-align: middle; }
+  .inv-dot.ok { background: var(--success); }
+  .inv-done { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--success-50); }
+  .act-box { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
+  .decision .btn[disabled], .decision .btn.is-off { opacity: .45; cursor: not-allowed; }
+  #pub-lock[hidden] { display: none; }
+  .app > div { min-width: 0; }
+  @media (max-width: 760px) { .topbar { gap: 10px; } .search-sm { width: auto; flex: 1 1 auto; min-width: 0; } .search-sm input { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar sidebar-dark on-dark" aria-label="Editorial navigation">
+    <span data-logo="dark" data-class="logo-sm"></span>
+    <label class="workspace as-role"><span class="stack grow"><span class="b-xs">Viewing as (demo)</span><select id="as-role" aria-label="Viewing as position"><option value="1">Associate Research Fellow</option><option value="2">Research Executive Associate</option><option value="3" selected>Senior Research Consultant</option><option value="4">Global Research Ambassador</option><option value="5">Research Fellow</option><option value="6">Principal Research Fellow</option><option value="7">Member, Global Research Council</option><option value="8">Head of Operation / Management</option><option value="9">Head of Admin &amp; HR</option><option value="10">President</option></select></span><i data-i="chevron-down" class="i-16"></i></label>
+    <a class="side-item" href="?queue=all" data-queue="all"><i data-i="layout-dashboard"></i>Dashboard</a>
+    <a class="side-item" href="?queue=pending" data-queue="pending"><i data-i="inbox"></i>Pending Submissions<span class="count">2</span></a>
+    <a class="side-item active" href="?queue=assigned" data-queue="assigned"><i data-i="clipboard-check"></i>Assigned Research Papers<span class="count">3</span></a>
+    <a class="side-item" href="?queue=review" data-queue="review"><i data-i="file-search"></i>Papers Under Review<span class="count">2</span></a>
+    <a class="side-item" href="?queue=forwarded" data-queue="forwarded"><i data-i="forward"></i>Forwarded Submissions</a>
+    <a class="side-item" href="?queue=revision" data-queue="revision"><i data-i="rotate-ccw"></i>Revision Requested<span class="count">1</span></a>
+    <a class="side-item" href="?queue=approved" data-queue="approved"><i data-i="circle-check"></i>Approved Submissions</a>
+    <a class="side-item" href="?queue=rejected" data-queue="rejected"><i data-i="circle-x"></i>Rejected Submissions</a>
+    <a class="side-item" href="?queue=history" data-queue="history"><i data-i="history"></i>Review History</a>
+    <div class="integrity"><span class="row g-8 lbl-m c-white"><i data-i="shield-check" class="i-16 c-teal"></i>Integrity rules</span><span class="b-xs">You can’t review your own papers or any paper where you declared a conflict of interest.</span></div>
+    <div class="me"><span class="avatar">AY</span><div class="stack grow"><span class="lbl-m c-white">Dr. Amina Yusuf</span><span class="b-xs">Senior Research Consultant</span></div><a href="index.html" aria-label="Log out"><i data-i="log-out" class="i-18"></i></a></div>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <label class="search-sm"><i data-i="search" class="i-18"></i><input placeholder="Search by submission ID, title or subject…" aria-label="Search"></label>
+      <div class="row g-12"><button class="icon-btn outline" type="button" aria-label="Notifications" data-toast="2 new submissions assigned to you today"><i data-i="bell"></i><span class="dot"></span></button><button class="btn btn-sm btn-secondary" type="button" data-toast="Filter by subject, stage and due date (demo)">Filters <i data-i="filter"></i></button></div>
+    </header>
+
+    <main class="app-content">
+      <div class="row between items-end wrap g-16">
+        <div class="stack g-6"><h1 class="d-s">Editorial <em>review desk</em></h1><p class="b-m c-muted">Stage 05 · Research quality and methodology assessment</p></div>
+        <div class="row g-12 kpis">
+          <div class="kpi"><span class="h2" style="color:var(--pending)">2</span><span class="b-xs c-muted">Pending</span></div>
+          <div class="kpi"><span class="h2 c-azure">2</span><span class="b-xs c-muted">Under review</span></div>
+          <div class="kpi"><span class="h2 c-danger">2</span><span class="b-xs c-muted">Due this week</span></div>
+          <div class="kpi"><span class="h2 c-teal-600">6.2d</span><span class="b-xs c-muted">Avg. turnaround</span></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="stack g-10">
+          <div class="row between"><h2 class="h4" id="q-title">Assigned to me · 3</h2><span class="lbl-s c-muted">Sort: Due date</span></div>
+          <article class="qitem sel" data-q="assigned review" tabindex="0"><span class="overline">RF-SUB-2026-0794 · Economics</span><span class="lbl-m c-heading">Economic Growth and Innovation: Evidence from Emerging Economies</span><div class="row between"><span class="status st-peer">Under Peer Review</span><span class="row g-6 b-xs c-danger"><i data-i="clock" class="i-14"></i>Due in 2 days</span></div></article>
+          <article class="qitem" data-q="assigned review" tabindex="0"><span class="overline">RF-SUB-2026-0821 · Medical Science</span><span class="lbl-m c-heading">Machine Learning for Early Sepsis Detection in Low-resource ICUs</span><div class="row between"><span class="status st-editorial">Under Editorial Review</span><span class="row g-6 b-xs c-muted"><i data-i="clock" class="i-14"></i>Due in 4 days</span></div></article>
+          <article class="qitem" data-q="assigned" tabindex="0"><span class="overline">RF-SUB-2026-0766 · Agriculture</span><span class="lbl-m c-heading">Soil Salinity Mapping with Low-cost Sensors in Coastal Farms</span><div class="row between"><span class="status st-resubmitted">Resubmitted</span><span class="row g-6 b-xs c-muted"><i data-i="clock" class="i-14"></i>Due in 5 days</span></div></article>
+          <article class="qitem" data-q="pending" tabindex="0"><span class="overline">RF-SUB-2026-0903 · Agriculture</span><span class="lbl-m c-heading">Climate-resilient Agriculture in South Asian Deltas</span><div class="row between"><span class="status st-submitted">Submitted</span><span class="row g-6 b-xs c-muted"><i data-i="inbox" class="i-14"></i>Received today</span></div></article>
+          <article class="qitem" data-q="pending" tabindex="0"><span class="overline">RF-SUB-2026-0911 · Tourism</span><span class="lbl-m c-heading">Community-based Tourism and Livelihoods in the Sundarbans</span><div class="row between"><span class="status st-submitted">Submitted</span><span class="row g-6 b-xs c-muted"><i data-i="inbox" class="i-14"></i>Received yesterday</span></div></article>
+          <article class="qitem" data-q="revision" tabindex="0"><span class="overline">RF-SUB-2026-0712 · Marketing Studies</span><span class="lbl-m c-heading">Global Market Research: Consumer Trust in Cross-border E-commerce</span><div class="row between"><span class="status st-revision">Revision Required</span><span class="row g-6 b-xs c-muted"><i data-i="rotate-ccw" class="i-14"></i>Due 15 Dec</span></div></article>
+          <article class="qitem" data-q="forwarded history" tabindex="0"><span class="overline">RF-SUB-2026-0748 · Psychology</span><span class="lbl-m c-heading">Digital Wellbeing Interventions for University Students</span><div class="row between"><span class="status st-recommended">Recommended</span><span class="row g-6 b-xs c-muted"><i data-i="forward" class="i-14"></i>Referred 1 Dec</span></div></article>
+          <article class="qitem" data-q="forwarded history" tabindex="0"><span class="overline">RF-SUB-2026-0702 · ICT</span><span class="lbl-m c-heading">Federated Learning for Privacy-preserving Health Records</span><div class="row between"><span class="status st-awaiting">Awaiting Final Approval</span><span class="row g-6 b-xs c-muted"><i data-i="forward" class="i-14"></i>Referred 28 Nov</span></div></article>
+          <article class="qitem" data-q="approved history" tabindex="0"><span class="overline">RF-SUB-2026-0871 · Banking and Finance</span><span class="lbl-m c-heading">Digital Transformation in Banking: Adoption, Trust and Financial Inclusion</span><div class="row between"><span class="status st-published">Published</span><span class="row g-6 b-xs c-muted"><i data-i="badge-check" class="i-14"></i>Published 28 Nov</span></div></article>
+          <article class="qitem" data-q="rejected history" tabindex="0"><span class="overline">RF-SUB-2026-0688 · Physics</span><span class="lbl-m c-heading">Low-cost Perovskite Cells: A Replication Attempt</span><div class="row between"><span class="status st-rejected">Rejected</span><span class="row g-6 b-xs c-muted"><i data-i="circle-x" class="i-14"></i>Removed 19 Nov</span></div></article>
+          <p class="b-s c-muted q-empty" id="q-empty" hidden>Nothing in this queue right now.</p>
+        </div>
+
+        <section class="card detail" aria-label="Submission detail">
+          <div class="row between items-start g-16">
+            <div class="stack g-8">
+              <div class="row wrap g-8"><span class="overline" id="d-id">RF-SUB-2026-0794 · Economics</span><span class="badge badge-violet"><i data-i="eye"></i>Double-blind · author hidden</span><span class="badge badge-success"><i data-i="shield-check"></i>No conflict declared</span><span class="badge badge-warning" id="inv-badge"><i data-i="file-search"></i>Investigation pending</span></div>
+              <h2 class="d-xs" style="max-width:600px" id="d-title">Economic Growth and Innovation: Evidence from Emerging Economies</h2>
+            </div>
+            <span class="status st-peer" id="d-status">Under Peer Review</span>
+          </div>
+
+          <div class="tracker" aria-label="Workflow stage 5 of 8">
+            <div class="s done"><span class="dot-step done"><i data-i="check" class="i-12"></i></span><span class="b-xs c-heading">Submitted</span></div>
+            <div class="s done"><span class="dot-step done"><i data-i="check" class="i-12"></i></span><span class="b-xs c-heading">Desk</span></div>
+            <div class="s done"><span class="dot-step done"><i data-i="check" class="i-12"></i></span><span class="b-xs c-heading">Screening</span></div>
+            <div class="s done"><span class="dot-step done"><i data-i="check" class="i-12"></i></span><span class="b-xs c-heading">Editorial</span></div>
+            <div class="s cur"><span class="dot-step cur">5</span><span class="lbl-s c-azure">Quality</span></div>
+            <div class="s"><span class="dot-step todo-ring">6</span><span class="b-xs c-muted">Advanced</span></div>
+            <div class="s"><span class="dot-step todo-ring">7</span><span class="b-xs c-muted">Approval</span></div>
+            <div class="s"><span class="dot-step todo-ring">8</span><span class="b-xs c-muted">Published</span></div>
+          </div>
+
+          <div class="grid-2" style="gap:12px">
+            <a class="file" href="assets/docs/manuscript-anonymised.pdf" download><span class="ibox ib-36 ib-danger"><i data-i="file-text" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">manuscript-anonymised.pdf</span><span class="b-xs c-muted">Anonymised for double-blind review · PDF</span></div><i data-i="download" class="i-18 c-muted"></i></a>
+            <button class="file" type="button" data-toast="supporting-data.zip download started (demo)"><span class="ibox ib-36 ib-azure"><i data-i="download" class="i-18"></i></span><div class="stack grow" style="text-align:left"><span class="lbl-m c-heading">supporting-data.zip</span><span class="b-xs c-muted">Datasets &amp; appendices · 8.4 MB</span></div><i data-i="download" class="i-18 c-muted"></i></button>
+          </div>
+
+          <div class="seg rtabs" role="tablist" aria-label="Review tools"><button class="on" type="button" role="tab" data-rtab="assess">Assessment</button><button type="button" role="tab" data-rtab="investigation">Investigation <span class="inv-dot" id="inv-dot"></span></button></div>
+
+          <div class="stack g-12" data-rpane="assess">
+            <h3 class="h4">Quality &amp; methodology assessment</h3>
+            <div class="grid-2" style="gap:12px">
+              <div class="crit"><span class="lbl-s c-heading">Originality</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+              <div class="crit"><span class="lbl-s c-heading">Methodology</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+              <div class="crit"><span class="lbl-s c-heading">Clarity of writing</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+              <div class="crit"><span class="lbl-s c-heading">Contribution to field</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+            </div>
+            <div class="field"><label for="rc">Reviewer comments (shared with author anonymously)</label>
+              <div class="control textarea focus"><textarea id="rc" rows="4">The identification strategy is convincing, but the robustness section should address potential reverse causality between R&amp;D spending and growth. Please also report results excluding commodity exporters…</textarea></div>
+              <span class="helper">Comments, date, time and your decision are recorded in the digital audit trail.</span></div>
+          </div>
+
+          <div class="stack g-14" data-rpane="investigation" hidden>
+            <div class="row between wrap g-8"><h3 class="h4">Investigation Report</h3><span class="status st-submitted" id="inv-state">Not submitted</span></div>
+            <p class="b-s c-muted">An article must be investigated before it is published. The report is kept with the submission and recorded in the audit trail.</p>
+            <form class="form-grid inv-form" id="inv-form">
+              <span class="lbl-m c-heading span-2">Investigation is done by:</span>
+              <div class="field"><label for="iv-name">Name *</label><div class="control"><input id="iv-name" required value="Dr. Amina Yusuf"></div></div>
+              <div class="field"><label for="iv-email">Email *</label><div class="control"><input id="iv-email" type="email" required value="amina.yusuf@lagos-ri.org"></div></div>
+              <div class="field"><label for="iv-phone">Contact Number *</label><div class="control"><input id="iv-phone" type="tel" required value="+234 800 000 0142"></div></div>
+              <div class="field"><label for="iv-date">Date</label><div class="control disabled"><input id="iv-date" value="8 Dec 2026" readonly></div></div>
+              <div class="field span-2"><label for="iv-comments">Comments *</label><div class="control textarea"><textarea id="iv-comments" rows="4" required>Authorship and originality checked: the manuscript matches the author's registered profile, the similarity check is 7% (references excluded) and all data sources are cited and publicly available. No duplicate submission found.</textarea></div></div>
+              <div class="span-2"><button class="btn btn-primary" type="submit"><i data-i="send"></i> Submit investigation report</button></div>
+            </form>
+            <div class="inv-done" id="inv-done" hidden><span class="ibox ib-36 ib-success"><i data-i="circle-check" class="i-18"></i></span><div class="stack g-2"><span class="lbl-m c-heading">Investigation report submitted</span><span class="b-xs c-muted" id="inv-who">By Dr. Amina Yusuf · 8 Dec 2026</span></div></div>
+          </div>
+
+          <div class="decision" id="decision">
+            <div class="row between wrap g-8"><span class="overline" style="color:var(--muted)">Decision</span><span class="b-xs c-muted" id="perm-note"></span></div>
+            <div class="row wrap g-8">
+              <button class="btn btn-secondary" type="button" data-act="refer"><i data-i="forward"></i> Refer to another reviewer</button>
+              <button class="btn btn-primary" type="button" data-act="publish"><i data-i="badge-check"></i> Publish article</button>
+              <button class="btn btn-danger" type="button" data-act="remove"><i data-i="circle-x"></i> Remove article</button>
+              <button class="btn btn-warning-outline" type="button" data-act="revision"><i data-i="rotate-ccw"></i> Request revision</button>
+              <button class="btn btn-ghost" type="button" data-act="hold"><i data-i="circle-pause"></i> Hold</button>
+            </div>
+            <p class="b-xs c-muted row g-6" id="pub-lock"><i data-i="lock" class="i-14"></i><span>Publishing unlocks after the investigation report is submitted.</span></p>
+            <div class="act-box" data-box="refer" hidden>
+              <div class="form-grid">
+                <div class="field"><label for="rf-to">Refer to *</label><div class="control sm"><select id="rf-to"></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                <div class="field"><label for="rf-why">Note for the reviewer</label><div class="control sm"><input id="rf-why" value="Please complete the methodology review and decide on publication."></div></div>
+              </div>
+              <span class="b-xs c-muted" id="rf-rule"></span>
+              <div class="row g-8"><button class="btn btn-sm btn-primary" type="button" data-do="refer">Refer article</button><button class="btn btn-sm btn-ghost" type="button" data-close>Cancel</button></div>
+            </div>
+            <div class="act-box" data-box="publish" hidden>
+              <label class="check"><input type="checkbox" data-liab> I have read the investigation report and I take liability for publishing this article.</label>
+              <div class="row g-8"><button class="btn btn-sm btn-primary" type="button" data-do="publish" disabled>Confirm publish</button><button class="btn btn-sm btn-ghost" type="button" data-close>Cancel</button></div>
+            </div>
+            <div class="act-box" data-box="remove" hidden>
+              <div class="field"><label for="rm-why">Reason *</label><div class="control sm"><select id="rm-why"><option>Not original / submitted by someone who is not the owner</option><option>Outside the scope of Research Floor</option><option>Plagiarism or data concerns</option><option>Duplicate submission</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <label class="check"><input type="checkbox" data-liab> I take liability for removing this article.</label>
+              <div class="row g-8"><button class="btn btn-sm btn-danger" type="button" data-do="remove" disabled>Confirm removal</button><button class="btn btn-sm btn-ghost" type="button" data-close>Cancel</button></div>
+            </div>
+          </div>
+
+          <div class="stack g-12">
+            <div class="row between"><h3 class="h4">Audit trail</h3><span class="b-xs c-muted">All actions digitally recorded</span></div>
+            <div id="audit-new" class="stack g-12"></div>
+            <div class="audit"><span class="ibox ib-azure"><i data-i="send" class="i-14"></i></span><div class="stack grow"><span class="lbl-s c-heading">Publication Submission Desk</span><span class="b-xs c-muted">Submission ID generated · initial checks passed</span></div><span class="b-xs c-muted">02 Dec 2026 · 09:14</span></div>
+            <div class="audit"><span class="ibox ib-info"><i data-i="file-search" class="i-14"></i></span><div class="stack grow"><span class="lbl-s c-heading">Associate Research Fellow</span><span class="b-xs c-muted">Screened — subject relevance confirmed, forwarded</span></div><span class="b-xs c-muted">03 Dec 2026 · 16:02</span></div>
+            <div class="audit"><span class="ibox ib-violet"><i data-i="clipboard-check" class="i-14"></i></span><div class="stack grow"><span class="lbl-s c-heading">Research Executive Associate</span><span class="b-xs c-muted">Documents verified · editorial assessment complete</span></div><span class="b-xs c-muted">05 Dec 2026 · 11:37</span></div>
+            <div class="audit"><span class="ibox ib-teal"><i data-i="users" class="i-14"></i></span><div class="stack grow"><span class="lbl-s c-heading">Editorial system</span><span class="b-xs c-muted">2 independent peer reviewers assigned (double-blind)</span></div><span class="b-xs c-muted">05 Dec 2026 · 11:40</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  /* Review desk, following the client's User Guideline §3:
+     - Associate Research Fellow → President can investigate and refer (with or without investigating)
+     - an article must be investigated before it is published
+     - Research Executive Associate → President can publish or remove, and take liability for it
+     - President, Head of Admin & HR and Head of Operation / Management can give authority to anyone */
+  (function () {
+    var ic = window.RFicon;
+    function toast(m) { if (window.RFtoast) window.RFtoast(m); } // RFtoast is defined once the page has loaded
+    var ROLE = { 1: 'Associate Research Fellow', 2: 'Research Executive Associate', 3: 'Senior Research Consultant', 4: 'Global Research Ambassador', 5: 'Research Fellow',
+      6: 'Principal Research Fellow', 7: 'Member, Global Research Council', 8: 'Head of Operation / Management', 9: 'Head of Admin & HR', 10: 'President' };
+    var PEOPLE = [['Imran Hossain', 1], ['Priya Raman', 2], ['Dr. Achieng Odhiambo', 3], ['Dr. Oliver Bennett', 4], ['Dr. Kwame Mensah', 5], ['Dr. Elena Petrova', 6],
+      ['Global Research Council (next available member)', 7], ['Head of Operation / Management', 8], ['President, Research Floor', 10]];
+    var TITLES = { all: 'All submissions', pending: 'Pending submissions', assigned: 'Assigned to me', review: 'Papers under review', forwarded: 'Referred / forwarded',
+      revision: 'Revision requested', approved: 'Published', rejected: 'Removed / rejected', history: 'My review history' };
+    var asRole = document.getElementById('as-role'), state = {}, cur = '0794';
+    function rank() { return +asRole.value; }
+    function st() { return state[cur] || (state[cur] = { inv: false, done: false }); }
+    function now() { var d = new Date(); return '08 Dec 2026 · ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    function audit(icon, tone, text) {
+      document.getElementById('audit-new').insertAdjacentHTML('afterbegin', '<div class="audit"><span class="ibox ' + tone + '">' + ic(icon, 'i-14') + '</span><div class="stack grow"><span class="lbl-s c-heading">' +
+        ROLE[rank()].replace('&', '&amp;') + ' · Dr. Amina Yusuf</span><span class="b-xs c-muted">' + text + '</span></div><span class="b-xs c-muted">' + now() + '</span></div>');
+    }
+    function setStatus(cls, label) {
+      var b = document.getElementById('d-status'); b.className = 'status ' + cls; b.textContent = label;
+      var q = document.querySelector('.qitem.sel .status'); if (q) { q.className = 'status ' + cls; q.textContent = label; }
+    }
+
+    // permissions → buttons, notes, refer list
+    function paint() {
+      var r = rank(), s = st(), canPub = r >= 2;
+      var pub = document.querySelector('[data-act="publish"]'), rem = document.querySelector('[data-act="remove"]');
+      pub.classList.toggle('is-off', !canPub || !s.inv || s.done); rem.classList.toggle('is-off', !canPub || s.done);
+      document.querySelectorAll('[data-act="refer"], [data-act="revision"], [data-act="hold"]').forEach(function (b) { b.classList.toggle('is-off', s.done); });
+      document.getElementById('pub-lock').hidden = !canPub || s.inv || s.done;
+      document.getElementById('perm-note').textContent = s.done ? 'Decision recorded for this article.'
+        : r === 1 ? 'As an Associate Research Fellow you can investigate and refer only. Refer to a Research Executive Associate or above to publish.'
+        : 'As a ' + ROLE[r] + ' you can refer, publish or remove, and you take liability for publishing or removing.' + (r >= 8 ? ' You can also give authority to anyone (Roles & Permissions).' : '');
+      var sel = document.getElementById('rf-to');
+      sel.innerHTML = PEOPLE.filter(function (p) { return r > 1 || p[1] >= 2; }).map(function (p) {
+        return '<option>' + p[0] + (p[1] <= 7 ? ' · ' + ROLE[p[1]] : '') + '</option>';
+      }).join('');
+      document.getElementById('rf-rule').textContent = r === 1 ? 'Associate Research Fellows can refer to Research Executive Associate up to President.' : 'You can refer to anyone, with or without investigating first.';
+      var inv = s.inv;
+      document.getElementById('inv-form').hidden = inv; document.getElementById('inv-done').hidden = !inv;
+      var state1 = document.getElementById('inv-state'); state1.className = 'status ' + (inv ? 'st-approved' : 'st-submitted'); state1.textContent = inv ? 'Submitted' : 'Not submitted';
+      var badge = document.getElementById('inv-badge'); badge.className = 'badge ' + (inv ? 'badge-success' : 'badge-warning'); badge.lastChild.textContent = inv ? 'Investigated' : 'Investigation pending';
+      document.getElementById('inv-dot').classList.toggle('ok', inv);
+    }
+    asRole.addEventListener('change', function () { closeBoxes(); paint(); toast('Viewing the desk as ' + ROLE[rank()]); });
+
+    // assessment / investigation tabs
+    function showTab(t) {
+      document.querySelectorAll('[data-rtab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-rtab') === t); });
+      document.querySelectorAll('[data-rpane]').forEach(function (p) { p.hidden = p.getAttribute('data-rpane') !== t; });
+    }
+    document.querySelector('.rtabs').addEventListener('click', function (e) { var b = e.target.closest('[data-rtab]'); if (b) showTab(b.getAttribute('data-rtab')); });
+
+    document.getElementById('inv-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!this.checkValidity()) { this.reportValidity(); return; }
+      st().inv = true;
+      document.getElementById('inv-who').textContent = 'By ' + document.getElementById('iv-name').value + ' · ' + document.getElementById('iv-email').value + ' · 8 Dec 2026';
+      audit('file-search', 'ib-teal', 'Investigation report submitted');
+      paint(); toast('Investigation report submitted — publishing is now unlocked');
+    });
+
+    // decisions
+    function closeBoxes() { document.querySelectorAll('.act-box').forEach(function (b) { b.hidden = true; b.querySelectorAll('[data-liab]').forEach(function (c) { c.checked = false; }); b.querySelectorAll('[data-do]').forEach(function (d) { if (d.getAttribute('data-do') !== 'refer') d.disabled = true; }); }); }
+    document.getElementById('decision').addEventListener('click', function (e) {
+      var a = e.target.closest('[data-act]');
+      if (a) {
+        var act = a.getAttribute('data-act'), r = rank(), s = st();
+        if (s.done) { toast('A decision has already been recorded for this article'); return; }
+        if ((act === 'publish' || act === 'remove') && r < 2) { toast('Associate Research Fellows can investigate and refer only'); return; }
+        if (act === 'publish' && !s.inv) { showTab('investigation'); toast('Submit the investigation report before publishing'); return; }
+        if (act === 'revision') { audit('rotate-ccw', 'ib-warning', 'Revision requested from the author'); setStatus('st-revision', 'Revision Required'); toast('Revision requested — the author has been notified'); return; }
+        if (act === 'hold') { audit('circle-pause', 'ib-subtle', 'Placed on hold for further assessment'); toast('Article placed on hold'); return; }
+        var box = document.querySelector('[data-box="' + act + '"]'), open = box.hidden;
+        closeBoxes(); box.hidden = !open;
+        return;
+      }
+      if (e.target.closest('[data-close]')) { closeBoxes(); return; }
+      var d = e.target.closest('[data-do]');
+      if (!d || d.disabled) return;
+      var what = d.getAttribute('data-do');
+      if (what === 'refer') { var to = document.getElementById('rf-to').value; audit('forward', 'ib-azure', 'Referred to ' + to); toast('Referred to ' + to.split(' · ')[0]); }
+      if (what === 'publish') { st().done = true; setStatus('st-published', 'Published'); audit('badge-check', 'ib-success', 'Published as RF-PUB-2026-1286 · liability accepted'); toast('Published as RF-PUB-2026-1286 — you are recorded as the publishing reviewer'); }
+      if (what === 'remove') { st().done = true; setStatus('st-rejected', 'Removed'); audit('circle-x', 'ib-danger', 'Removed — ' + document.getElementById('rm-why').value + ' · liability accepted'); toast('Article removed — the decision is recorded under your name'); }
+      closeBoxes(); paint();
+    });
+    document.getElementById('decision').addEventListener('change', function (e) {
+      if (!e.target.matches('[data-liab]')) return;
+      var b = e.target.closest('.act-box').querySelector('[data-do]'); b.disabled = !e.target.checked;
+    });
+
+    // queues (sidebar) and queue items
+    function applyQueue(k) {
+      var n = 0;
+      document.querySelectorAll('.qitem').forEach(function (q) { var on = k === 'all' || (' ' + q.getAttribute('data-q') + ' ').indexOf(' ' + k + ' ') > -1; q.hidden = !on; if (on) n++; });
+      document.getElementById('q-title').textContent = (TITLES[k] || TITLES.assigned) + ' · ' + n;
+      document.getElementById('q-empty').hidden = n > 0;
+      document.querySelectorAll('.side-item[data-queue]').forEach(function (a) { var on = a.getAttribute('data-queue') === k; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      var first = document.querySelector('.qitem:not([hidden])'); if (first && document.querySelector('.qitem.sel[hidden]')) pick(first);
+    }
+    document.querySelectorAll('.side-item[data-queue]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); var k = a.getAttribute('data-queue'); history.replaceState(null, '', '?queue=' + k); applyQueue(k); document.querySelector('.app').classList.remove('side-open'); });
+    });
+    function pick(q) {
+      document.querySelectorAll('.qitem').forEach(function (x) { x.classList.toggle('sel', x === q); });
+      var ov = q.querySelector('.overline').textContent; cur = ov.split(' · ')[0].slice(-4);
+      document.getElementById('d-id').textContent = ov;
+      document.getElementById('d-title').textContent = q.querySelector('.lbl-m').textContent;
+      var qs = q.querySelector('.status'), ds = document.getElementById('d-status'); ds.className = qs.className; ds.textContent = qs.textContent;
+      closeBoxes(); showTab('assess'); paint();
+    }
+    document.querySelectorAll('.qitem').forEach(function (q) {
+      q.addEventListener('click', function () { pick(q); });
+      q.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(q); } });
+    });
+    var startQ = new URLSearchParams(location.search).get('queue');
+    applyQueue(TITLES[startQ] ? startQ : 'assigned');
+    if (new URLSearchParams(location.search).get('as')) { asRole.value = new URLSearchParams(location.search).get('as'); }
+    paint();
+  })();
+</script>
+</body>
+</html>

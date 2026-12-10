@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions &amp; council — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .app > div { min-width: 0; }
+  [data-pane][hidden] { display: none !important; }
+  .seg .n { margin-left: 6px; font-size: 12px; color: var(--muted); }
+  .seg .on .n { color: var(--azure-600); }
+  .rank { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--subtle); font: 600 13px/1 var(--sans); color: var(--heading); flex: none; font-variant-numeric: tabular-nums; }
+  .list-row.sel .rank { background: var(--azure); color: #fff; }
+  .list-row .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .list-row .meta span { display: inline-flex; align-items: center; gap: 4px; }
+  .list-row .meta .i { width: 14px; height: 14px; }
+  .auth { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--violet-50); color: var(--violet); font: 500 12px/16px var(--sans); white-space: nowrap; }
+  .auth.final { background: var(--teal-50); color: var(--teal-600); }
+  .auth.none { background: var(--subtle); color: var(--muted); }
+  .mem { display: flex; flex-direction: column; align-items: flex-end; flex: none; width: 64px; }
+  .mem b { font: 600 15px/20px var(--sans); color: var(--heading); font-variant-numeric: tabular-nums; }
+  .mem span { font-size: 11px; line-height: 14px; color: var(--muted); }
+  .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .extra .list-row { border-top: 1px solid var(--border); }
+  .extra .list-row:nth-child(odd) { border-right: 1px solid var(--border); }
+  .extra .list-row:nth-child(-n+2) { border-top: 0; }
+  .add-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 24px 20px; padding: 12px; border-radius: var(--r-md); border: 1.5px dashed var(--border-strong); color: var(--azure-600); font: 500 14px/20px var(--sans); }
+  .add-row:hover { background: var(--azure-50); border-color: var(--azure-100); }
+  .stages { display: flex; flex-direction: column; gap: 6px; }
+  .stage-opt { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .stage-opt.on { border-color: var(--azure-100); background: var(--azure-50); }
+  .stage-opt .no { font: 600 12px/16px var(--sans); color: var(--muted); width: 38px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .stage-opt .txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .stage-opt .txt b { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .stage-opt .txt span { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .stage-opt.fixed { background: var(--bg); }
+  .stage-opt .check { gap: 0; }
+  /* members */
+  .mcard { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
+  .mcard.sel { border: 1.5px solid var(--azure); box-shadow: var(--sh-card); }
+  .mcard .order { position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 2px; font: 600 12px/16px var(--sans); color: var(--muted); }
+  .mcard .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); font: 500 12px/16px var(--sans); color: var(--body); }
+  .mcard img.avatar { object-fit: cover; }
+  .mcard-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 196px; border-radius: var(--r-lg); border: 1.5px dashed var(--border-strong); color: var(--azure-600); font: 500 14px/20px var(--sans); background: var(--bg); }
+  .picked { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--azure-100); background: var(--azure-50); }
+  .photo-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .photo-row .media-add { aspect-ratio: 1; }
+  @media (max-width: 760px) { .extra { grid-template-columns: 1fr; } .extra .list-row:nth-child(odd) { border-right: 0; } .extra .list-row:nth-child(2) { border-top: 1px solid var(--border); } .mem { display: none; } .list-row .drag { display: none; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="council"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search designations or council members…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>People &amp; access</span><i data-i="chevron-right"></i><span>Positions &amp; Council</span></nav>
+          <h1 class="d-s">Positions &amp; <em>council</em></h1>
+          <p class="b-m c-muted">Designations, reporting lines and approval authority, each set independently</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-sm btn-secondary" href="council.html" target="_blank" rel="noopener">View council page <i data-i="external-link"></i></a>
+          <button class="btn btn-sm btn-primary">Add designation <i data-i="plus"></i></button>
+        </div>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Sections" style="align-self:flex-start">
+        <button data-tab-to="designations" class="on" role="tab">Designations<span class="n">14</span></button><button data-tab-to="members" role="tab">Council members<span class="n">24</span></button>
+      </div>
+
+      <!-- ============ DESIGNATIONS ============ -->
+      <section data-pane="designations" class="split" style="--aside:460px">
+        <div class="stack g-24">
+          <section class="panel clip" aria-labelledby="ladder-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="ladder-h">Public hierarchy</h2><span class="sub">Shown in this order on the Global Research Council page · drag to reorder</span></div><span class="badge badge-subtle">7 positions</span></div>
+            <div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">01</span><div class="stack grow"><span class="lbl-m c-heading">Member, Global Research Council</span><span class="b-xs c-muted">Policy and strategic oversight</span><div class="meta"><span><i data-i="network"></i>Top of hierarchy</span><span class="auth none">Governance only</span></div></div><div class="mem"><b>24</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">02</span><div class="stack grow"><span class="lbl-m c-heading">Principal Research Fellow</span><span class="b-xs c-muted">Senior academic oversight and approval</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Council</span><span class="auth final">Stages 06–07 · final approval</span></div></div><div class="mem"><b>14</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row sel"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">03</span><div class="stack grow"><span class="lbl-m c-heading">Research Fellow</span><span class="b-xs c-muted">Academic review and approval</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Principal Research Fellow</span><span class="auth final">Stages 06–07 · final approval</span></div></div><div class="mem"><b>86</b><span>members</span></div><div class="row-actions"><button aria-label="Editing"><i data-i="pencil" class="i-16 c-azure"></i></button></div></div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">04</span><div class="stack grow"><span class="lbl-m c-heading">Global Research Ambassador</span><span class="b-xs c-muted">Advanced review and subject coordination</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Research Fellow</span><span class="auth">Stage 06</span></div></div><div class="mem"><b>29</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">05</span><div class="stack grow"><span class="lbl-m c-heading">Senior Research Consultant</span><span class="b-xs c-muted">Quality, methodology and recommendations</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Research Fellow</span><span class="auth">Stage 05</span></div></div><div class="mem"><b>44</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">06</span><div class="stack grow"><span class="lbl-m c-heading">Research Executive Associate</span><span class="b-xs c-muted">Editorial review and document checking</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Senior Research Consultant</span><span class="auth">Stage 04</span></div></div><div class="mem"><b>38</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><i data-i="grip-vertical" class="i-18 drag"></i><span class="rank">07</span><div class="stack grow"><span class="lbl-m c-heading">Associate Research Fellow</span><span class="b-xs c-muted">Initial screening and subject relevance</span><div class="meta"><span><i data-i="arrow-up"></i>Reports to Research Executive Associate</span><span class="auth">Stage 03</span></div></div><div class="mem"><b>71</b><span>members</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+            </div>
+          </section>
+
+          <section class="panel clip" aria-labelledby="extra-h">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="extra-h">Additional designations</h2><span class="sub">Unlimited and configurable · not shown on the public ladder</span></div><span class="status st-hidden">Not on public ladder</span></div>
+            <div class="extra">
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="user" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">President</span><span class="b-xs c-muted">1 member · management · can give authority</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="user" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Head of Admin &amp; HR · Head of Operation / Management</span><span class="b-xs c-muted">2 members · management · can give authority</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="calendar-days" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Research Coordinator</span><span class="b-xs c-muted">6 members · events</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="book-open" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Editorial Board Member</span><span class="b-xs c-muted">15 members · stage 04</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="microscope" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Subject Matter Expert</span><span class="b-xs c-muted">48 members · stage 05</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="file-search" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Peer Reviewer</span><span class="b-xs c-muted">60 members · stage 05</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+              <div class="list-row"><span class="ibox ib-36 ib-subtle"><i data-i="briefcase" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Research Director</span><span class="b-xs c-muted">3 members · programs</span></div><div class="row-actions"><button aria-label="Edit"><i data-i="pencil" class="i-16"></i></button></div></div>
+            </div>
+            <button class="add-row" style="width:calc(100% - 48px)"><i data-i="plus" class="i-18"></i>Add designation</button>
+          </section>
+        </div>
+
+        <section class="panel sticky" aria-labelledby="ed-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="ed-h">Edit designation</h2><span class="sub">Research Fellow · rank 03 · 86 members</span></div><div class="row-actions"><button aria-label="Duplicate"><i data-i="copy" class="i-16"></i></button><button aria-label="Delete"><i data-i="trash-2" class="i-16"></i></button></div></div>
+          <div class="form-section">
+            <div class="form-grid">
+              <div class="field span-2"><label for="d-name">Designation name</label><div class="control sm"><input id="d-name" value="Research Fellow"></div></div>
+              <div class="field"><label for="d-code">Short code</label><div class="control sm"><input id="d-code" value="RF"></div></div>
+              <div class="field"><label for="d-rank">Rank on public ladder</label><div class="control sm"><select id="d-rank"><option>01</option><option>02</option><option selected>03</option><option>04</option><option>Not on ladder</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field span-2"><label for="d-rep">Reports to</label><div class="control sm"><i data-i="network" class="i-16"></i><select id="d-rep"><option>Principal Research Fellow</option><option>Member, Global Research Council</option><option>No one (top level)</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field span-2"><label for="d-resp">Responsibilities</label><div class="control sm textarea"><textarea id="d-resp" rows="3" style="min-height:72px">Academic review and approval of research papers within assigned subjects, according to the authority set below.</textarea></div></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="title"><span class="h5">Approval authority</span><span>Workflow stages this designation can act on · independent of rank</span></div>
+            <div class="stages">
+              <div class="stage-opt fixed"><span class="no">01–02</span><div class="txt"><b>Submission &amp; desk checks</b><span>Automatic · Researcher and submission desk</span></div><i data-i="lock" class="i-16 c-muted"></i></div>
+              <label class="stage-opt"><span class="no">03</span><span class="txt"><b>Initial screening</b><span>Subject relevance</span></span><span class="check"><input type="checkbox" aria-label="Stage 03"></span></label>
+              <label class="stage-opt"><span class="no">04</span><span class="txt"><b>Editorial assessment</b><span>Document verification</span></span><span class="check"><input type="checkbox" aria-label="Stage 04"></span></label>
+              <label class="stage-opt"><span class="no">05</span><span class="txt"><b>Research quality</b><span>Methodology assessment</span></span><span class="check"><input type="checkbox" aria-label="Stage 05"></span></label>
+              <label class="stage-opt on"><span class="no">06</span><span class="txt"><b>Advanced academic review</b><span>Recommendations</span></span><span class="check"><input type="checkbox" checked aria-label="Stage 06"></span></label>
+              <label class="stage-opt on"><span class="no">07</span><span class="txt"><b>Final approval</b><span>Electronic signature</span></span><span class="check"><input type="checkbox" checked aria-label="Stage 07"></span></label>
+            </div>
+            <div class="setting" style="padding-top:8px;border-top:0"><div class="txt"><b>Can give final publication approval</b><span>Signs as Authorized Final Approving Editor</span></div><label class="switch"><input type="checkbox" checked aria-label="Can give final publication approval"><span></span></label></div>
+            <div class="field"><label for="d-max">Maximum active assignments per member</label><div class="control sm"><input id="d-max" value="8"><span class="suffix">papers</span></div></div>
+          </div>
+          <div class="form-section">
+            <div class="title"><span class="h5">Linked role</span><span>Permissions come from the role, not the designation</span></div>
+            <div class="control sm"><i data-i="key-round" class="i-16"></i><select aria-label="Linked role"><option>Research Fellow</option><option>Principal Research Fellow</option><option>Senior Research Consultant</option></select><i data-i="chevron-down" class="i-16"></i></div>
+            <a class="link" href="admin-roles.html">Edit Research Fellow permissions <i data-i="arrow-right" class="i-14"></i></a>
+          </div>
+          <div class="form-section">
+            <div class="title"><span class="h5">Public profile &amp; certificates</span></div>
+            <div>
+              <div class="setting"><div class="txt"><b>Show on public council page</b><span>Appears in the Global Research Council ladder</span></div><label class="switch"><input type="checkbox" checked aria-label="Show on public council page"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Eligible for digital certificate</b><span>Issued with a verification ID on appointment</span></div><label class="switch"><input type="checkbox" checked aria-label="Eligible for digital certificate"><span></span></label></div>
+            </div>
+            <div class="field"><label for="d-cert">Certificate title</label><div class="control sm"><i data-i="badge-check" class="i-16"></i><input id="d-cert" value="Research Fellow, Research Floor"></div></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ COUNCIL MEMBERS ============ -->
+      <section data-pane="members" class="split" style="--aside:440px" hidden>
+        <section class="panel" aria-labelledby="mem-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="mem-h">Members, Global Research Council</h2><span class="sub">Shown in this order on the council page · switched-on members also appear on the homepage</span></div>
+            <div class="control sm" style="flex:none;width:230px"><select aria-label="Group"><option>Member, Global Research Council</option><option>Principal Research Fellows</option><option>Research Fellows</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+          <div class="panel-body grid-cards" style="--min:230px">
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>1</span><img class="avatar av-l" src="assets/img/council/mohammad-musa.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Prof. Mohammad Musa</span><span class="b-xs c-muted">Global Research Council · Banking and Finance</span></div><div class="foot"><span>On homepage</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Prof. Mohammad Musa on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>2</span><img class="avatar av-l" src="assets/img/council/golam-ahmed-faruqui.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Prof. Golam Ahmed Faruqui</span><span class="b-xs c-muted">Global Research Council · Business Studies</span></div><div class="foot"><span>On homepage</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Prof. Golam Ahmed Faruqui on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>3</span><img class="avatar av-l" src="assets/img/council/mohammed-alhaj-hussein.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Dr. Mohammed Alhaj Hussein</span><span class="b-xs c-muted">Global Research Council · Chemistry</span></div><div class="foot"><span>On homepage</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Dr. Mohammed Alhaj Hussein on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>4</span><img class="avatar av-l" src="assets/img/council/david-luigi-fuschi.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Dr. David Luigi Fuschi</span><span class="b-xs c-muted">Global Research Council · ICT</span></div><div class="foot"><span>On homepage</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Dr. David Luigi Fuschi on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>5</span><img class="avatar av-l" src="assets/img/council/chowdhury-mofizur-rahman.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Prof. Dr. Chowdhury Mofizur Rahman</span><span class="b-xs c-muted">Global Research Council · ICT</span></div><div class="foot"><span>On homepage</span><label class="switch sm"><input type="checkbox" checked aria-label="Show Prof. Dr. Chowdhury Mofizur Rahman on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>6</span><img class="avatar av-l" src="assets/img/council/belinda-wong.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Belinda Wong</span><span class="b-xs c-muted">Global Research Council · Social Awareness</span></div><div class="foot"><span>Council page only</span><label class="switch sm"><input type="checkbox" aria-label="Show Belinda Wong on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>7</span><img class="avatar av-l" src="assets/img/council/gifford-thomas.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Gifford Thomas</span><span class="b-xs c-muted">Global Research Council · Business Studies</span></div><div class="foot"><span>Council page only</span><label class="switch sm"><input type="checkbox" aria-label="Show Gifford Thomas on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>8</span><img class="avatar av-l" src="assets/img/council/ana-maria-aguilera-luque.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Dr. Ana Maria Aguilera Luque</span><span class="b-xs c-muted">Global Research Council · Business Studies</span></div><div class="foot"><span>Council page only</span><label class="switch sm"><input type="checkbox" aria-label="Show Dr. Ana Maria Aguilera Luque on homepage"><span></span></label></div></div>
+            <div class="mcard"><span class="order"><i data-i="grip-vertical" class="i-14"></i>9</span><img class="avatar av-l" src="assets/img/council/tracy-repchuk.jpg" alt=""><div class="stack g-2"><span class="lbl-m c-heading">Tracy Repchuk</span><span class="b-xs c-muted">Global Research Council · Business Studies</span></div><div class="foot"><span>Council page only</span><label class="switch sm"><input type="checkbox" aria-label="Show Tracy Repchuk on homepage"><span></span></label></div></div>
+            <div class="mcard sel"><span class="order"><i data-i="grip-vertical" class="i-14"></i>10</span><span class="avatar av-l">EP</span><div class="stack g-2"><span class="lbl-m c-heading">Dr. Elena Petrova</span><span class="b-xs c-muted">Global Research Council · Chemistry</span></div><div class="foot"><span class="status st-draft">Draft</span><label class="switch sm"><input type="checkbox" aria-label="Show Dr. Elena Petrova on homepage"><span></span></label></div></div>
+            <button class="mcard-add"><i data-i="user-plus" class="i-22"></i>Add member</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="add-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="add-h">Add council member</h2><span class="sub">Members are linked to an existing researcher account</span></div></div>
+          <div class="form-section">
+            <div class="field"><span class="label">Researcher account</span>
+              <div class="picked"><span class="avatar av-s">EP</span><div class="stack grow"><span class="lbl-m c-heading">Dr. Elena Petrova</span><span class="b-xs c-muted">Principal Research Fellow · Chemistry · Bulgaria</span></div><button class="icon-btn" style="width:28px;height:28px;background:transparent" aria-label="Change account"><i data-i="x" class="i-16"></i></button></div>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2"><label for="m-pos">Council position</label><div class="control sm"><select id="m-pos"><option>Member, Global Research Council</option><option>Principal Research Fellow</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field"><label for="m-start">Term starts</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="m-start" value="01 Jan 2027"></div></div>
+              <div class="field"><label for="m-end">Term ends</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="m-end" value="31 Dec 2029"></div></div>
+              <div class="field span-2"><label for="m-subj">Subject shown on card</label><div class="control sm"><select id="m-subj"><option>Chemistry</option><option>Physics</option><option>Medical Science</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field span-2"><label for="m-bio">Short bio</label><div class="control sm textarea"><textarea id="m-bio" rows="3" style="min-height:72px">Analytical chemist working on green catalysis and laboratory safety standards; Principal Research Fellow at Research Floor since 2023.</textarea></div><div class="hint"><span>Shown on the council page</span><span>142 / 280</span></div></div>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="title"><span class="h5">Photo &amp; display</span></div>
+            <div class="photo-row"><div class="media-add"><i data-i="image" class="i-18"></i>Upload</div><div class="stack g-6"><label class="check"><input type="checkbox" checked>Use profile photo</label><span class="helper">Square image, at least 400 × 400 px</span></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="m-order">Display order</label><div class="control sm"><input id="m-order" value="10"></div></div>
+              <div class="field"><span class="label">Show on homepage</span><div class="row" style="height:38px"><label class="switch"><input type="checkbox" aria-label="Show on homepage"><span></span></label></div></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <div class="save-bar"><div class="msg"><span class="pulse"></span>Unsaved changes · Research Fellow designation, 1 new council member</div><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save changes <i data-i="save"></i></button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

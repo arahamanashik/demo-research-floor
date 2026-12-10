@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Guide — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .sg-hero { background: var(--ink); color: var(--on-dark-muted); padding: 72px 0 64px; position: relative; overflow: hidden; }
+  .sg-hero .globe-wrap { width: 420px; height: 420px; right: -60px; top: -40px; opacity: .7; }
+  .sg-sec { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .sg-sec > .container > h2 { margin-bottom: 8px; }
+  .sg-sec > .container > p { margin-bottom: 32px; }
+  .logo-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .logo-tile { height: 180px; border-radius: var(--r-xl); display: grid; place-items: center; border: 1px solid var(--border); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+  .sw { border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .sw .chip { height: 84px; }
+  .sw .meta { padding: 10px 12px; display: flex; flex-direction: column; }
+  .type-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--border); }
+  .demo { padding: 28px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .demo.dark { background: var(--navy); border-color: transparent; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .icon-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); text-align: center; }
+  .icon-cell span { font: 500 11px/14px var(--sans); color: var(--muted); word-break: break-word; }
+  @media (max-width: 860px) { .type-row { grid-template-columns: 1fr; gap: 6px; } .logo-tiles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="sg-hero on-dark">
+  <div class="globe-wrap" data-globe="small" aria-hidden="true"></div>
+  <div class="container stack g-20" style="position:relative">
+    <span data-logo="dark"></span>
+    <span class="overline overline-line">Design system · Aurora Editorial</span>
+    <h1 class="d-l" style="max-width:760px">Research Floor <em>style guide</em></h1>
+    <p class="b-l" style="max-width:620px">Editorial serif headlines, a clean Inter UI, an evolved brand azure with teal and amber accents, glass on dark, and soft bento cards. These tokens mirror the Figma “RF Tokens” variables.</p>
+    <div class="row g-12"><a class="btn btn-primary" href="index.html">All screens <i data-i="arrow-right"></i></a><a class="btn btn-glass" href="index.html">Open homepage</a></div>
+  </div>
+</header>
+
+<section class="sg-sec"><div class="container">
+  <h2 class="h1">Logo</h2><p class="b-m c-muted">Refreshed RF monogram — gradient disc with an orbit ring, paired with a serif wordmark and the tagline.</p>
+  <div class="logo-tiles">
+    <div class="logo-tile" style="background:#fff"><span data-logo="light"></span></div>
+    <div class="logo-tile" style="background:var(--ink);border-color:transparent"><span data-logo="dark"></span></div>
+  </div>
+</div></section>
+
+<section class="sg-sec"><div class="container">
+  <h2 class="h1">Color</h2><p class="b-m c-muted">Brand azure evolves the current site’s #2D9BC5 for continuity. Ink and navy carry the dark, editorial moments.</p>
+  <div class="swatches" id="swatches"></div>
+</div></section>
+
+<section class="sg-sec"><div class="container">
+  <h2 class="h1">Typography</h2><p class="b-m c-muted">Instrument Serif for display (italic for accent words) · Inter for headings, UI and body.</p>
+  <div class="type-row"><span class="lbl-s c-muted">Display XL · 96/96</span><span class="d-xl">Research <em>Floor</em></span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Display L · 68/72</span><span class="d-l">All <em>publications</em></span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Display M · 52/58</span><span class="d-m">How a paper gets <em>published</em></span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Display S · 38/44</span><span class="d-s">Research for bringing innovation.</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Heading H1 · Inter 32</span><span class="h1">Create your researcher account</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Heading H2 · Inter 24</span><span class="h2">Peer review record</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Heading H3 · Inter 20</span><span class="h3">Economic Growth and Innovation</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Body L · 18/28</span><span class="b-l">A global platform for researchers, academicians, professionals and innovators to share knowledge.</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Body S · 14/20</span><span class="b-s">Initial screening and subject relevance.</span></div>
+  <div class="type-row"><span class="lbl-s c-muted">Overline · 12 / +12%</span><span class="overline overline-line">Research subjects</span></div>
+</div></section>
+
+<section class="sg-sec"><div class="container stack g-20">
+  <div><h2 class="h1">Buttons</h2><p class="b-m c-muted" style="margin-top:8px">Pill buttons in three sizes. Primary for the main action, Accent reserved for donations.</p></div>
+  <div class="demo"><button class="btn btn-sm btn-primary">Primary</button><button class="btn btn-primary">Primary <i data-i="arrow-right"></i></button><button class="btn btn-lg btn-primary">Explore Publications <i data-i="arrow-right"></i></button><button class="btn btn-secondary">Secondary</button><button class="btn btn-ghost">Ghost link <i data-i="arrow-right"></i></button><button class="btn btn-accent">Donate Now <i data-i="heart"></i></button><button class="btn btn-danger">Reject</button></div>
+  <div class="demo dark"><button class="btn btn-ondark">On dark</button><button class="btn btn-glass">Glass</button><button class="btn btn-lg btn-glass">Join Research Floor</button><button class="icon-btn glass" aria-label="Search"><i data-i="search" class="i-18"></i></button></div>
+</div></section>
+
+<section class="sg-sec"><div class="container stack g-20">
+  <div><h2 class="h1">Publication status</h2><p class="b-m c-muted" style="margin-top:8px">All 13 statuses from the specification (section 6).</p></div>
+  <div class="demo">
+    <span class="status">Draft</span><span class="status st-submitted">Submitted</span><span class="status st-screening">Initial Screening</span><span class="status st-editorial">Under Editorial Review</span><span class="status st-peer">Under Peer Review</span><span class="status st-revision">Revision Required</span><span class="status st-resubmitted">Resubmitted</span><span class="status st-recommended">Recommended</span><span class="status st-awaiting">Awaiting Final Approval</span><span class="status st-approved">Approved</span><span class="status st-published">Published</span><span class="status st-rejected">Rejected</span><span class="status">Withdrawn</span>
+  </div>
+  <div class="demo"><span class="tag">Keyword</span><span class="tag tag-selected">Selected</span><span class="badge badge-success"><i data-i="shield-check"></i>Peer reviewed</span><span class="badge badge-teal"><i data-i="lock"></i>Open access</span><span class="avatar av-s">SK</span><span class="avatar">SK</span><span class="avatar av-l av-grad">MM</span><span class="avatar av-xl">RF</span></div>
+</div></section>
+
+<section class="sg-sec"><div class="container stack g-20">
+  <div><h2 class="h1">Form fields</h2></div>
+  <div class="demo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start">
+    <div class="field"><label>Full name *</label><div class="control"><input placeholder="e.g. Sarah Kim"></div></div>
+    <div class="field"><label>Email address *</label><div class="control focus"><input value="name@university.edu"></div><span class="helper">We’ll send a verification link</span></div>
+    <div class="field"><label>Country *</label><div class="control"><select><option>Select country</option></select><i data-i="chevron-down" class="i-18"></i></div></div>
+    <div class="stack g-12"><label class="check"><input type="checkbox">I confirm this work is original</label><label class="check"><input type="checkbox" checked>I agree to the publication policy</label></div>
+    <div class="dropzone"><span class="ibox ib-azure ib-round"><i data-i="upload"></i></span><span class="lbl-m c-heading">Drop your PDF or DOCX here</span><span class="b-xs c-muted">or browse files · up to 25 MB</span></div>
+  </div>
+</div></section>
+
+<section class="sg-sec"><div class="container stack g-20">
+  <div><h2 class="h1">Cards</h2></div>
+  <div class="grid-4" data-subjects="4" data-featured="Economics"></div>
+  <div class="grid-2">
+    <article class="pub-card"><div class="pub-meta"><span class="overline">Economics</span><span class="sep"></span><span class="b-xs c-muted">24 Nov 2026</span></div><h3 class="h3">Economic Growth and Innovation: Evidence from Emerging Economies</h3><span class="b-s">Dr. Sarah Kim, Tomás Herrera</span><div class="tags"><span class="tag">Innovation</span><span class="tag">R&amp;D policy</span></div><div class="pub-foot"><div class="row g-8"><span class="btn btn-sm btn-secondary">PDF <i data-i="download"></i></span><span class="btn btn-sm btn-ghost">Cite <i data-i="quote"></i></span></div><span class="doi"><i data-i="link" class="i-14"></i>DOI 10.59876/rf.2026.0158</span></div></article>
+    <div class="stat-card"><div class="row between"><span class="lbl-m c-muted">Total submissions</span><span class="ibox ib-36 ib-azure"><i data-i="file-text" class="i-18"></i></span></div><span class="stat-m">05</span><span class="b-xs c-muted">Since joining in 2024</span></div>
+  </div>
+</div></section>
+
+<section class="sg-sec" style="border-bottom:0"><div class="container">
+  <h2 class="h1">Icons</h2><p class="b-m c-muted">Lucide icon set (ISC licence), 1.75px stroke, used at 14–26px.</p>
+  <div class="icon-grid" id="icons"></div>
+</div></section>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var cs = getComputedStyle(document.documentElement);
+    var names = ['ink', 'navy', 'navy-700', 'azure', 'azure-600', 'azure-100', 'azure-50', 'teal', 'teal-600', 'teal-50', 'amber', 'amber-50', 'heading', 'body', 'muted', 'border', 'subtle', 'bg', 'surface', 'info', 'success', 'warning', 'danger', 'violet'];
+    document.getElementById('swatches').innerHTML = names.map(function (n) {
+      var v = cs.getPropertyValue('--' + n).trim();
+      return '<div class="sw"><div class="chip" style="background:var(--' + n + ')"></div><div class="meta"><span class="lbl-m c-heading">' + n + '</span><span class="b-xs c-muted">' + v + '</span></div></div>';
+    }).join('');
+    var ids = Array.prototype.map.call(document.querySelectorAll('symbol[id^="i-"]'), function (s) { return s.id.slice(2); });
+    document.getElementById('icons').innerHTML = ids.map(function (n) { return '<div class="icon-cell">' + RFicon(n, 'i-24 c-heading') + '<span>' + n + '</span></div>'; }).join('');
+  });
+</script>
+</body>
+</html>

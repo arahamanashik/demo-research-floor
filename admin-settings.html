@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .vnav { display: flex; flex-direction: column; gap: 2px; padding: 10px; }
+  .vnav button { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; text-align: left; color: var(--body); }
+  .vnav button .i { color: var(--muted); }
+  .vnav button span { display: flex; flex-direction: column; }
+  .vnav button b { font: 500 14px/20px var(--sans); }
+  .vnav button small { font-size: 12px; line-height: 16px; color: var(--muted); }
+  .vnav button:hover { background: var(--bg); }
+  .vnav button.on { background: var(--azure-50); color: var(--azure-600); }
+  .vnav button.on .i { color: var(--azure); }
+  .logos { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; gap: 12px; }
+  .logo-box { display: flex; flex-direction: column; border-radius: var(--r-md); border: 1px solid var(--border); overflow: hidden; }
+  .logo-box .pv { display: grid; place-items: center; height: 96px; background: var(--bg); }
+  .logo-box .pv.dark { background: var(--ink); }
+  .logo-box .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); font-size: 12px; line-height: 16px; color: var(--muted); }
+  .logo-box .meta b { font: 500 13px/18px var(--sans); color: var(--heading); }
+  .fav { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--grad-mark); color: #fff; font: 400 20px/1 var(--serif); }
+  .glyph-sq { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); flex: none; font: 700 15px/1 var(--sans); }
+  .setting .lead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .int-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .int { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
+  .int .kv { grid-template-columns: 110px minmax(0, 1fr); font-size: 13px; line-height: 18px; gap: 6px 12px; }
+  .tpl-row { gap: 12px; padding: 12px 20px; cursor: pointer; }
+  .vars { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vars span { padding: 3px 8px; border-radius: 6px; background: var(--violet-50); color: var(--violet); font: 500 12px/16px ui-monospace, Consolas, monospace; }
+  .backup { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--success-50); }
+  .backup .ibox { background: #fff; color: var(--success); }
+  .tbl-wrap { overflow-x: auto; }
+  @media (max-width: 1320px) { .vnav { flex-direction: row; flex-wrap: wrap; } .vnav button small { display: none; } }
+  @media (max-width: 760px) { .logos, .int-grid { grid-template-columns: 1fr; } }
+  .tpl-row { cursor: pointer; }
+  .tpl-row:focus-visible { outline: 2px solid var(--azure); outline-offset: -2px; }
+  .tpl-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 19px; }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="settings"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search settings…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>System</span><i data-i="chevron-right"></i><span>Settings</span></nav>
+          <h1 class="d-s">Platform <em>settings</em></h1>
+          <p class="b-m c-muted">Site identity, sign-in and security, email, integrations and data privacy</p>
+        </div>
+        <div class="actions"><a class="btn btn-sm btn-secondary" href="admin-audit.html">Change log <i data-i="history"></i></a></div>
+      </div>
+
+      <div class="split left" style="--aside:280px">
+        <nav class="panel sticky" aria-label="Settings sections">
+          <div class="vnav" role="tablist">
+            <button data-tab-to="general" class="on" role="tab"><i data-i="settings" class="i-18"></i><span><b>General</b><small>Identity, contact, maintenance</small></span></button>
+            <button data-tab-to="security" role="tab"><i data-i="shield-check" class="i-18"></i><span><b>Authentication &amp; security</b><small>Sign-in, 2FA, passwords, backups</small></span></button>
+            <button data-tab-to="email" role="tab"><i data-i="mail" class="i-18"></i><span><b>Email &amp; notifications</b><small>Sender and templates</small></span></button>
+            <button data-tab-to="integrations" role="tab"><i data-i="link" class="i-18"></i><span><b>Integrations</b><small>DOI, ORCID, Turnitin, storage</small></span></button>
+            <button data-tab-to="privacy" role="tab"><i data-i="lock" class="i-18"></i><span><b>Data &amp; privacy</b><small>Consent, requests, retention</small></span></button>
+          </div>
+        </nav>
+
+        <div class="stack g-24">
+          <!-- ============ GENERAL ============ -->
+          <section data-pane="general" class="stack g-24">
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Site identity</h2><span class="sub">Used in the header, footer, emails and certificates</span></div></div>
+              <div class="form-section">
+                <div class="form-grid">
+                  <div class="field"><label for="g-name">Site name</label><div class="control sm"><input id="g-name" value="Research Floor"></div></div>
+                  <div class="field"><label for="g-tag">Tagline</label><div class="control sm"><input id="g-tag" value="Research for bringing innovation"></div></div>
+                  <div class="field"><label for="g-lang">Default language</label><div class="control sm"><select id="g-lang"><option>English</option><option>বাংলা (Bangla)</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field"><label for="g-tz">Time zone</label><div class="control sm"><select id="g-tz"><option>(GMT+6) Asia/Dhaka</option><option>(GMT+0) UTC</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Logo &amp; favicon</span><span>SVG or PNG · the refreshed RF monogram</span></div>
+                <div class="logos">
+                  <div class="logo-box"><div class="pv"><span data-logo="light" data-class="logo-sm"></span></div><div class="meta"><span class="stack"><b>Light backgrounds</b>logo-light.svg</span><button class="btn btn-sm btn-ghost">Replace</button></div></div>
+                  <div class="logo-box"><div class="pv dark"><span data-logo="dark" data-class="logo-sm"></span></div><div class="meta"><span class="stack"><b>Dark backgrounds</b>logo-dark.svg</span><button class="btn btn-sm btn-ghost">Replace</button></div></div>
+                  <div class="logo-box"><div class="pv"><span class="fav">RF</span></div><div class="meta"><span class="stack"><b>Favicon</b>512 × 512</span><button class="btn btn-sm btn-ghost">Replace</button></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Contact &amp; social</h2><span class="sub">Shown in the footer and on the Contact Us page</span></div></div>
+              <div class="form-section">
+                <div class="form-grid">
+                  <div class="field"><label for="c-mail">Contact email</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="c-mail" value="info@researchfloor.com"></div></div>
+                  <div class="field"><label for="c-phone">Phone</label><div class="control sm"><input id="c-phone" placeholder="+880 1XXX-XXXXXX"></div></div>
+                  <div class="field span-2"><label for="c-addr">Address</label><div class="control sm"><i data-i="map-pin" class="i-16"></i><input id="c-addr" value="Dhaka, Bangladesh"></div></div>
+                  <div class="field"><label for="c-fb">Facebook</label><div class="control sm"><i data-i="facebook" class="i-16"></i><input id="c-fb" value="facebook.com/researchfloor"></div></div>
+                  <div class="field"><label for="c-li">LinkedIn</label><div class="control sm"><i data-i="linkedin" class="i-16"></i><input id="c-li" value="linkedin.com/company/researchfloor"></div></div>
+                  <div class="field"><label for="c-x">X</label><div class="control sm"><span class="prefix" style="font-weight:700;color:var(--heading)">X</span><input id="c-x" value="x.com/researchfloor"></div></div>
+                  <div class="field"><label for="c-copy">Footer copyright</label><div class="control sm"><input id="c-copy" value="© 2015–2026 Research Floor. All rights reserved."></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Maintenance mode</h2><span class="sub">Visitors see a notice · admins can still sign in</span></div><label class="switch"><input type="checkbox" aria-label="Maintenance mode"><span></span></label></div>
+              <div class="form-section">
+                <div class="field"><label for="m-msg">Message shown to visitors</label><div class="control sm textarea"><textarea id="m-msg" rows="2" style="min-height:56px">We’re upgrading Research Floor and will be back shortly. Submissions in progress are saved.</textarea></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ SECURITY ============ -->
+          <section data-pane="security" class="stack g-24" hidden>
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Sign-in methods</h2><span class="sub">Options on the Log in and Register pages</span></div></div>
+              <div class="panel-body stack">
+                <div class="setting"><div class="lead"><span class="glyph-sq"><i data-i="mail" class="i-16"></i></span><div class="txt"><b>Email &amp; password</b><span>Always available for reviewers and admins</span></div></div><label class="switch"><input type="checkbox" checked aria-label="Email sign-in"><span></span></label></div>
+                <div class="setting"><div class="lead"><span class="glyph-sq" style="color:#4285F4">G</span><div class="txt"><b>Google</b><span>OAuth app connected</span></div></div><label class="switch"><input type="checkbox" checked aria-label="Google sign-in"><span></span></label></div>
+                <div class="setting"><div class="lead"><span class="glyph-sq" style="color:#1877F2"><i data-i="facebook" class="i-16"></i></span><div class="txt"><b>Facebook</b><span>OAuth app connected</span></div></div><label class="switch"><input type="checkbox" checked aria-label="Facebook sign-in"><span></span></label></div>
+                <div class="setting"><div class="lead"><span class="glyph-sq">X</span><div class="txt"><b>X</b><span>OAuth app connected</span></div></div><label class="switch"><input type="checkbox" checked aria-label="X sign-in"><span></span></label></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Account security</h2></div></div>
+              <div class="form-section">
+                <div class="setting" style="padding-top:0"><div class="txt"><b>Email verification required</b><span>New accounts can’t submit or review until verified</span></div><label class="switch"><input type="checkbox" checked aria-label="Email verification"><span></span></label></div>
+                <div class="field"><span class="label">Two-factor authentication required for</span>
+                  <div class="chips-control"><span class="chip">Super Admin<i data-i="x"></i></span><span class="chip">Final Approving Editor<i data-i="x"></i></span><span class="chip">Research Fellow<i data-i="x"></i></span><span class="chip">Principal Research Fellow<i data-i="x"></i></span><input placeholder="Add role…" aria-label="Add role"></div>
+                  <span class="helper">Optional for researchers and peer reviewers</span>
+                </div>
+                <div class="form-grid cols-3">
+                  <div class="field"><label for="s-len">Minimum password length</label><div class="control sm"><input id="s-len" value="10"><span class="suffix">characters</span></div></div>
+                  <div class="field"><label for="s-adm">Admin session timeout</label><div class="control sm"><input id="s-adm" value="30"><span class="suffix">minutes</span></div></div>
+                  <div class="field"><label for="s-usr">Researcher session</label><div class="control sm"><input id="s-usr" value="14"><span class="suffix">days</span></div></div>
+                </div>
+                <div class="row g-24 wrap"><label class="check"><input type="checkbox" checked>Require a number</label><label class="check"><input type="checkbox" checked>Require a symbol</label><label class="check"><input type="checkbox" checked>Lock after 5 failed attempts</label></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Backups</h2><span class="sub">Encrypted database and file backups</span></div><button class="btn btn-sm btn-secondary">Run backup now <i data-i="database"></i></button></div>
+              <div class="form-section">
+                <div class="backup"><span class="ibox ib-36"><i data-i="circle-check" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Last backup succeeded</span><span class="b-xs c-muted">Today, 02:00 (GMT+6) · 4.2 GB · stored in AWS S3, encrypted</span></div></div>
+                <div class="form-grid cols-3">
+                  <div class="field"><label for="b-freq">Schedule</label><div class="control sm"><select id="b-freq"><option>Daily</option><option>Every 12 hours</option><option>Weekly</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field"><label for="b-time">Time</label><div class="control sm"><i data-i="clock" class="i-16"></i><input id="b-time" value="02:00"></div></div>
+                  <div class="field"><label for="b-ret">Keep backups for</label><div class="control sm"><input id="b-ret" value="30"><span class="suffix">days</span></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ EMAIL ============ -->
+          <section data-pane="email" class="stack g-24" hidden>
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Sender</h2><span class="sub">Transactional email via SMTP</span></div><span class="status st-live">Connected</span></div>
+              <div class="form-section">
+                <div class="form-grid cols-3">
+                  <div class="field"><label for="e-name">From name</label><div class="control sm"><input id="e-name" value="Research Floor"></div></div>
+                  <div class="field"><label for="e-from">From address</label><div class="control sm"><input id="e-from" value="postmaster@researchfloor.com"></div></div>
+                  <div class="field"><label for="e-reply">Reply-to</label><div class="control sm"><input id="e-reply" value="info@researchfloor.com"></div></div>
+                  <div class="field"><label for="e-sig">Signature</label><div class="control sm"><input id="e-sig" value="Sincerely, Admin Officer, Research Floor"></div></div>
+                  <div class="field span-2"><label for="e-note">Footer note</label><div class="control sm"><input id="e-note" value="Note: This is an auto-generated email. Please do not reply to it."></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="split" style="--aside:360px">
+              <div class="panel">
+                <div class="panel-head"><div class="stack"><span class="overline">Editing template</span><h2 class="h4" id="tpl-name">Submission received</h2></div><button class="btn btn-sm btn-secondary" type="button" data-toast="Test email sent to your admin address">Send test <i data-i="send"></i></button></div>
+                <div class="form-section">
+                  <div class="field"><label for="t-subj">Subject line</label><div class="control sm"><input id="t-subj" value="Thank you for your submission"></div></div>
+                  <div class="field"><span class="label">Message</span>
+                    <div class="rte">
+                      <div class="rte-bar" role="toolbar" aria-label="Formatting"><button aria-label="Bold"><i data-i="bold" class="i-16"></i></button><button aria-label="Italic"><i data-i="italic" class="i-16"></i></button><span class="sep"></span><button aria-label="Bulleted list"><i data-i="list" class="i-16"></i></button><button aria-label="Link"><i data-i="link-2" class="i-16"></i></button></div>
+                      <div class="rte-body" contenteditable="true" id="tpl-body"><p>Greetings from Research Floor!</p><p>Thank you very much for submitting your research paper to Research Floor. After evaluation, we will inform you whether we are going to publish it.</p></div>
+                      <div class="rte-foot tpl-foot"><span>Sincerely,<br>Admin Officer<br>Research Floor</span><span class="c-muted">Note: This is an auto-generated email. Please do not reply to it.</span></div>
+                    </div>
+                  </div>
+                  <div class="field"><span class="label">Variables</span><div class="vars"><span>{{author_name}}</span><span>{{paper_title}}</span><span>{{submission_id}}</span><span>{{subject}}</span><span>{{dashboard_link}}</span></div></div>
+                </div>
+              </div>
+              <div class="panel clip">
+                <div class="panel-head"><h2 class="h5">Templates</h2></div>
+                <div>
+                  <div class="list-row tpl-row" data-tpl="welcome" tabindex="0" role="button"><span class="ibox ib-32 ib-azure"><i data-i="user-plus" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Registration welcome</span><span class="b-xs c-muted">Every new user · on registration</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row sel" data-tpl="submission" tabindex="0" role="button"><span class="ibox ib-32 ib-azure"><i data-i="inbox" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Submission received</span><span class="b-xs c-muted">Writer · on submit</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row" data-tpl="apply" tabindex="0" role="button"><span class="ibox ib-32 ib-violet"><i data-i="users" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Application received</span><span class="b-xs c-muted">Other users · on apply</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row" data-tpl="partner" tabindex="0" role="button"><span class="ibox ib-32 ib-teal"><i data-i="handshake" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Partner application received</span><span class="b-xs c-muted">Associate Institute / Organization · on apply</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row" data-tpl="role" tabindex="0" role="button"><span class="ibox ib-32 ib-amber"><i data-i="mail" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Role-specific guideline</span><span class="b-xs c-muted">Other users · sent individually by admin</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row" data-tpl="revision" tabindex="0" role="button"><span class="ibox ib-32 ib-warning"><i data-i="rotate-ccw" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Revision requested</span><span class="b-xs c-muted">Writer · on decision</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                  <div class="list-row tpl-row" data-tpl="published" tabindex="0" role="button"><span class="ibox ib-32 ib-success"><i data-i="book-open" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Paper published</span><span class="b-xs c-muted">Writer · on publish</span></div><label class="switch sm"><input type="checkbox" checked aria-label="Enabled"><span></span></label></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ INTEGRATIONS ============ -->
+          <section data-pane="integrations" class="int-grid" hidden>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#0F2238">DOI</span><div class="stack grow"><span class="lbl-m c-heading">Crossref DOI</span><span class="b-xs c-muted">Registers a DOI for every published paper</span></div><span class="status st-live">Connected</span></div><dl class="kv"><dt>DOI prefix</dt><dd>10.59876</dd><dt>Registered</dt><dd>1,284 DOIs in 2026</dd></dl><button class="btn btn-sm btn-secondary" style="align-self:flex-start">Configure</button></div>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#14A396">iD</span><div class="stack grow"><span class="lbl-m c-heading">ORCID</span><span class="b-xs c-muted">Verified authorship and public profiles</span></div><span class="status st-live">Connected</span></div><dl class="kv"><dt>API</dt><dd>Member API · read &amp; update</dd><dt>Linked iDs</dt><dd>3,912 researchers</dd></dl><button class="btn btn-sm btn-secondary" style="align-self:flex-start">Configure</button></div>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#1E3A5C">T</span><div class="stack grow"><span class="lbl-m c-heading">Turnitin</span><span class="b-xs c-muted">Plagiarism and similarity reports</span></div><span class="status st-live">Connected</span></div><dl class="kv"><dt>Runs at</dt><dd>Submission desk checks (stage 02)</dd><dt>Limit</dt><dd>Similarity below 15%</dd></dl><button class="btn btn-sm btn-secondary" style="align-self:flex-start">Configure</button></div>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#B7791F"><i data-i="cloud-upload" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">AWS S3 storage</span><span class="b-xs c-muted">Manuscripts, PDFs, images and backups</span></div><span class="status st-live">Connected</span></div><dl class="kv"><dt>Region</dt><dd>ap-south-1 · encrypted</dd><dt>Used</dt><dd>182 GB</dd></dl><button class="btn btn-sm btn-secondary" style="align-self:flex-start">Configure</button></div>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#7C3AED"><i data-i="chart-line" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Website analytics</span><span class="b-xs c-muted">Visitor and download statistics</span></div><span class="status st-draft">Not connected</span></div><dl class="kv"><dt>Status</dt><dd>Reports use internal counts only</dd></dl><button class="btn btn-sm btn-primary" style="align-self:flex-start">Connect</button></div>
+            <div class="int"><div class="row g-12"><span class="logo-sq" style="background:#1C8EC9"><i data-i="mail" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Transactional email</span><span class="b-xs c-muted">SMTP for notifications and receipts</span></div><span class="status st-live">Connected</span></div><dl class="kv"><dt>Sent (30 days)</dt><dd>18,240 emails · 99.6% delivered</dd></dl><button class="btn btn-sm btn-secondary" style="align-self:flex-start">Configure</button></div>
+          </section>
+
+          <!-- ============ PRIVACY ============ -->
+          <section data-pane="privacy" class="stack g-24" hidden>
+            <div class="panel">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Consent</h2><span class="sub">Shown at registration and on public profiles</span></div></div>
+              <div class="form-section">
+                <div class="field"><label for="p-consent">Registration consent text</label><div class="control sm textarea"><textarea id="p-consent" rows="3" style="min-height:72px">I agree to the Terms of Use, Privacy Policy and Publication Policy, and to Research Floor storing my details to manage submissions and reviews.</textarea></div></div>
+                <div class="stack">
+                  <div class="setting"><div class="txt"><b>Public profiles only with permission</b><span>A researcher’s profile is highlighted only after they opt in</span></div><label class="switch"><input type="checkbox" checked aria-label="Profiles need permission"><span></span></label></div>
+                  <div class="setting"><div class="txt"><b>Cookie banner</b><span>Analytics cookies load only after consent</span></div><label class="switch"><input type="checkbox" checked aria-label="Cookie banner"><span></span></label></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel clip">
+              <div class="panel-head"><div class="stack"><h2 class="h4">Data requests</h2><span class="sub">Export or delete personal data on request</span></div><span class="badge badge-subtle">2 open</span></div>
+              <div class="tbl-wrap">
+                <table class="table compact">
+                  <thead><tr><th>Requested by</th><th>Type</th><th>Received</th><th>Status</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td class="lbl-m c-heading">Dr. Kofi Boateng</td><td class="b-s">Data export</td><td class="b-s c-muted nowrap">6 Dec 2026</td><td><span class="status st-pending">Pending</span></td><td><button class="btn btn-sm btn-secondary">Prepare export</button></td></tr>
+                    <tr><td class="lbl-m c-heading">Guest donor · n.rahman@…</td><td class="b-s">Delete account</td><td class="b-s c-muted nowrap">4 Dec 2026</td><td><span class="status st-pending">Pending</span></td><td><button class="btn btn-sm btn-secondary">Review</button></td></tr>
+                    <tr><td class="lbl-m c-heading">Dr. Tahmina Sultana</td><td class="b-s">Data export</td><td class="b-s c-muted nowrap">21 Nov 2026</td><td><span class="status st-live">Completed</span></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2 class="h4">Retention</h2></div>
+              <div class="form-section">
+                <div class="form-grid cols-3">
+                  <div class="field"><label for="r-audit">Audit logs</label><div class="control sm"><input id="r-audit" value="7"><span class="suffix">years</span></div></div>
+                  <div class="field"><label for="r-del">Anonymise deleted accounts after</label><div class="control sm"><input id="r-del" value="30"><span class="suffix">days</span></div></div>
+                  <div class="field"><label for="r-rej">Rejected manuscripts</label><div class="control sm"><input id="r-rej" value="2"><span class="suffix">years</span></div></div>
+                </div>
+                <div class="note-box"><i data-i="info"></i><span>Published papers, approval records and e-signatures are kept permanently for the scholarly record.</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="save-bar"><span class="msg"><span class="pulse"></span>Unsaved changes to settings</span><div class="row g-6"><button class="btn-text">Discard</button><button class="btn btn-sm btn-ondark">Save settings</button></div></div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // email templates follow the client's User Guideline; click a template to edit it
+  (function () {
+    var T = {"welcome": ["Registration welcome", "Welcome to Research Floor", "<p>Greetings from Research Floor!</p><p>Thank you very much for registering at Research Floor. We hope you enjoy being with us.</p>"], "submission": ["Submission received", "Thank you for your submission", "<p>Greetings from Research Floor!</p><p>Thank you very much for submitting your research paper to Research Floor. After evaluation, we will inform you whether we are going to publish it.</p>"], "apply": ["Application received", "Thank you for applying", "<p>Greetings from Research Floor!</p><p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>"], "partner": ["Partner application received", "Thank you for applying", "<p>Greetings from Research Floor!</p><p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>"], "role": ["Role-specific guideline", "Your guideline as {{role_name}}", "<p>Dear {{applicant_name}},</p><p>Please find below the details of your role as <b>{{role_name}}</b> at Research Floor: responsibilities, access and next steps.</p><p>{{role_details}}</p>"], "revision": ["Revision requested", "Revision requested \u00b7 {{submission_id}}", "<p>Dear {{author_name}},</p><p>The reviewers have asked for a revision of <b>{{paper_title}}</b>. Please upload your revised manuscript by {{due_date}} from your dashboard.</p>"], "published": ["Paper published", "Your paper is published \u00b7 {{publication_id}}", "<p>Dear {{author_name}},</p><p>Your paper <b>{{paper_title}}</b> is now published on Research Floor with publication ID {{publication_id}}.</p>"]};
+    function pick(row) {
+      var t = T[row.getAttribute('data-tpl')]; if (!t) return;
+      document.querySelectorAll('.tpl-row').forEach(function (r) { r.classList.toggle('sel', r === row); });
+      document.getElementById('tpl-name').textContent = t[0]; document.getElementById('t-subj').value = t[1]; document.getElementById('tpl-body').innerHTML = t[2];
+    }
+    document.addEventListener('click', function (e) { var r = e.target.closest('.tpl-row'); if (r && !e.target.closest('.switch')) pick(r); });
+    document.addEventListener('keydown', function (e) { var r = e.target.closest && e.target.closest('.tpl-row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(r); } });
+  })();
+</script>
+</body>
+</html>

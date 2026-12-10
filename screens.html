@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All screens · Research Floor — Design Concept 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .cover { position: relative; overflow: hidden; background: var(--ink); color: var(--on-dark-muted); padding: 40px 0 80px; isolation: isolate; }
+  .cover .blob { z-index: -1; }
+  .cover .globe-wrap { width: 560px; height: 560px; right: -80px; top: 20px; z-index: -1; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+  .fact { padding: 20px; border-radius: var(--r-lg); background: var(--glass-04); border: 1px solid var(--glass-10); display: flex; flex-direction: column; gap: 6px; }
+  .group { padding: 64px 0 8px; }
+  .group h2 { margin-bottom: 24px; }
+  .screens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .screen { display: flex; flex-direction: column; border-radius: var(--r-xl); overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+  .screen:hover { transform: translateY(-4px); box-shadow: var(--sh-elev); }
+  .screen .thumb { aspect-ratio: 16 / 10; background: var(--subtle) center top / cover no-repeat; border-bottom: 1px solid var(--border); }
+  .screen .body { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .note { margin: 64px 0 96px; padding: 24px 28px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); display: flex; gap: 16px; align-items: flex-start; }
+  @media (max-width: 1000px) { .screens { grid-template-columns: repeat(2, 1fr); } .facts { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .screens { grid-template-columns: 1fr; } .cover .globe-wrap { opacity: .4; } }
+</style>
+</head>
+<body data-no-bar>
+<header class="cover on-dark">
+  <span class="blob" style="width:900px;height:700px;right:-200px;top:-300px;background:rgba(28,142,201,.4)"></span>
+  <span class="blob" style="width:600px;height:500px;left:-200px;bottom:-250px;background:rgba(61,214,198,.18)"></span>
+  <div class="globe-wrap" data-globe aria-hidden="true"></div>
+  <div class="container">
+    <span data-logo="dark"></span>
+    <div class="stack g-20" style="margin-top:72px;max-width:760px">
+      <span class="overline overline-line">Design concept · December 2026 · for approval</span>
+      <h1 class="d-xl">A modern <em class="grad">Research Floor</em></h1>
+      <p class="b-l">An upgraded design concept for researchfloor.com, based on the Research Floor specification and Scope of Work. Direction: <b class="c-white">Aurora Editorial</b> — editorial serif headlines, deep-navy aurora hero with a living globe-and-network motif, an evolved brand azure with teal and amber accents, and calm bento layouts.</p>
+      <div class="row wrap g-12">
+        <a class="btn btn-lg btn-primary" href="index.html">Open the homepage <i data-i="arrow-right"></i></a>
+        <a class="btn btn-lg btn-glass" href="mobile.html">Mobile previews</a>
+        <a class="btn btn-lg btn-glass" href="#admin">Admin panel</a>
+        <a class="btn btn-lg btn-glass" href="https://www.figma.com/design/42tLJfqnF7WbzhWmeeodXc" target="_blank" rel="noopener">Figma file <i data-i="arrow-up-right"></i></a>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="stat-m">38</span><span class="b-s">screens &amp; states</span></div>
+      <div class="fact"><span class="stat-m">16</span><span class="b-s">research subjects covered</span></div>
+      <div class="fact"><span class="stat-m">13</span><span class="b-s">publication statuses designed</span></div>
+      <div class="fact"><span class="stat-m">8</span><span class="b-s">peer-review stages visualised</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="group">
+    <h2 class="h1">Public website</h2>
+    <div class="screens">
+      <a class="screen" href="index.html"><div class="thumb" style="background-image:url(assets/img/thumbs/home-globe.jpg)"></div><div class="body"><span class="h4">Homepage · interactive globe (entry point)</span><span class="b-s c-muted">D3 globe you can spin; click a country (or pick one) to see its researchers. Opens at <code>index.html</code>; try <code>index.html?country=050</code>.</span></div></a>
+      <a class="screen" href="home.html"><div class="thumb" style="background-image:url(assets/img/thumbs/home.jpg)"></div><div class="body"><span class="h4">Homepage · classic</span><span class="b-s c-muted">Hero, 16 subjects, latest papers, mission &amp; what we do, council, workflow, network, news, tourism, donate, footer.</span></div></a>
+      <a class="screen" href="mobile.html"><div class="thumb" style="background-image:url(assets/img/thumbs/mobile.jpg)"></div><div class="body"><span class="h4">Mobile previews</span><span class="b-s c-muted">Homepage, open menu, subject page and paper detail at 390 px.</span></div></a>
+      <a class="screen" href="subject-economics.html"><div class="thumb" style="background-image:url(assets/img/thumbs/subject.jpg)"></div><div class="body"><span class="h4">Subject — Economics</span><span class="b-s c-muted">Dynamic subject page with View All / Apply for Publication, tabs, contributors and guidelines.</span></div></a>
+      <a class="screen" href="publications.html"><div class="thumb" style="background-image:url(assets/img/thumbs/publications.jpg)"></div><div class="body"><span class="h4">Publications</span><span class="b-s c-muted">Search, filters by subject, year, type and access, result cards and pagination.</span></div></a>
+      <a class="screen" href="paper.html"><div class="thumb" style="background-image:url(assets/img/thumbs/paper.jpg)"></div><div class="body"><span class="h4">Paper detail</span><span class="b-s c-muted">Abstract, keywords, DOI, citation formats, metrics and the signed peer-review record.</span></div></a>
+      <a class="screen" href="styleguide.html"><div class="thumb" style="background-image:url(assets/img/thumbs/styleguide.jpg)"></div><div class="body"><span class="h4">Style guide</span><span class="b-s c-muted">Logo, color, type, buttons, statuses, form fields, cards and icons.</span></div></a>
+    </div>
+  </section>
+  <section class="group">
+    <h2 class="h1">Network, events &amp; support</h2>
+    <p class="b-l c-muted" style="max-width:760px;margin:-8px 0 24px">Pages behind every homepage and footer link, plus the client’s User Guideline flows: applying for a role, donating by message, and the help centre.</p>
+    <div class="screens">
+      <a class="screen" href="help.html"><div class="thumb" style="background-image:url(assets/img/thumbs/help.jpg)"></div><div class="body"><span class="h4">Help centre · User Guideline</span><span class="b-s c-muted">The client’s guideline for viewers, writers, reviewers, other users, donors and partners, plus FAQ, research guidelines, publication policy and contact. Try <code>help.html?role=editors#other-users</code>.</span></div></a>
+      <a class="screen" href="council.html"><div class="thumb" style="background-image:url(assets/img/thumbs/council.jpg)"></div><div class="body"><span class="h4">Global Research Council</span><span class="b-s c-muted">All council members with subject filter and search, the editors panel and the seven positions. <code>?subject=ICT</code></span></div></a>
+      <a class="screen" href="member.html?id=mohammad-musa"><div class="thumb" style="background-image:url(assets/img/thumbs/member.jpg)"></div><div class="body"><span class="h4">Council member profile</span><span class="b-s c-muted">Biography, facts, expertise and council role for one member, with previous / next. <code>?id=belinda-wong</code></span></div></a>
+      <a class="screen" href="apply.html"><div class="thumb" style="background-image:url(assets/img/thumbs/apply.jpg)"></div><div class="body"><span class="h4">Apply to join</span><span class="b-s c-muted">Choose a position, accept the Terms &amp; Conditions, send the application form and see the auto-generated email. <code>?role=principal-research-fellow</code></span></div></a>
+      <a class="screen" href="donate.html"><div class="thumb" style="background-image:url(assets/img/thumbs/donate.jpg)"></div><div class="body"><span class="h4">Donate</span><span class="b-s c-muted">Donation note → OK. Proceed → financial contribution message; the team contacts the donor to complete it. <code>?amount=100</code></span></div></a>
+      <a class="screen" href="directory.html"><div class="thumb" style="background-image:url(assets/img/thumbs/directory.jpg)"></div><div class="body"><span class="h4">Institutes &amp; organizations</span><span class="b-s c-muted">Public directory with filters and the partner application form. <code>?type=orgs</code>, <code>#register</code></span></div></a>
+      <a class="screen" href="news.html"><div class="thumb" style="background-image:url(assets/img/thumbs/news.jpg)"></div><div class="body"><span class="h4">News, awards, programs &amp; events</span><span class="b-s c-muted">Tabbed hub with award nominations. <code>?tab=awards#nominate</code></span></div></a>
+      <a class="screen" href="event.html"><div class="thumb" style="background-image:url(assets/img/thumbs/event.jpg)"></div><div class="body"><span class="h4">Event detail</span><span class="b-s c-muted">Global Research Conference 2027: programme, speakers and registration with a calendar file.</span></div></a>
+      <a class="screen" href="article.html"><div class="thumb" style="background-image:url(assets/img/thumbs/article.jpg)"></div><div class="body"><span class="h4">News article</span><span class="b-s c-muted">Article template with related news. <code>?id=</code> switches the story.</span></div></a>
+      <a class="screen" href="tourism.html"><div class="thumb" style="background-image:url(assets/img/thumbs/tourism.jpg)"></div><div class="body"><span class="h4">Enlightening the Tourism</span><span class="b-s c-muted">Famous places, country profiles and hotels, motels &amp; restaurants.</span></div></a>
+      <a class="screen" href="profile.html"><div class="thumb" style="background-image:url(assets/img/thumbs/profile.jpg)"></div><div class="body"><span class="h4">Researcher profile</span><span class="b-s c-muted">Public profile and account settings. <code>?tab=settings</code>, <code>?r=050-3</code> for globe researchers.</span></div></a>
+    </div>
+  </section>
+  <section class="group">
+    <h2 class="h1">Publishing &amp; dashboards</h2>
+    <div class="screens">
+      <a class="screen" href="auth.html"><div class="thumb" style="background-image:url(assets/img/thumbs/auth.jpg)"></div><div class="body"><span class="h4">Register / Log in</span><span class="b-s c-muted">All registration fields, Google / Facebook / X sign-in, email verification note. <span class="c-azure">?tab=login</span> for login.</span></div></a>
+      <a class="screen" href="subject-economics.html#modal"><div class="thumb" style="background-image:url(assets/img/thumbs/modal.jpg)"></div><div class="body"><span class="h4">Apply — login gate</span><span class="b-s c-muted">“Apply for Publication” checks login status before opening the submission form.</span></div></a>
+      <a class="screen" href="submit.html"><div class="thumb" style="background-image:url(assets/img/thumbs/submit.jpg)"></div><div class="body"><span class="h4">Submission wizard</span><span class="b-s c-muted">5 steps, all 15 submission fields, auto-generated Submission ID and the submission rules.</span></div></a>
+      <a class="screen" href="dashboard.html"><div class="thumb" style="background-image:url(assets/img/thumbs/dashboard.jpg)"></div><div class="body"><span class="h4">Researcher dashboard</span><span class="b-s c-muted">10 dashboard features, stats, papers table with statuses, tracker, revision alert, certificates.</span></div></a>
+      <a class="screen" href="reviewer.html"><div class="thumb" style="background-image:url(assets/img/thumbs/reviewer.jpg)"></div><div class="body"><span class="h4">Editorial review desk</span><span class="b-s c-muted">8 reviewer queues, 8-stage tracker, assessment, comments, 5 reviewer actions and audit trail.</span></div></a>
+    </div>
+  </section>
+  <section class="group" id="admin">
+    <h2 class="h1">Admin panel</h2>
+    <p class="b-m c-muted" style="margin:-12px 0 24px;max-width:760px">Every place where an admin enters or approves data, following the 20 admin modules in the specification (§12). The sidebar on each screen links to all the others.</p>
+    <div class="screens">
+      <a class="screen" href="admin.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin.jpg)"></div><div class="body"><span class="h4">Dashboard &amp; analytics</span><span class="b-s c-muted">Platform KPIs, approvals inbox, quick create, submissions and workflow charts, content health, recent activity.</span></div></a>
+      <a class="screen" href="admin-content.html?type=events"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-content.jpg)"></div><div class="body"><span class="h4">News, awards, programs &amp; events</span><span class="b-s c-muted">One editor for all four: title, cover, description, dates, location, organizer, registration, publishing status.</span></div></a>
+      <a class="screen" href="admin-cms.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-cms.jpg)"></div><div class="body"><span class="h4">Website CMS</span><span class="b-s c-muted">Homepage section order and visibility, hero and CTA editor, static pages, navigation, footer and media library.</span></div></a>
+      <a class="screen" href="admin-tourism.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-tourism.jpg)"></div><div class="body"><span class="h4">Tourism</span><span class="b-s c-muted">Country profiles, tourist places, hotels and motels, restaurants.</span></div></a>
+      <a class="screen" href="admin-directory.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-directory.jpg)"></div><div class="body"><span class="h4">Institutes &amp; organizations</span><span class="b-s c-muted">Application queue and review form with approval before public listing. <span class="c-azure">?type=orgs</span> for organizations.</span></div></a>
+      <a class="screen" href="admin-publications.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-publications.jpg)"></div><div class="body"><span class="h4">Publications</span><span class="b-s c-muted">Admin-controlled publishing: publication ID, DOI, volume and issue, reviewers, final approval record.</span></div></a>
+      <a class="screen" href="admin-workflow.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-workflow.jpg)"></div><div class="body"><span class="h4">Review workflow</span><span class="b-s c-muted">Configure the 8 stages: responsible designation, SLAs, blind review, reviewer assignment rules, escalation.</span></div></a>
+      <a class="screen" href="admin-subjects.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-subjects.jpg)"></div><div class="body"><span class="h4">Subjects</span><span class="b-s c-muted">Add, order and hide subjects. Description, guidelines, subject editors and reviewer pool.</span></div></a>
+      <a class="screen" href="admin-users.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-users.jpg)"></div><div class="body"><span class="h4">Users</span><span class="b-s c-muted">All registered users, verification, roles and designations, invitations and suspensions.</span></div></a>
+      <a class="screen" href="admin-council.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-council.jpg)"></div><div class="body"><span class="h4">Positions &amp; council</span><span class="b-s c-muted">Unlimited designations, reporting lines, approval authority, and Global Research Council members.</span></div></a>
+      <a class="screen" href="admin-roles.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-roles.jpg)"></div><div class="body"><span class="h4">Roles &amp; permissions</span><span class="b-s c-muted">Permission matrix for the 9 roles, from Researcher to Super Admin.</span></div></a>
+      <a class="screen" href="admin-finance.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-finance.jpg)"></div><div class="body"><span class="h4">Donations &amp; fees</span><span class="b-s c-muted">Campaigns and donations. <span class="c-azure">?tab=fees</span> for Phase 1 free publishing, Phase 2 paid services and payment gateways.</span></div></a>
+      <a class="screen" href="admin-audit.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-audit.jpg)"></div><div class="body"><span class="h4">Audit logs</span><span class="b-s c-muted">Read-only log of every admin action, with filters and a before/after view.</span></div></a>
+      <a class="screen" href="admin-settings.html"><div class="thumb" style="background-image:url(assets/img/thumbs/admin-settings.jpg)"></div><div class="body"><span class="h4">Settings</span><span class="b-s c-muted">General site settings, sign-in and security, email templates, integrations (DOI, ORCID, Turnitin), data and privacy.</span></div></a>
+    </div>
+  </section>
+  <div class="note">
+    <span class="ibox ib-azure"><i data-i="message-square" class="i-22"></i></span>
+    <div class="stack g-4"><span class="h4">About the content</span><span class="b-s c-muted">Statistics, paper titles, authors and dates are sample data for the concept. Global Research Council member names (formerly “Board of Research”) come from the current researchfloor.com. Mission and Vision use the polished wording from the specification. Partner logos are placeholders.</span></div>
+  </div>
+</main>
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

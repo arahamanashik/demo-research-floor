@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Research Council — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  /* hero */
+  .d-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .d-hero .glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(140px); pointer-events: none; }
+  .d-hero .g1 { width: 820px; height: 620px; right: -160px; top: -300px; background: rgba(28, 142, 201, .42); }
+  .d-hero .g2 { width: 600px; height: 460px; left: -240px; bottom: -320px; background: rgba(61, 214, 198, .18); }
+  .d-hero .gridbg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 80px 80px; -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); }
+  .d-hero-body { display: flex; flex-direction: column; gap: 28px; padding: 40px 0 56px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; }
+  .crumbs a:hover { color: #fff; }
+  .hero-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .faces { display: flex; align-items: center; gap: 14px; }
+  .faces .stack-img { display: flex; }
+  .faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--ink); }
+  .faces img + img { margin-left: -12px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
+  .kpis div { padding: 16px 20px; border-radius: var(--r-lg); background: var(--glass-04); border: 1px solid var(--glass-10); display: flex; flex-direction: column; gap: 2px; }
+  .kpis b { font: 400 32px/36px var(--serif); color: #fff; }
+
+  /* members */
+  .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 20px; }
+  .toolbar .searchbar { flex: 1 1 320px; padding: 10px 18px; }
+  .subj-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+  .subj-filter button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); font: 500 13px/18px var(--sans); color: var(--body); cursor: pointer; transition: background .15s, border-color .15s; }
+  .subj-filter button .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .subj-filter button:hover { border-color: var(--azure-100); }
+  .subj-filter button[aria-pressed="true"] { background: var(--azure-50); border-color: var(--azure); color: var(--azure-600); }
+  .subj-filter button[aria-pressed="true"] .n { color: var(--azure-600); }
+  .subj-filter button:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; }
+  .count-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .mgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .mcard { display: flex; flex-direction: column; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); overflow: hidden; color: inherit; transition: box-shadow .2s, border-color .2s, transform .2s; }
+  .mcard:hover { box-shadow: var(--sh-card); border-color: var(--azure-100); transform: translateY(-2px); }
+  .mcard:focus-visible { outline: 2px solid var(--azure); outline-offset: 3px; }
+  .mcard .ph { position: relative; aspect-ratio: 4 / 3; background: var(--subtle); overflow: hidden; }
+  .mcard .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .4s; }
+  .mcard:hover .ph img { transform: scale(1.03); }
+  .mcard .ph .pos { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: var(--r-pill); background: rgba(10, 22, 40, .72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #fff; font: 500 12px/16px var(--sans); }
+  .mcard .ph .pos .i { color: var(--teal); }
+  .mcard .body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+  .mcard .role { font-size: 14px; line-height: 20px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mcard .foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); font: 500 13px/18px var(--sans); color: var(--muted); }
+  .mcard .foot .go { display: inline-flex; align-items: center; gap: 6px; color: var(--azure-600); }
+  .mcard .where { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .empty { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  /* editors */
+  .ed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .ed { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); min-width: 0; }
+  .ed .stack { min-width: 0; }
+  .ed a.subj { font: 500 12px/16px var(--sans); color: var(--azure-600); }
+  .ed a.subj:hover { text-decoration: underline; }
+  .ed.open { background: var(--surface); border-style: dashed; border-color: var(--border-strong); }
+
+  /* structure */
+  .st-blob { width: 900px; height: 700px; right: -260px; top: -200px; background: rgba(28, 142, 201, .22); }
+  .ladder { display: flex; flex-direction: column; border-radius: var(--r-2xl); background: var(--glass-04); border: 1px solid var(--glass-10); padding: 8px; }
+  .tier { display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 8px 24px; align-items: start; padding: 22px 20px; }
+  .tier + .tier { border-top: 1px solid var(--glass-06); }
+  .tier:first-child { border-radius: var(--r-xl); background: linear-gradient(90deg, rgba(28, 142, 201, .28), rgba(61, 214, 198, .06)); }
+  .tier .num { font: 400 30px/34px var(--serif); color: var(--on-dark-muted); }
+  .tier:first-child .num { color: var(--teal); }
+  .tier .was { font-size: 12px; line-height: 16px; color: var(--on-dark-muted); opacity: .75; }
+  .tier ul { display: flex; flex-direction: column; gap: 6px; }
+  .tier li { display: flex; gap: 8px; font-size: 14px; line-height: 20px; }
+  .tier li .i { flex: none; margin-top: 3px; color: var(--teal); }
+  .extra-des { margin-top: 20px; padding: 20px 24px; border-radius: var(--r-lg); border: 1px dashed var(--glass-14); background: var(--glass-04); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+  @media (max-width: 1180px) {
+    .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ed-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .d-hero-body { padding: 24px 0 40px; gap: 22px; }
+    .kpis { gap: 10px; }
+    .kpis div { padding: 12px 14px; }
+    .kpis b { font-size: 26px; line-height: 30px; }
+    .ed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tier { grid-template-columns: 40px minmax(0, 1fr); padding: 18px 14px; }
+    .tier .num { font-size: 24px; line-height: 28px; }
+    .tier ul { grid-column: 2; }
+  }
+  @media (max-width: 600px) {
+    .mgrid, .ed-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .kpis div { padding: 10px; }
+    .kpis b { font-size: 22px; line-height: 26px; }
+    .subj-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter); scrollbar-width: none; }
+    .subj-filter button { flex: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="d-hero on-dark">
+  <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="gridbg" aria-hidden="true"></span>
+  <div data-include="nav" data-theme="dark" data-active="Global Research Council"></div>
+  <div class="container d-hero-body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><b>Global Research Council</b></nav>
+    <div class="hero-row">
+      <div class="stack g-16" style="max-width:740px">
+        <span class="overline overline-line">Global Research Council · previously Board of Research</span>
+        <h1 class="d-l c-white">Members of the <em class="grad">Global Research Council</em></h1>
+        <p class="b-l">Senior scholars and practitioners who guide Research Floor’s research direction, standards and publication decisions, supported by a subject editor for each field.</p>
+      </div>
+      <div class="row wrap g-12">
+        <a class="btn btn-lg btn-glass" href="#structure">How the council works</a>
+        <a class="btn btn-lg btn-primary" href="apply.html">Apply to join <i data-i="arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="kpis">
+      <div><b id="k-members">9</b><span class="b-xs">Council members</span></div>
+      <div><b id="k-subjects">5</b><span class="b-xs">Subjects represented</span></div>
+      <div><b id="k-editors">15</b><span class="b-xs">Subject editors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMBERS ============ -->
+<section class="section" id="members" style="padding:64px 0 88px">
+  <div class="container">
+    <div class="toolbar">
+      <label class="searchbar light"><i data-i="search" class="c-muted"></i><input type="search" id="m-q" placeholder="Search by name, subject or organization" aria-label="Search council members"></label>
+      <div class="subj-filter" id="m-subjects" role="group" aria-label="Filter by subject"></div>
+    </div>
+    <div class="count-row">
+      <span class="b-s c-muted" id="m-count" aria-live="polite">Showing all 9 members</span>
+      <button class="link" type="button" id="m-clear" hidden><i data-i="x" class="i-16"></i>Clear filters</button>
+    </div>
+    <div class="mgrid" id="m-grid"></div>
+    <div class="card empty" id="m-empty" hidden>
+      <span class="ibox ib-subtle"><i data-i="users" class="i-22"></i></span>
+      <h3 class="h4">No council members match your search</h3>
+      <p class="b-s c-muted">Try another name or subject, or clear the filters to see the whole council.</p>
+      <button class="btn btn-sm btn-secondary" type="button" data-clear>Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITORS ============ -->
+<section class="section section-white" id="editors" style="padding:88px 0">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:36px">
+      <div class="copy">
+        <span class="overline overline-line">Editors panel</span>
+        <h2 class="d-m">An editor for <em>every subject</em></h2>
+        <p class="b-l">Subject editors manage the review of articles in their field: they assign and refer articles to reviewers, and publish or remove articles, taking the liability.</p>
+      </div>
+      <a class="btn btn-secondary" href="help.html#other-users">How editors are appointed <i data-i="arrow-right"></i></a>
+    </div>
+    <div class="ed-grid" id="ed-grid"></div>
+  </div>
+</section>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="section section-ink on-dark" id="structure">
+  <span class="blob st-blob" aria-hidden="true"></span>
+  <div class="container" style="position:relative">
+    <div class="sec-head">
+      <div class="copy">
+        <span class="overline overline-line">How the council is structured</span>
+        <h2 class="d-m">Seven positions, <em>one review chain</em></h2>
+        <p class="b-l">Every position can review and investigate articles. Publishing authority, and the liability that comes with it, grows with the position. The admin sets the authority of each one independently.</p>
+      </div>
+      <div class="row wrap g-12"><a class="btn btn-glass" href="help.html#other-users">Guideline for other users</a><a class="btn btn-primary" href="apply.html">Apply for a position <i data-i="arrow-right"></i></a></div>
+    </div>
+    <ol class="ladder" id="ladder"></ol>
+    <div class="extra-des">
+      <span class="lbl-m c-white">Plus configurable designations</span>
+      <div class="tags"><span class="tag tag-ondark">Editors</span><span class="tag tag-ondark">Research Coordinator</span><span class="tag tag-ondark">Editorial Board Member</span><span class="tag tag-ondark">Subject Matter Expert</span><span class="tag tag-ondark">Peer Reviewer</span><span class="tag tag-ondark">Research Director</span></div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/roles.js"></script>
+<script src="assets/js/council.js"></script>
+<script>
+  (function () {
+    var C = window.RF_COUNCIL || [], E = window.RF_EDITORS || [], R = window.RF_ROLES || {};
+    var ic = function (n, c) { return window.RFicon ? window.RFicon(n, c || 'i-14') : ''; };
+    var subjUrl = window.RFsubjectUrl || function () { return 'publications.html'; };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+    /* ---- member cards ---- */
+    var grid = document.getElementById('m-grid');
+    grid.innerHTML = C.map(function (m) {
+      return '<a class="mcard" href="member.html?id=' + m.id + '" data-subject="' + esc(m.subject) + '" data-text="' + esc((m.name + ' ' + m.subject + ' ' + m.org + ' ' + m.role + ' ' + m.place).toLowerCase()) + '">' +
+        '<span class="ph"><img src="' + m.photo + '" alt="" loading="lazy"><span class="pos">' + ic('network') + 'Council member</span></span>' +
+        '<span class="body"><span class="overline">' + esc(m.subject) + '</span><span class="h3">' + esc(m.name) + '</span>' +
+        '<span class="role">' + esc(m.role) + '</span>' +
+        '<span class="foot"><span class="where">' + (m.place ? ic('map-pin') + esc(m.place) : ic('briefcase') + esc(m.org)) + '</span><span class="go">View profile ' + ic('arrow-right') + '</span></span></span></a>';
+    }).join('');
+
+    /* ---- subject filter ---- */
+    var subjects = [];
+    C.forEach(function (m) { if (subjects.indexOf(m.subject) < 0) subjects.push(m.subject); });
+    var count = function (s) { return C.filter(function (m) { return !s || m.subject === s; }).length; };
+    var fwrap = document.getElementById('m-subjects');
+    fwrap.innerHTML = [''].concat(subjects).map(function (s) {
+      return '<button type="button" data-subj="' + esc(s) + '" aria-pressed="' + (s ? 'false' : 'true') + '">' + (s ? esc(s) : 'All subjects') + ' <span class="n">' + count(s) + '</span></button>';
+    }).join('');
+    document.getElementById('k-members').textContent = C.length;
+    document.getElementById('k-subjects').textContent = subjects.length;
+    document.getElementById('k-editors').textContent = E.length;
+
+    var q = document.getElementById('m-q'), subj = '', cards = grid.querySelectorAll('.mcard');
+    function apply() {
+      var t = q.value.trim().toLowerCase(), n = 0;
+      cards.forEach(function (c) {
+        var ok = (!subj || c.getAttribute('data-subject') === subj) && (!t || c.getAttribute('data-text').indexOf(t) > -1);
+        c.hidden = !ok; if (ok) n++;
+      });
+      fwrap.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-subj') === subj)); });
+      document.getElementById('m-count').textContent = (t || subj) ? 'Showing ' + n + ' of ' + C.length + ' members' + (subj ? ' in ' + subj : '') : 'Showing all ' + C.length + ' members';
+      document.getElementById('m-empty').hidden = n > 0;
+      grid.hidden = n === 0;
+      document.getElementById('m-clear').hidden = !(t || subj);
+      var u = new URL(location.href);
+      if (subj) u.searchParams.set('subject', subj); else u.searchParams.delete('subject');
+      history.replaceState(null, '', u);
+    }
+    fwrap.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { subj = b.getAttribute('data-subj'); apply(); } });
+    q.addEventListener('input', apply);
+    function clear() { q.value = ''; subj = ''; apply(); }
+    document.getElementById('m-clear').addEventListener('click', clear);
+    document.querySelector('[data-clear]').addEventListener('click', clear);
+    // council.html?subject=ICT opens with that subject selected
+    var s0 = new URLSearchParams(location.search).get('subject');
+    if (s0 && subjects.indexOf(s0) > -1) { subj = s0; apply(); }
+
+    /* ---- editors panel ---- */
+    var icons = {}; (window.RF_SUBJECTS || []).forEach(function (s) { icons[s[0]] = s[1]; });
+    var listed = E.map(function (e) { return e[0]; });
+    var html = E.map(function (e) {
+      return '<div class="ed"><span class="ibox ib-40 ib-azure">' + ic(icons[e[0]] || 'book-open', 'i-18') + '</span><span class="stack g-2">' +
+        '<span class="lbl-m c-heading">' + esc(e[1]) + '</span><a class="subj" href="' + subjUrl(e[0]) + '">Editor · ' + esc(e[0]) + '</a></span></div>';
+    });
+    (window.RF_SUBJECTS || []).forEach(function (s) {
+      if (listed.indexOf(s[0]) < 0) html.push('<a class="ed open" href="apply.html?role=editors"><span class="ibox ib-40 ib-subtle">' + ic(s[1], 'i-18') + '</span><span class="stack g-2">' +
+        '<span class="lbl-m c-heading">' + esc(s[0]) + '</span><span class="b-xs c-azure">Editor position open · apply</span></span></a>');
+    });
+    document.getElementById('ed-grid').innerHTML = html.join('');
+
+    /* ---- structure (same positions as the homepage ladder) ---- */
+    var order = ['council-member', 'principal-research-fellow', 'research-fellow', 'global-research-ambassador', 'senior-research-consultant', 'research-executive-associate', 'associate-research-fellow'];
+    document.getElementById('ladder').innerHTML = order.filter(function (k) { return R[k]; }).map(function (k, i) {
+      var r = R[k];
+      return '<li class="tier"><span class="num">0' + (i + 1) + '</span><div class="stack g-4"><span class="h4 c-white">' + esc(r.name) + '</span>' +
+        (r.was ? '<span class="was">Previously “' + esc(r.was) + '”</span>' : '') + '<span class="b-s">' + esc(r.what) + '</span></div>' +
+        '<ul>' + r.can.map(function (c) { return '<li>' + ic('check') + '<span>' + esc(c) + '</span></li>'; }).join('') + '</ul></li>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

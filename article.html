@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .article-head { background: var(--surface); padding: 40px 0 32px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .crumbs a:hover { color: var(--heading); }
+  .head-inner { max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
+  .chip-soft { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; border-radius: var(--r-pill); background: var(--azure-50); color: var(--azure-600); font: 500 12px/16px var(--sans); }
+  .chip-soft .i { width: 14px; height: 14px; }
+  .chip-soft.amber { background: var(--amber-50); color: var(--amber-600); }
+  .chip-soft.teal { background: var(--teal-50); color: var(--teal-600); }
+  .byline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cover-wrap { background: linear-gradient(180deg, var(--surface) 50%, var(--bg) 50%); }
+  .cover { height: 440px; border-radius: var(--r-2xl); background-size: cover; background-position: center; background-color: var(--navy); }
+  .cover.grad { background: radial-gradient(120% 120% at 85% 0%, rgba(28, 142, 201, .6), transparent 60%), radial-gradient(90% 90% at 0% 100%, rgba(61, 214, 198, .3), transparent 60%), var(--ink); display: grid; place-items: center; color: var(--teal); }
+  .cover.grad .i { width: 72px; height: 72px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start; padding: 48px 0 96px; }
+  .prose { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+  .prose p { font-size: 18px; line-height: 30px; color: var(--body); }
+  .prose .lede { font: 400 24px/34px var(--serif); color: var(--heading); }
+  .prose h2 { font: 600 22px/30px var(--sans); color: var(--heading); margin-top: 12px; }
+  .prose ul { display: flex; flex-direction: column; gap: 10px; padding-left: 4px; }
+  .prose li { display: flex; gap: 10px; font-size: 17px; line-height: 27px; color: var(--body); }
+  .prose li .i { flex: none; margin-top: 5px; width: 18px; height: 18px; color: var(--teal-600); }
+  .prose blockquote { margin: 8px 0; padding: 20px 24px; border-left: 3px solid var(--azure); background: var(--azure-50); border-radius: 0 var(--r-md) var(--r-md) 0; font: 400 italic 22px/32px var(--serif); color: var(--heading); }
+  .cta-box { padding: 24px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); display: flex; flex-direction: column; gap: 14px; }
+  .aside { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 20px; }
+  .aside .card { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .rel { display: flex; gap: 12px; align-items: flex-start; padding-top: 14px; border-top: 1px solid var(--border); }
+  .rel:first-of-type { border-top: 0; padding-top: 0; }
+  .rel .th { width: 72px; height: 56px; flex: none; border-radius: var(--r-md); background-size: cover; background-position: center; background-color: var(--navy); }
+  .rel .th.grad { background: radial-gradient(120% 120% at 85% 0%, rgba(28, 142, 201, .6), transparent 60%), var(--ink); }
+  .rel:hover .lbl-m { color: var(--azure-600); }
+  .flip { transform: rotate(180deg); }
+  .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; margin-top: 12px; border-top: 1px solid var(--border); }
+  @media (max-width: 1100px) { .layout { grid-template-columns: minmax(0, 1fr); } .aside { position: static; } }
+  @media (max-width: 860px) {
+    .article-head { padding: 24px 0 24px; }
+    .head-inner .d-l { font-size: 38px; line-height: 44px; }
+    .cover { height: 240px; border-radius: var(--r-xl); }
+    .layout { padding: 28px 0 64px; gap: 32px; }
+    .prose p { font-size: 16px; line-height: 26px; }
+    .prose .lede { font-size: 20px; line-height: 28px; }
+  }
+</style>
+</head>
+<body>
+<div data-include="nav" data-theme="light" data-active=""></div>
+
+<header class="article-head">
+  <div class="container head-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="news.html">News, awards &amp; events</a><i data-i="chevron-right" class="i-14"></i><b id="crumb">News</b></nav>
+    <div class="row wrap g-10" id="a-meta"></div>
+    <h1 class="d-l" id="a-title">Research Floor opens 2027 call for papers</h1>
+    <p class="b-l c-muted" id="a-sum"></p>
+    <div class="byline">
+      <div class="row g-12"><span class="avatar av-grad" id="a-ini">NI</span><div class="stack"><span class="lbl-m c-heading" id="a-author">Nadia Islam</span><span class="b-xs c-muted" id="a-role">Content Editor, Research Floor</span></div></div>
+      <div class="row g-10"><button class="btn btn-sm btn-secondary" type="button" data-copy-link><i data-i="share-2"></i>Share</button><button class="btn btn-sm btn-secondary" type="button" data-save><i data-i="bookmark"></i><span data-label>Save</span></button></div>
+    </div>
+  </div>
+</header>
+
+<div class="cover-wrap"><div class="container"><div class="cover" id="a-cover" role="img" aria-label=""></div></div></div>
+
+<div class="container layout">
+  <article>
+    <div class="prose" id="a-body"></div>
+    <div class="tags" id="a-tags" style="margin-top:28px"></div>
+    <div class="foot-row">
+      <a class="link" href="news.html"><i data-i="arrow-right" class="i-16 flip"></i>All news</a>
+      <div class="row g-10"><button class="btn btn-sm btn-secondary" type="button" data-copy-link><i data-i="link"></i>Copy link</button><a class="btn btn-sm btn-primary" id="a-next" href="article.html?id=2">Next article <i data-i="arrow-right"></i></a></div>
+    </div>
+  </article>
+  <aside class="aside" aria-label="More from Research Floor">
+    <div class="cta-box on-dark" id="a-cta"></div>
+    <div class="card">
+      <div class="row between"><h2 class="h4">Related news</h2><a class="lbl-s c-azure" href="news.html">All news</a></div>
+      <div class="stack g-14" id="a-related"></div>
+    </div>
+    <div class="card">
+      <h2 class="h4">Upcoming</h2>
+      <a class="rel" href="event.html"><span class="th" style="background-image:url(assets/img/conference.jpg)"></span><span class="stack g-2"><span class="lbl-m c-heading">Global Research Conference 2027</span><span class="b-xs c-muted">14 – 16 Jan 2027 · Dhaka</span></span></a>
+      <a class="rel" href="news.html?tab=awards#nominate"><span class="th" style="background-image:url(assets/img/trophy.jpg)"></span><span class="stack g-2"><span class="lbl-m c-heading">Nominate for the Young Researcher Award</span><span class="b-xs c-muted">Closes 10 Dec 2026</span></span></a>
+    </div>
+  </aside>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Published news posts (same set and order as news.html; drafts and scheduled posts are not public). */
+  var A = {
+    1: { title: 'Research Floor opens 2027 call for papers', kind: 'Call for papers', icon: 'megaphone', date: '7 Dec 2026', read: 3, img: 'conference', alt: 'Researchers presenting in a conference hall',
+      author: ['Nadia Islam', 'Content Editor, Research Floor'],
+      sum: 'Submissions for the 2027 volume are open across all 16 subjects, and publication stays free of charge.',
+      body: ['<p class="lede">Research Floor is now accepting submissions for its 2027 volume.</p>',
+        '<p>Researchers from every country can submit original papers in any of our <b>16 research subjects</b>, from Economics and ICT to Medical Science and Tourism. Every paper goes through our multi-level editorial workflow and double-blind peer review. There is no submission, review or publication fee.</p>',
+        '<h2>What we are looking for</h2>',
+        '<ul><li>' + '{check}' + 'Original research that has not been published elsewhere</li><li>{check}Clear methods that reviewers can assess and repeat</li><li>{check}Findings with practical value for policy, industry or communities</li></ul>',
+        '<h2>Key dates</h2>',
+        '<p>Papers submitted by <b>31 March 2027</b> will be considered for the first issue of the volume. Authors receive a submission ID straight away and can follow every review stage from their dashboard.</p>',
+        '<blockquote>“Free publishing and transparent review are how we keep research open to everyone, wherever they work.”</blockquote>'],
+      tags: ['Call for papers', 'Publishing', 'All subjects'],
+      cta: ['Ready to submit?', 'Read the submission guidelines, then start your paper. You will need a free Research Floor account.', [['Start a submission', 'submit.html', 'btn-primary'], ['Submission guidelines', 'help.html#guidelines', 'btn-glass']]] },
+    2: { title: 'Young Researchers Mentorship Program 2027 receives 64 applications', kind: 'Research program', icon: 'graduation-cap', chip: 'teal', date: '4 Dec 2026', read: 2, grad: 'graduation-cap', alt: 'Illustration of the mentorship program',
+      author: ['Nadia Islam', 'Content Editor, Research Floor'],
+      sum: 'Applications for the 40 mentee places stay open until 31 December 2026.',
+      body: ['<p class="lede">Sixty-four early-career researchers have already applied for 40 places in the 2027 mentorship program.</p>',
+        '<p>Each mentee is matched with a Research Fellow or Senior Research Consultant in their subject. Over six months they work through a research proposal, methodology review and a first submission to Research Floor.</p>',
+        '<p>Monthly online sessions are combined with two in-person workshops in Dhaka. The program runs from <b>15 January to 30 June 2027</b>.</p>',
+        '<h2>Who can apply</h2>',
+        '<ul><li>{check}Students and researchers early in their career, in any of the 16 subjects</li><li>{check}A draft research idea or proposal</li><li>{check}Time for one meeting a month with your mentor</li></ul>'],
+      tags: ['Young researchers', 'Mentorship', 'Programs'],
+      cta: ['Apply before 31 December', 'Create a free account, then choose the mentorship program from your dashboard.', [['Apply now', 'auth.html?tab=register', 'btn-primary'], ['About the program', 'news.html?tab=programs', 'btn-glass']]] },
+    3: { title: 'Research Floor opens its redesigned publication portal to all 16 subjects', kind: 'Announcement', icon: 'megaphone', date: '2 Dec 2026', read: 3, grad: 'layout-grid', alt: 'Illustration of the publication portal',
+      author: ['Research Floor Editorial Office', 'Announcements'],
+      sum: 'Faster search, live status tracking and verified certificates for every author.',
+      body: ['<p class="lede">The new publication portal is now live for every subject.</p>',
+        '<p>Readers can search papers by title, author, keyword or DOI and filter by subject, year and type. Authors can follow their paper through each of the <b>eight review stages</b> in real time.</p>',
+        '<h2>What is new</h2>',
+        '<ul><li>{check}Live submission tracking from screening to final approval</li><li>{check}Digital certificates with a verification ID for authors and reviewers</li><li>{check}Public researcher profiles linked to ORCID</li></ul>',
+        '<p>The portal works on phones and tablets, and every published paper remains free to read and download.</p>'],
+      tags: ['Platform', 'Publications', 'Announcement'],
+      cta: ['Explore the portal', 'Browse peer-reviewed papers across 16 subjects.', [['Browse publications', 'publications.html', 'btn-primary'], ['Create an account', 'auth.html', 'btn-glass']]] },
+    4: { title: 'New partnership with Chittagong Centre for Marine Studies', kind: 'Press release', icon: 'handshake', date: '2 Dec 2026', read: 2, img: 'coast', alt: 'Fishing boats on a coastline',
+      author: ['Nadia Islam', 'Content Editor, Research Floor'],
+      sum: 'A joint program on coastal livelihoods, fisheries and climate adaptation.',
+      body: ['<p class="lede">Research Floor and the Chittagong Centre for Marine Studies will work together on the Coastal Livelihoods Research Initiative.</p>',
+        '<p>The partnership brings marine scientists and Research Floor researchers in Agriculture, Economics and Social Awareness into one field program in Cox’s Bazar, running from 2026 to 2028.</p>',
+        '<p>Findings will be published open access on Research Floor and shared with coastal communities and local partners.</p>'],
+      tags: ['Partnerships', 'Coastal research', 'Press release'],
+      cta: ['Partner with Research Floor', 'Institutes and organizations can join the network after a short approval.', [['Associate organizations', 'directory.html?type=orgs', 'btn-primary'], ['Research programs', 'news.html?tab=programs', 'btn-glass']]] },
+    5: { title: 'Annual Award Ceremony 2026 honours this year’s winners', kind: 'Awards', icon: 'award', chip: 'amber', date: '29 Nov 2026', read: 3, img: 'conference', alt: 'Award ceremony stage',
+      author: ['Nadia Islam', 'Content Editor, Research Floor'],
+      sum: 'Best Paper, Young Researcher and Social Awareness awards presented in Dhaka.',
+      body: ['<p class="lede">More than 260 guests joined the Annual Award Ceremony in Dhaka on 28 November.</p>',
+        '<p>The Best Paper Award in Economics went to <b>Remittances, Household Resilience and Rural Consumption</b> by Dr. Sarah Kim. <b>Innovation Policy Mixes and SME Productivity in South Asia</b> was highly commended.</p>',
+        '<p>Winners were chosen by a jury drawn from the Global Research Council. Nominations for the Young Researcher Award 2026 remain open until 10 December.</p>'],
+      tags: ['Awards', 'Ceremony', 'Economics'],
+      cta: ['See all 2026 winners', 'Read about each award and nominate a researcher for the next round.', [['Award winners', 'news.html?tab=awards#winners', 'btn-primary'], ['Ceremony recap', 'event.html?id=4', 'btn-glass']]] },
+    6: { title: 'Tourism research grants open for young researchers', kind: 'Announcement', icon: 'megaphone', date: '26 Nov 2026', read: 2, img: 'resort', alt: 'Resort by the water',
+      author: ['Nadia Islam', 'Content Editor, Research Floor'],
+      sum: 'Ten small grants for field studies on sustainable and heritage tourism.',
+      body: ['<p class="lede">Ten grants are available for young researchers studying sustainable and heritage tourism.</p>',
+        '<p>Each grant covers travel and field costs for a study of up to three months. Projects can focus on any destination in the Research Floor tourism directory, from coastal towns to heritage sites.</p>',
+        '<ul><li>{check}Open to researchers aged 35 or under</li><li>{check}Results to be submitted to Research Floor for peer review</li><li>{check}Applications reviewed by the Tourism subject editors</li></ul>'],
+      tags: ['Tourism', 'Grants', 'Young researchers'],
+      cta: ['Plan your field study', 'Explore destinations, then ask the team about the grant.', [['Explore tourism', 'tourism.html', 'btn-primary'], ['Contact the team', 'help.html#contact', 'btn-glass']]] },
+    7: { title: 'Research Floor Magazine: Winter 2026 print edition', kind: 'Article', icon: 'book-open', date: '18 Nov 2026', read: 4, img: 'trophy', alt: 'Cover of the Research Floor Magazine',
+      author: ['Research Floor Editorial Office', 'Magazine'],
+      sum: 'Twelve papers, three interviews and a special section on tourism research.',
+      body: ['<p class="lede">The Winter 2026 print edition of the Research Floor Magazine is out.</p>',
+        '<p>This issue features twelve papers selected by the editors, interviews with three young researchers and a special section on tourism research in South Asia.</p>',
+        '<p>The magazine is printed twice a year and sent to partner institutes. Every paper in it is also free to read online.</p>'],
+      tags: ['Magazine', 'Print', 'Tourism'],
+      cta: ['Read the papers online', 'Every paper in the magazine is free to read and download.', [['Browse publications', 'publications.html', 'btn-primary'], ['Support the magazine', 'donate.html', 'btn-glass']]] }
+  };
+  var q = new URLSearchParams(location.search), id = A[q.get('id')] ? q.get('id') : '1', a = A[id];
+  var ic = function (n, c) { return window.RFicon ? window.RFicon(n, c) : ''; };
+  var ids = Object.keys(A);
+
+  function initials(n) { var w = n.split(' '); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); }
+  function thumb(x) { return x.img ? '<span class="th" style="background-image:url(assets/img/' + x.img + '.jpg)"></span>' : '<span class="th grad"></span>'; }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.title = a.title + ' — Research Floor';
+    document.getElementById('crumb').textContent = a.kind;
+    document.getElementById('a-meta').innerHTML = '<span class="chip-soft' + (a.chip ? ' ' + a.chip : '') + '">' + ic(a.icon) + a.kind + '</span><span class="b-s c-muted">' + a.date + ' · ' + a.read + ' min read</span>';
+    document.getElementById('a-title').textContent = a.title;
+    document.getElementById('a-sum').textContent = a.sum;
+    document.getElementById('a-ini').textContent = initials(a.author[0]);
+    document.getElementById('a-author').textContent = a.author[0];
+    document.getElementById('a-role').textContent = a.author[1];
+    var cv = document.getElementById('a-cover');
+    cv.setAttribute('aria-label', a.alt);
+    if (a.img) cv.style.backgroundImage = 'url(assets/img/' + a.img + '.jpg)';
+    else { cv.classList.add('grad'); cv.innerHTML = ic(a.grad); }
+    document.getElementById('a-body').innerHTML = a.body.join('').replace(/\{check\}/g, ic('circle-check'));
+    document.getElementById('a-tags').innerHTML = a.tags.map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
+    var c = a.cta;
+    document.getElementById('a-cta').innerHTML = '<h2 class="h3">' + c[0] + '</h2><p class="b-s">' + c[1] + '</p><div class="stack g-10">' +
+      c[2].map(function (b) { return '<a class="btn ' + b[2] + ' btn-block" href="' + b[1] + '">' + b[0] + (b[2] === 'btn-primary' ? ' ' + ic('arrow-right') : '') + '</a>'; }).join('') + '</div>';
+    var i = ids.indexOf(id), rel = [1, 2, 3].map(function (k) { return ids[(i + k) % ids.length]; });
+    document.getElementById('a-related').innerHTML = rel.map(function (k) {
+      var x = A[k];
+      return '<a class="rel" href="article.html?id=' + k + '">' + thumb(x) + '<span class="stack g-2"><span class="lbl-m c-heading">' + x.title + '</span><span class="b-xs c-muted">' + x.kind + ' · ' + x.date + '</span></span></a>';
+    }).join('');
+    var next = ids[(i + 1) % ids.length];
+    document.getElementById('a-next').href = 'article.html?id=' + next;
+  });
+})();
+</script>
+</body>
+</html>

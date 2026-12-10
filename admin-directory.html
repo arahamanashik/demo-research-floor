@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Institutes &amp; Associate Organizations — Research Floor Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  [data-type][hidden] { display: none !important; } /* page-level: ?type switch */
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .kpi-card.sm { flex-direction: row; align-items: center; gap: 14px; padding: 16px 18px; }
+  .kpi-card.sm .val { font-size: 24px; line-height: 28px; }
+  .typebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .q-row { padding: 12px 20px; gap: 12px; cursor: pointer; align-items: flex-start; }
+  .q-row .nm { font: 500 14px/20px var(--sans); color: var(--heading); }
+  .q-row .logo-sq { width: 40px; height: 40px; font-size: 13px; }
+  .decision { border: 1.5px solid var(--azure-100); box-shadow: var(--sh-card); }
+  .decision .panel-head { background: linear-gradient(90deg, var(--azure-50), rgba(234, 245, 252, 0)); border-top-left-radius: var(--r-xl); border-top-right-radius: var(--r-xl); }
+  .dec-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .checklist { display: flex; flex-direction: column; gap: 12px; }
+  .checklist .check { align-items: center; }
+  .checklist .check small { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .checklist .check.warn { color: var(--warning); }
+  .logo-big { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 20px; font: 700 28px/1 var(--sans); color: #fff; flex: none; }
+  .logo-row { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: var(--r-lg); border: 1px solid var(--border); }
+  .file-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .applicant { display: flex; align-items: center; gap: 10px; }
+  .btn-reject { background: var(--surface); color: var(--danger); border-color: rgba(220, 38, 38, .3); }
+  .btn-reject:hover { background: var(--danger-50); }
+  @media (max-width: 1320px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .dec-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .kpis { gap: 10px; } .q-row { padding: 12px 16px; } .logo-row { flex-wrap: wrap; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="?type:institutes"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search institutes, organizations, applicants…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Network</span><i data-i="chevron-right"></i><span data-type="institutes">Research Institutes</span><span data-type="orgs" hidden>Associate Organizations</span></nav>
+          <h1 class="d-s" data-type="institutes">Research <em>Institutes</em></h1>
+          <h1 class="d-s" data-type="orgs" hidden>Associate <em>Organizations</em></h1>
+          <p class="b-m c-muted" data-type="institutes">Review applications from research institutions and manage the public directory.</p>
+          <p class="b-m c-muted" data-type="orgs" hidden>Review partnership requests from organizations and manage the public directory.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-sm btn-secondary"><i data-i="download"></i>Export directory</button>
+          <button class="btn btn-sm btn-primary"><i data-i="plus"></i>Add listing</button>
+        </div>
+      </div>
+
+      <div class="typebar">
+        <div class="seg" role="tablist" aria-label="Directory type">
+          <a href="admin-directory.html?type=institutes" data-type-link="institutes" role="tab">Research Institutes <span class="c-muted">· 5</span></a>
+          <a href="admin-directory.html?type=orgs" data-type-link="orgs" role="tab">Associate Organizations <span class="c-muted">· 2</span></a>
+        </div>
+        <span class="row g-8 b-xs c-muted"><i data-i="shield-check" class="i-14"></i>Listings appear in the public directory only after admin approval</span>
+      </div>
+
+      <section class="kpis" aria-label="Directory totals" data-type="institutes">
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-warning"><i data-i="clock" class="i-18"></i></span><div class="stack"><span class="val">5</span><span class="b-xs c-muted">Pending applications</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-success"><i data-i="circle-check" class="i-18"></i></span><div class="stack"><span class="val">84</span><span class="b-xs c-muted">Approved institutes</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-azure"><i data-i="globe" class="i-18"></i></span><div class="stack"><span class="val">31</span><span class="b-xs c-muted">Countries represented</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-violet"><i data-i="star" class="i-18"></i></span><div class="stack"><span class="val">12</span><span class="b-xs c-muted">Shown on homepage</span></div></div>
+      </section>
+      <section class="kpis" aria-label="Directory totals" data-type="orgs" hidden>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-warning"><i data-i="clock" class="i-18"></i></span><div class="stack"><span class="val">2</span><span class="b-xs c-muted">Pending requests</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-success"><i data-i="circle-check" class="i-18"></i></span><div class="stack"><span class="val">37</span><span class="b-xs c-muted">Associate organizations</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-teal"><i data-i="heart-handshake" class="i-18"></i></span><div class="stack"><span class="val">14</span><span class="b-xs c-muted">CSR partnerships</span></div></div>
+        <div class="kpi-card sm"><span class="ibox ib-40 ib-violet"><i data-i="star" class="i-18"></i></span><div class="stack"><span class="val">8</span><span class="b-xs c-muted">Shown on homepage</span></div></div>
+      </section>
+
+      <div class="split left" style="--aside:340px">
+        <!-- ===== Queue ===== -->
+        <div class="panel clip sticky">
+          <div class="panel-head" style="padding:16px 20px"><h2 class="h5">Applications</h2><div class="seg sm" data-seg><button class="on">Pending</button><button>Approved</button><button>Rejected</button></div></div>
+          <div data-type="institutes">
+            <div class="list-row q-row sel"><span class="logo-sq" style="background:linear-gradient(135deg,#0F2238,#1574A8)">DI</span><div class="stack grow"><span class="nm">Dhaka Institute of Development Studies</span><span class="b-xs c-muted">Bangladesh · submitted 2h ago</span></div><span class="status st-pending">New</span></div>
+            <div class="list-row q-row"><span class="logo-sq" style="background:#0F766E">NV</span><div class="stack grow"><span class="nm">Nile Valley Centre for Agricultural Research</span><span class="b-xs c-muted">Egypt · 1 day ago</span></div><span class="status st-pending">New</span></div>
+            <div class="list-row q-row"><span class="logo-sq" style="background:#B45309">AI</span><div class="stack grow"><span class="nm">Andes Institute of Public Health</span><span class="b-xs c-muted">Peru · 2 days ago</span></div><span class="status st-revision">Changes asked</span></div>
+            <div class="list-row q-row"><span class="logo-sq" style="background:#7C3AED">BS</span><div class="stack grow"><span class="nm">Baltic School of Data Science</span><span class="b-xs c-muted">Latvia · 3 days ago</span></div><span class="status st-pending">New</span></div>
+            <div class="list-row q-row"><span class="logo-sq" style="background:#BE123C">MD</span><div class="stack grow"><span class="nm">Mekong Delta Research Institute</span><span class="b-xs c-muted">Vietnam · 5 days ago</span></div><span class="status st-pending">New</span></div>
+          </div>
+          <div data-type="orgs" hidden>
+            <div class="list-row q-row sel"><span class="logo-sq" style="background:linear-gradient(135deg,#14A396,#1574A8)">GB</span><div class="stack grow"><span class="nm">GreenBridge Foundation</span><span class="b-xs c-muted">NGO · Bangladesh · 2 days ago</span></div><span class="status st-pending">New</span></div>
+            <div class="list-row q-row"><span class="logo-sq" style="background:#1D4ED8">AT</span><div class="stack grow"><span class="nm">Asia Tourism Alliance</span><span class="b-xs c-muted">Thailand · 4 days ago</span></div><span class="status st-pending">New</span></div>
+            <div class="panel-body"><div class="empty-hint">No more pending requests. Approved organizations are under “Approved”.</div></div>
+          </div>
+          <div class="panel-foot" style="padding:12px 20px"><span class="b-xs c-muted">Average review time · 1.8 days</span></div>
+        </div>
+
+        <!-- ===== Review ===== -->
+        <div class="stack g-24">
+          <!-- Decision card -->
+          <section class="panel decision" aria-labelledby="dec-h">
+            <div class="panel-head">
+              <div class="stack"><div class="row g-8"><h2 class="h4" id="dec-h">Approval</h2><span class="status st-pending">Pending review</span></div>
+                <span class="sub" data-type="institutes">Submitted 2h ago by Dr. Farhana Rahman, Director of Research</span>
+                <span class="sub" data-type="orgs" hidden>Submitted 2 days ago by Imran Kabir, Partnerships Lead</span></div>
+              <span class="lbl-s c-muted">Application <span data-type="institutes">RF-INST-2026-0117</span><span data-type="orgs" hidden>RF-ORG-2026-0042</span></span>
+            </div>
+            <div class="panel-body stack g-20">
+              <div class="note-box"><i data-i="info"></i><span>Listed in the public directory only after admin approval. Approving publishes the listing and emails the applicant.</span></div>
+              <div class="dec-grid">
+                <div class="stack g-12">
+                  <span class="h5">Verification checklist</span>
+                  <div class="checklist" data-type="institutes">
+                    <label class="check"><input type="checkbox" checked>Official website is reachable<small>dids.edu.bd</small></label>
+                    <label class="check"><input type="checkbox" checked>Registration certificate uploaded<small>PDF · 1.2 MB</small></label>
+                    <label class="check"><input type="checkbox" checked>Contact person verified by email</label>
+                    <label class="check"><input type="checkbox" checked>Research areas match RF subjects<small>4 of 4</small></label>
+                    <label class="check warn"><input type="checkbox">Logo meets guidelines<small>Needs 512 px</small></label>
+                    <label class="check"><input type="checkbox" checked>No duplicate listing found</label>
+                  </div>
+                  <div class="checklist" data-type="orgs" hidden>
+                    <label class="check"><input type="checkbox" checked>Official website is reachable<small>greenbridge.org</small></label>
+                    <label class="check"><input type="checkbox" checked>Legal registration verified<small>NGO Affairs Bureau</small></label>
+                    <label class="check"><input type="checkbox" checked>Contact person verified by email</label>
+                    <label class="check warn"><input type="checkbox">Partnership scope agreed<small>Awaiting MoU</small></label>
+                    <label class="check"><input type="checkbox" checked>Logo meets guidelines</label>
+                    <label class="check"><input type="checkbox" checked>No duplicate listing found</label>
+                  </div>
+                </div>
+                <div class="stack g-12">
+                  <div class="field"><label for="d-note">Internal note <span class="c-muted" style="font-weight:400">· only admins see this</span></label><div class="control sm textarea"><textarea id="d-note" rows="3" style="min-height:84px" data-type="institutes">Strong fit for Economics and Agriculture. Asked for a higher-resolution logo before listing on the homepage.</textarea><textarea rows="3" style="min-height:84px" data-type="orgs" hidden aria-label="Internal note">Interested in co-funding the Young Researchers Fellowship as CSR. Confirm MoU draft with legal.</textarea></div></div>
+                  <div class="setting" style="padding:8px 0 0"><div class="txt"><b>Show on homepage</b><span data-type="institutes">Researchers Institute section, after approval</span><span data-type="orgs" hidden>Associate Organizations section, after approval</span></div><label class="switch"><input type="checkbox" checked aria-label="Show on homepage"><span></span></label></div>
+                  <div class="setting"><div class="txt"><b>Email the applicant</b><span>Sends the decision and any note you add</span></div><label class="switch"><input type="checkbox" checked aria-label="Email the applicant"><span></span></label></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel-foot">
+              <span class="b-xs c-muted">Decision is recorded in the audit log</span>
+              <div class="row g-8 wrap"><button class="btn btn-sm btn-reject"><i data-i="circle-x"></i>Reject</button><button class="btn btn-sm btn-warning-outline"><i data-i="rotate-ccw"></i>Request changes</button><button class="btn btn-sm btn-primary"><i data-i="circle-check"></i>Approve &amp; publish</button></div>
+            </div>
+          </section>
+
+          <!-- Details: institutes -->
+          <section class="panel" data-type="institutes" aria-labelledby="det-i">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="det-i">Institute details</h2><span class="sub">Submitted by the applicant · admins can correct fields before approving</span></div><button class="btn btn-sm btn-secondary" type="button" data-toast="Opens the applicant’s website in a new tab (demo)"><i data-i="external-link"></i>Visit website</button></div>
+            <div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Identity</span></div>
+                <div class="logo-row"><span class="logo-big" style="background:linear-gradient(135deg,#0F2238,#1574A8)">DI</span><div class="stack grow g-2"><span class="lbl-m c-heading">Logo</span><span class="b-xs c-muted">dids-logo.png · 320×320 · PNG</span><span class="b-xs c-warning">Below the 512×512 minimum for homepage display</span></div><button class="btn btn-sm btn-secondary"><i data-i="refresh-cw"></i>Replace</button></div>
+                <div class="form-grid">
+                  <div class="field span-2"><label for="i-name">Institute name</label><div class="control sm"><input id="i-name" value="Dhaka Institute of Development Studies"></div></div>
+                  <div class="field"><label for="i-country">Country</label><div class="control sm"><select id="i-country"><option>Bangladesh</option><option>India</option><option>Nepal</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field"><label for="i-year">Established year</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="i-year" value="1998"></div></div>
+                  <div class="field span-2"><label for="i-web">Website</label><div class="control sm"><i data-i="globe" class="i-16"></i><input id="i-web" value="https://www.dids.edu.bd"></div></div>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Address &amp; contact information</span></div>
+                <div class="form-grid">
+                  <div class="field span-2"><label for="i-addr">Address</label><div class="control sm"><i data-i="map-pin" class="i-16"></i><input id="i-addr" value="House 12, Road 7, Dhanmondi, Dhaka 1205, Bangladesh"></div></div>
+                  <div class="field"><label for="i-cp">Contact person</label><div class="control sm"><i data-i="user" class="i-16"></i><input id="i-cp" value="Dr. Farhana Rahman"></div></div>
+                  <div class="field"><label for="i-role">Designation</label><div class="control sm"><input id="i-role" value="Director of Research"></div></div>
+                  <div class="field"><label for="i-email">Email</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="i-email" value="research@dids.edu.bd"></div><span class="hint"><span class="c-success">Verified 1h ago</span></span></div>
+                  <div class="field"><label for="i-phone">Phone</label><div class="control sm"><i data-i="smartphone" class="i-16"></i><input id="i-phone" value="+880 2-0000-0000"></div></div>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Research profile</span></div>
+                <div class="field"><span class="label">Research areas</span><div class="chips-control"><span class="chip">Economics<i data-i="x"></i></span><span class="chip">Agriculture<i data-i="x"></i></span><span class="chip">Statistics<i data-i="x"></i></span><span class="chip">Social Awareness<i data-i="x"></i></span><input aria-label="Add research area" placeholder="Add a subject…"></div><span class="hint"><span>Linked to Research Floor subjects</span></span></div>
+                <div class="field"><label for="i-desc">Description</label><div class="control sm textarea"><textarea id="i-desc" rows="4" style="min-height:96px">An independent policy research institute studying rural livelihoods, climate adaptation and inclusive growth in Bangladesh. DIDS runs field surveys across 40 districts and trains early-career economists through its annual fellowship.</textarea></div><span class="hint"><span>Shown on the public directory card and profile</span><span>238 / 600</span></span></div>
+                <div class="stack g-8"><span class="lbl-m c-heading">Supporting documents</span>
+                  <div class="file-row"><span class="ibox ib-36 ib-danger"><i data-i="file-text" class="i-16"></i></span><div class="stack grow"><span class="lbl-m c-heading">Registration-certificate.pdf</span><span class="b-xs c-muted">1.2 MB · uploaded by applicant</span></div><button class="btn btn-sm btn-ghost"><i data-i="eye"></i>View</button></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Details: organizations -->
+          <section class="panel" data-type="orgs" hidden aria-labelledby="det-o">
+            <div class="panel-head"><div class="stack"><h2 class="h4" id="det-o">Organization details</h2><span class="sub">Submitted by the applicant · admins can correct fields before approving</span></div><button class="btn btn-sm btn-secondary" type="button" data-toast="Opens the applicant’s website in a new tab (demo)"><i data-i="external-link"></i>Visit website</button></div>
+            <div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Identity</span></div>
+                <div class="logo-row"><span class="logo-big" style="background:linear-gradient(135deg,#14A396,#1574A8)">GB</span><div class="stack grow g-2"><span class="lbl-m c-heading">Logo</span><span class="b-xs c-muted">greenbridge-logo.svg · vector</span><span class="b-xs c-success">Meets homepage guidelines</span></div><button class="btn btn-sm btn-secondary"><i data-i="refresh-cw"></i>Replace</button></div>
+                <div class="form-grid">
+                  <div class="field span-2"><label for="o-name">Organization name</label><div class="control sm"><input id="o-name" value="GreenBridge Foundation"></div></div>
+                  <div class="field"><label for="o-type">Organization type</label><div class="control sm"><select id="o-type"><option>NGO / Foundation</option><option>Corporate</option><option>Industry association</option><option>Government body</option><option>University</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field"><label for="o-country">Country</label><div class="control sm"><select id="o-country"><option>Bangladesh</option><option>Thailand</option><option>India</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+                  <div class="field span-2"><label for="o-web">Website</label><div class="control sm"><i data-i="globe" class="i-16"></i><input id="o-web" value="https://greenbridge.org"></div></div>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Partnership details</span><span>What the organization wants to do with Research Floor</span></div>
+                <div class="field"><span class="label">Partnership areas</span><div class="chips-control"><span class="chip">CSR funding<i data-i="x"></i></span><span class="chip">Young researchers<i data-i="x"></i></span><span class="chip">Events<i data-i="x"></i></span><input aria-label="Add partnership area" placeholder="Add an area…"></div></div>
+                <div class="field"><label for="o-part">Partnership details</label><div class="control sm textarea"><textarea id="o-part" rows="4" style="min-height:96px">GreenBridge proposes to co-fund ten Young Researchers Fellowships per year on climate and coastal livelihoods, and to sponsor the Social Awareness track at the Global Research Conference 2027.</textarea></div><span class="hint"><span>Shown on the organization profile</span><span>212 / 600</span></span></div>
+              </div>
+              <div class="form-section">
+                <div class="title"><span class="h5">Contact person</span></div>
+                <div class="form-grid">
+                  <div class="field"><label for="o-cp">Name</label><div class="control sm"><i data-i="user" class="i-16"></i><input id="o-cp" value="Imran Kabir"></div></div>
+                  <div class="field"><label for="o-role">Role</label><div class="control sm"><input id="o-role" value="Partnerships Lead"></div></div>
+                  <div class="field"><label for="o-email">Email</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="o-email" value="partners@greenbridge.org"></div><span class="hint"><span class="c-success">Verified</span></span></div>
+                  <div class="field"><label for="o-phone">Phone</label><div class="control sm"><i data-i="smartphone" class="i-16"></i><input id="o-phone" value="+880 1700-000000"></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="save-bar" role="region" aria-label="Unsaved changes">
+        <span class="msg"><span class="pulse"></span><span data-type="institutes">You corrected 1 field (Website) in this application</span><span data-type="orgs" hidden>You corrected 1 field (Organization type) in this request</span></span>
+        <div class="row g-8 wrap"><button class="btn-text">Discard</button><button class="btn btn-sm btn-primary">Save corrections <i data-i="check"></i></button></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var t = new URLSearchParams(location.search).get('type') === 'orgs' ? 'orgs' : 'institutes';
+    document.querySelectorAll('[data-type]').forEach(function (el) { el.hidden = el.getAttribute('data-type') !== t; });
+    document.querySelectorAll('[data-type-link]').forEach(function (a) { var on = a.getAttribute('data-type-link') === t; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); });
+    document.title = (t === 'orgs' ? 'Associate Organizations' : 'Research Institutes') + ' — Research Floor Admin';
+    document.querySelectorAll('.q-row').forEach(function (r) {
+      r.addEventListener('click', function () { r.parentNode.querySelectorAll('.q-row').forEach(function (x) { x.classList.toggle('sel', x === r); }); });
+    });
+  })();
+</script>
+</body>
+</html>

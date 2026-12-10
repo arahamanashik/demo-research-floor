@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News, awards, programs &amp; events — Admin — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .types { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--subtle); align-self: flex-start; flex-wrap: wrap; }
+  .types a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--r-pill); font: 500 14px/20px var(--sans); color: var(--muted); white-space: nowrap; }
+  .types a .n { padding: 0 7px; border-radius: var(--r-pill); background: var(--border); font-size: 12px; line-height: 18px; color: var(--body); }
+  .types a.on { background: var(--surface); color: var(--heading); box-shadow: var(--sh-xs); }
+  .types a.on .n { background: var(--azure-50); color: var(--azure-600); }
+  .items .list-row { padding: 12px 16px; gap: 12px; cursor: pointer; align-items: flex-start; }
+  .items .list-row:hover { background: var(--bg); }
+  .items .list-row.sel { background: var(--azure-50); }
+  .items .thumb-sq { width: 56px; height: 56px; border-radius: 12px; }
+  .items .status { align-self: flex-start; margin-top: 4px; }
+  .cover { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .cover .media-tile { aspect-ratio: 16 / 10; }
+  .ed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .winner { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); border: 1px solid var(--border); }
+  .winner .avatar { width: 32px; height: 32px; font-size: 11px; }
+  .reg-stat { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); }
+  [data-for][hidden] { display: none !important; }
+  @media (max-width: 760px) { .cover { grid-template-columns: 1fr; } .ed-head { padding: 16px; } }
+</style>
+</head>
+<body class="has-savebar">
+<div class="app">
+  <div data-include="admin-sidebar" data-active="?type:news"></div>
+  <div>
+    <div data-include="admin-topbar" data-placeholder="Search news, awards, programs and events…"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Website content</span><i data-i="chevron-right"></i><span id="crumb-type">News</span></nav>
+          <h1 class="d-s" id="page-title">Manage <em>news</em></h1>
+          <p class="b-m c-muted" id="page-sub">Announcements and articles for the Latest News section.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-sm btn-secondary" href="index.html#news" target="_blank" rel="noopener">View on site <i data-i="external-link"></i></a>
+          <button class="btn btn-sm btn-primary" id="new-btn">New post <i data-i="plus"></i></button>
+        </div>
+      </div>
+
+      <nav class="types" aria-label="Content type">
+        <a href="?type=news" data-type="news"><i data-i="newspaper" class="i-16"></i>News<span class="n">24</span></a>
+        <a href="?type=awards" data-type="awards"><i data-i="award" class="i-16"></i>Awards<span class="n">6</span></a>
+        <a href="?type=programs" data-type="programs"><i data-i="lightbulb" class="i-16"></i>Research Programs<span class="n">9</span></a>
+        <a href="?type=events" data-type="events"><i data-i="calendar" class="i-16"></i>Events<span class="n">14</span></a>
+      </nav>
+
+      <div class="split left" style="--aside:380px">
+        <!-- LIST -->
+        <section class="panel clip" aria-labelledby="list-h">
+          <div class="panel-head"><div class="stack"><h2 class="h5" id="list-h">All news posts</h2><span class="sub" id="list-sub">24 items · 3 drafts</span></div>
+            <div class="control sm"><select aria-label="Filter by status"><option>All statuses</option><option>Published</option><option>Scheduled</option><option>Draft</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+          <div class="filterbar" style="padding:12px 16px"><div class="control sm search"><i data-i="search" class="i-16"></i><input placeholder="Search by title" aria-label="Search items"></div></div>
+          <div class="items" id="items"></div>
+          <div class="panel-foot" style="padding:12px 16px"><span class="b-xs c-muted">Showing 1–6</span><div class="pager"><a href="?page=1" class="on">1</a><a href="?page=2">2</a><a href="?page=3">3</a><a href="?page=next" aria-label="Next page"><i data-i="chevron-right" class="i-16"></i></a></div></div>
+        </section>
+
+        <!-- EDITOR -->
+        <section class="panel" aria-labelledby="edit-h">
+          <div class="ed-head">
+            <div class="stack g-2"><div class="row g-10"><h2 class="h4" id="edit-h">Edit news post</h2><span class="status st-live" id="edit-status">Published</span></div><span class="b-xs c-muted">Last saved 2 minutes ago by Nadia Islam</span></div>
+            <div class="row-actions"><button aria-label="Preview"><i data-i="eye" class="i-18"></i></button><button aria-label="Duplicate"><i data-i="copy" class="i-18"></i></button><button aria-label="Version history"><i data-i="history" class="i-18"></i></button><button aria-label="Delete"><i data-i="trash-2" class="i-18"></i></button></div>
+          </div>
+
+          <!-- Basics -->
+          <div class="form-section">
+            <div class="title"><span class="h5">Basics</span><span>Title, type and the image shown on cards and the detail page</span></div>
+            <div class="field"><label for="f-title">Title *</label><div class="control"><input id="f-title" value=""></div><span class="hint"><span>Shown as the card heading and page title</span><span id="f-title-n">0 / 90</span></span></div>
+            <div class="form-grid">
+              <div class="field"><label for="f-kind">Type *</label><div class="control"><select id="f-kind"></select><i data-i="chevron-down" class="i-18"></i></div></div>
+              <div class="field"><label for="f-slug">URL</label><div class="control"><span class="prefix">researchfloor.com/</span><input id="f-slug" value=""></div></div>
+            </div>
+            <div class="field"><span class="label">Cover image *</span>
+              <div class="cover">
+                <div class="media-tile" id="f-cover"><div class="tools"><button aria-label="Replace image"><i data-i="refresh-cw" class="i-16"></i></button><button aria-label="Remove image"><i data-i="trash-2" class="i-16"></i></button></div><span class="badge badge-subtle">1600 × 1000 · JPG</span></div>
+                <div class="stack g-12">
+                  <div class="field"><label for="f-alt">Alt text *</label><div class="control sm"><input id="f-alt" value=""></div><span class="helper">Describes the image for screen readers</span></div>
+                  <div class="field"><label for="f-credit">Photo credit</label><div class="control sm"><input id="f-credit" value="Research Floor Media"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-section">
+            <div class="title"><span class="h5">Description</span><span>The short summary appears on homepage cards; the full text on the detail page</span></div>
+            <div class="field"><label for="f-summary">Card summary *</label><div class="control textarea"><textarea id="f-summary" rows="2" style="min-height:64px"></textarea></div><span class="hint"><span>Keep it to one or two sentences</span><span id="f-sum-n">0 / 180</span></span></div>
+            <div class="field"><span class="label">Full description *</span>
+              <div class="rte">
+                <div class="rte-bar" role="toolbar" aria-label="Formatting">
+                  <select aria-label="Text style"><option>Paragraph</option><option>Heading 2</option><option>Heading 3</option><option>Quote</option></select><span class="sep"></span>
+                  <button class="on" aria-label="Bold"><i data-i="bold" class="i-16"></i></button><button aria-label="Italic"><i data-i="italic" class="i-16"></i></button><span class="sep"></span>
+                  <button aria-label="Bulleted list"><i data-i="list" class="i-16"></i></button><button aria-label="Numbered list"><i data-i="list-ordered" class="i-16"></i></button><button aria-label="Quote"><i data-i="quote" class="i-16"></i></button><span class="sep"></span>
+                  <button aria-label="Insert link"><i data-i="link" class="i-16"></i></button><button aria-label="Insert image"><i data-i="image" class="i-16"></i></button><button aria-label="Attach PDF"><i data-i="file-text" class="i-16"></i></button>
+                </div>
+                <div class="rte-body" id="rte" contenteditable="true" aria-label="Full description"></div>
+                <div class="rte-foot"><span>Autosaved</span><span id="rte-n">0 words</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dates & location: events, programs -->
+          <div class="form-section" data-for="events programs">
+            <div class="title"><span class="h5" id="dl-h">Date &amp; location</span><span>Shown on the card, the detail page and calendar invites</span></div>
+            <div class="form-grid cols-3">
+              <div class="field"><label for="f-start">Starts *</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-start"></div></div>
+              <div class="field"><label for="f-end">Ends *</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-end"></div></div>
+              <div class="field"><label for="f-tz">Time zone</label><div class="control sm"><select id="f-tz"><option>Asia/Dhaka (GMT+6)</option><option>UTC</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            </div>
+            <div class="field"><span class="label">Format</span>
+              <div class="radio-cards" data-seg>
+                <div class="radio-card"><b><i data-i="map-pin" class="i-16"></i>In person</b><span>Venue address only</span></div>
+                <div class="radio-card"><b><i data-i="monitor" class="i-16"></i>Online</b><span>Streaming link only</span></div>
+                <div class="radio-card on"><b><i data-i="globe" class="i-16"></i>Hybrid</b><span>Venue and live stream</span></div>
+              </div>
+            </div>
+            <div class="form-grid cols-3">
+              <div class="field span-2" style="grid-column:span 2"><label for="f-venue">Venue</label><div class="control sm"><i data-i="building-2" class="i-16"></i><input id="f-venue"></div></div>
+              <div class="field"><label for="f-city">City</label><div class="control sm"><input id="f-city"></div></div>
+              <div class="field"><label for="f-country">Country</label><div class="control sm"><select id="f-country"><option>Bangladesh</option><option>India</option><option>Malaysia</option><option>Online</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field" style="grid-column:span 2"><label for="f-stream">Live stream link</label><div class="control sm"><i data-i="link" class="i-16"></i><input id="f-stream" value="https://live.researchfloor.com/grc-2027"></div></div>
+            </div>
+          </div>
+
+          <!-- Nominations & winners: awards -->
+          <div class="form-section" data-for="awards" hidden>
+            <div class="title"><span class="h5">Nominations &amp; winners</span><span>Nomination window, eligibility and announced winners</span></div>
+            <div class="form-grid cols-3">
+              <div class="field"><label for="f-nopen">Nominations open</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-nopen" value="1 Oct 2026"></div></div>
+              <div class="field"><label for="f-nclose">Nominations close</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-nclose" value="10 Dec 2026"></div></div>
+              <div class="field"><label for="f-cer">Ceremony</label><div class="control sm"><select id="f-cer"><option>Annual Award Ceremony 2026</option><option>Global Research Conference 2027</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            </div>
+            <div class="field"><label for="f-elig">Eligibility</label><div class="control textarea"><textarea id="f-elig" rows="2" style="min-height:64px">Researchers aged 35 or under with at least one paper published on Research Floor in the last two years.</textarea></div></div>
+            <div class="field"><span class="label">Award categories</span><div class="chips-control"><span class="chip">Young Researcher<i data-i="x"></i></span><span class="chip">Best Paper<i data-i="x"></i></span><span class="chip">Social Impact<i data-i="x"></i></span><input placeholder="Add category" aria-label="Add award category"></div></div>
+            <div class="field"><div class="row between"><span class="label">Winners</span><button class="btn btn-ghost btn-sm">Add winner <i data-i="plus"></i></button></div>
+              <div class="stack g-8">
+                <div class="winner"><span class="avatar">SK</span><div class="stack grow"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted">Best Paper · Digital Transformation in Banking</span></div><span class="status st-draft">Not announced</span><div class="row-actions"><button aria-label="Edit winner"><i data-i="pencil" class="i-16"></i></button></div></div>
+                <div class="empty-hint">Remaining winners are added after the jury shortlist on 15 Dec</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Organizer: events, programs, awards -->
+          <div class="form-section" data-for="events programs awards">
+            <div class="title"><span class="h5">Organizer &amp; partners</span><span>Partners are picked from approved institutes and associate organizations</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="f-org">Organizer *</label><div class="control sm"><select id="f-org"><option>Research Floor</option><option>Global Research Council</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field"><label for="f-contact">Contact email</label><div class="control sm"><i data-i="mail" class="i-16"></i><input id="f-contact" value="events@researchfloor.com"></div></div>
+            </div>
+            <div class="field"><span class="label">Co-organizers &amp; CSR partners</span><div class="chips-control"><span class="chip"><i data-i="graduation-cap"></i>Dhaka Institute of Development Studies<i data-i="x"></i></span><span class="chip"><i data-i="handshake"></i>Chittagong Centre for Marine Studies<i data-i="x"></i></span><input placeholder="Search directory…" aria-label="Add partner"></div></div>
+          </div>
+
+          <!-- Registration: events, programs -->
+          <div class="form-section" data-for="events programs">
+            <div class="title"><span class="h5" id="reg-h">Registration</span><span id="reg-sub">How visitors sign up for this event</span></div>
+            <div class="radio-cards" data-seg>
+              <div class="radio-card"><b><i data-i="circle-x" class="i-16"></i>No registration</b><span>Information only</span></div>
+              <div class="radio-card on"><b><i data-i="clipboard-check" class="i-16"></i>Research Floor form</b><span>Logged-in researchers register here</span></div>
+              <div class="radio-card"><b><i data-i="external-link" class="i-16"></i>External link</b><span>Send visitors to a partner site</span></div>
+            </div>
+            <div class="form-grid cols-3">
+              <div class="field"><label for="f-cap" id="f-cap-l">Capacity</label><div class="control sm"><input id="f-cap"><span class="suffix" id="f-cap-s">seats</span></div></div>
+              <div class="field"><label for="f-dead">Deadline</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-dead"></div></div>
+              <div class="field"><label for="f-fee">Fee</label><div class="control sm disabled"><input id="f-fee" value="Free" disabled><i data-i="lock" class="i-16"></i></div><span class="helper">Paid options arrive in Phase 2</span></div>
+            </div>
+            <div class="reg-stat" id="reg-stat"><div class="row between"><span class="lbl-m c-heading" id="reg-count"></span><a class="link" href="#items" data-export-csv="#items" data-filename="content-items.csv">Export list <i data-i="download" class="i-14"></i></a></div><div class="progress"><span id="reg-bar"></span></div></div>
+            <div>
+              <div class="setting"><div class="txt"><b>Approve each registration</b><span>Organizers confirm attendees before tickets are emailed</span></div><label class="switch"><input type="checkbox" aria-label="Approve each registration"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Waiting list when full</b><span>Offer freed seats automatically in sign-up order</span></div><label class="switch"><input type="checkbox" checked aria-label="Waiting list when full"><span></span></label></div>
+            </div>
+          </div>
+
+          <!-- Author & tags: news -->
+          <div class="form-section" data-for="news" hidden>
+            <div class="title"><span class="h5">Author &amp; tags</span><span>Helps visitors find related research</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="f-author">Author</label><div class="control sm"><select id="f-author"><option>Nadia Islam · Content Editor</option><option>Tanvir Hasan · Super Admin</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+              <div class="field"><label for="f-read">Reading time</label><div class="control sm disabled"><input id="f-read" value="3 min (auto)" disabled></div></div>
+            </div>
+            <div class="field"><span class="label">Related subjects</span><div class="chips-control"><span class="chip">Economics<i data-i="x"></i></span><span class="chip">ICT<i data-i="x"></i></span><span class="chip">Medical Science<i data-i="x"></i></span><input placeholder="Add subject" aria-label="Add subject"></div></div>
+            <div class="field"><span class="label">Tags</span><div class="chips-control"><span class="chip">call for papers<i data-i="x"></i></span><span class="chip">2027 volume<i data-i="x"></i></span><input placeholder="Add tag" aria-label="Add tag"></div></div>
+          </div>
+
+          <!-- Publishing -->
+          <div class="form-section">
+            <div class="title"><span class="h5">Publishing</span><span>Control when this goes live and where it appears</span></div>
+            <div class="radio-cards" id="pub-status" data-seg>
+              <div class="radio-card" data-st="draft"><b><i data-i="pencil" class="i-16"></i>Draft</b><span>Only admins can see it</span></div>
+              <div class="radio-card" data-st="scheduled"><b><i data-i="clock" class="i-16"></i>Scheduled</b><span>Goes live automatically</span></div>
+              <div class="radio-card" data-st="published"><b><i data-i="circle-check" class="i-16"></i>Published</b><span>Visible on the website</span></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="f-pubdate" id="f-pubdate-l">Publish date &amp; time</label><div class="control sm"><i data-i="calendar-days" class="i-16"></i><input id="f-pubdate"></div></div>
+              <div class="field"><label for="f-unpub">Hide after</label><div class="control sm"><i data-i="calendar" class="i-16"></i><input id="f-unpub" placeholder="Never"></div></div>
+            </div>
+            <div>
+              <div class="setting"><div class="txt"><b>Feature on the homepage</b><span id="feat-sub">Pins this item to the homepage section</span></div><label class="switch"><input type="checkbox" checked aria-label="Feature on the homepage"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Email registered researchers</b><span>Sends a notification to subscribers of the related subjects</span></div><label class="switch"><input type="checkbox" checked aria-label="Email registered researchers"><span></span></label></div>
+              <div class="setting"><div class="txt"><b>Include in the next print magazine</b><span>Adds it to the editorial queue for the Research Floor Magazine</span></div><label class="switch"><input type="checkbox" aria-label="Include in the next print magazine"><span></span></label></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="save-bar" role="region" aria-label="Unsaved changes">
+        <span class="msg"><span class="pulse"></span>Unsaved changes</span>
+        <div class="row g-8 wrap"><button class="btn-text">Discard</button><button class="btn btn-sm btn-glass">Preview <i data-i="eye"></i></button><button class="btn btn-sm btn-glass">Save draft</button><button class="btn btn-sm btn-accent" id="save-main">Update</button></div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var ST = { published: ['st-live', 'Published'], scheduled: ['st-scheduled', 'Scheduled'], draft: ['st-draft', 'Draft'], ended: ['st-hidden', 'Ended'] };
+    var T = {
+      news: {
+        name: 'News', em: 'news', sing: 'news post', btn: 'New post', home: 'Latest News',
+        sub: 'Announcements, articles and press releases for the Latest News section.',
+        kinds: ['Announcement', 'Article', 'Press release', 'Call for papers'],
+        items: [
+          ['Research Floor opens 2027 call for papers', 'Published 7 Dec 2026', 'published', 'conference'],
+          ['Global Research Council welcomes four new members', 'Goes live 10 Dec 2026, 09:00', 'scheduled', 'trophy'],
+          ['How double-blind peer review works at Research Floor', 'Edited 2 hours ago', 'draft', 'temple'],
+          ['New partnership with Chittagong Centre for Marine Studies', 'Published 2 Dec 2026', 'published', 'coast'],
+          ['Tourism research grants open for young researchers', 'Published 26 Nov 2026', 'published', 'resort'],
+          ['Research Floor Magazine: Winter 2026 print edition', 'Published 18 Nov 2026', 'published', 'trophy']
+        ],
+        e: { title: 'Research Floor opens 2027 call for papers', kind: 'Call for papers', slug: 'news/2027-call-for-papers', img: 'conference', alt: 'Researchers presenting in a conference hall',
+          summary: 'Submissions for the 2027 volume are open across all 16 subjects, and publication stays free of charge.',
+          body: ['Research Floor is now accepting submissions for its 2027 volume. Researchers from every country can submit original papers in any of our <b>16 research subjects</b>, from Economics and ICT to Medical Science and Tourism.',
+                 'Every paper goes through our multi-level editorial workflow and double-blind peer review. There is no submission, review or publication fee.'],
+          status: 'published', pubdate: '7 Dec 2026, 10:42' }
+      },
+      awards: {
+        name: 'Awards', em: 'awards', sing: 'award', btn: 'New award', home: 'Awards',
+        sub: 'Research and professional awards, nominations and winners.',
+        kinds: ['Research award', 'Young researcher award', 'Best paper award', 'Lifetime contribution'],
+        items: [
+          ['Young Researcher Award 2026', 'Nominations close 10 Dec · 41 received', 'published', 'trophy'],
+          ['Best Paper Award 2026 — Economics', 'Winners announced 28 Nov 2026', 'published', 'conference'],
+          ['Tourism Research Excellence Award', 'Opens 1 Feb 2027', 'scheduled', 'temple'],
+          ['Lifetime Research Contribution Award', 'Edited yesterday', 'draft', 'trophy']
+        ],
+        e: { title: 'Young Researcher Award 2026', kind: 'Young researcher award', slug: 'awards/young-researcher-award-2026', img: 'trophy', alt: 'Gold award trophy on a stage',
+          summary: 'Recognising outstanding researchers aged 35 or under whose work brings innovation to their field.',
+          body: ['The Young Researcher Award celebrates early-career researchers whose published work shows originality, rigour and real-world impact.',
+                 'Nominations can be made by any registered researcher or institute. A jury drawn from the Global Research Council selects the winners, who are honoured at the Annual Award Ceremony.'],
+          status: 'published', pubdate: '1 Oct 2026, 09:00' }
+      },
+      programs: {
+        name: 'Research Programs', em: 'programs', sing: 'research program', btn: 'New program', home: 'Research Programs',
+        sub: 'Ongoing and upcoming research projects, initiatives, trainings and mentorships.',
+        kinds: ['Research project', 'Initiative', 'Mentorship', 'Training', 'Fellowship'],
+        items: [
+          ['Young Researchers Mentorship Program 2027', 'Jan – Jun 2027 · Hybrid', 'published', 'conference'],
+          ['Coastal Livelihoods Research Initiative', '2026 – 2028 · Cox’s Bazar', 'published', 'coast'],
+          ['Heritage Tourism Documentation Project', 'Ongoing · Bagerhat', 'published', 'temple'],
+          ['CSR Partnership: Rural Health Research', 'Starts Feb 2027 · Sylhet', 'scheduled', 'resort'],
+          ['Applied Statistics Training Series', 'Edited 3 days ago', 'draft', 'conference']
+        ],
+        e: { title: 'Young Researchers Mentorship Program 2027', kind: 'Mentorship', slug: 'programs/young-researchers-mentorship-2027', img: 'conference', alt: 'Mentors and young researchers in a workshop',
+          summary: 'A six-month program pairing early-career researchers with Research Fellows, from proposal to publication.',
+          body: ['Each mentee is matched with a Research Fellow or Senior Research Consultant in their subject. Over six months they work through a research proposal, methodology review and a first submission to Research Floor.',
+                 'Monthly online sessions are combined with two in-person workshops in Dhaka.'],
+          status: 'published', pubdate: '20 Nov 2026, 10:00',
+          start: '15 Jan 2027', end: '30 Jun 2027', venue: 'Research Floor Learning Centre', city: 'Dhaka',
+          cap: '40', capS: 'mentees', dead: '31 Dec 2026', count: '64 applications for 40 places', pct: 100 }
+      },
+      events: {
+        name: 'Events', em: 'events', sing: 'event', btn: 'New event', home: 'Events',
+        sub: 'Conferences, seminars and workshops for the homepage Events section and calendar.',
+        kinds: ['Conference', 'Seminar', 'Workshop', 'Award ceremony', 'Webinar'],
+        items: [
+          ['Global Research Conference 2027', '14 – 16 Jan 2027 · Dhaka', 'scheduled', 'conference'],
+          ['Young Researchers Workshop: Writing for Peer Review', '20 Dec 2026 · Online', 'published', 'conference'],
+          ['Seminar on Sustainable Tourism Research', '8 Dec 2026 · Cox’s Bazar', 'published', 'coast'],
+          ['Research Methods Bootcamp', 'Mar 2027 · Chattogram', 'draft', 'temple'],
+          ['Annual Award Ceremony 2026', '28 Nov 2026 · Dhaka', 'ended', 'trophy'],
+          ['CSR & Social Awareness Forum', '12 Oct 2026 · Sylhet', 'ended', 'resort']
+        ],
+        e: { title: 'Global Research Conference 2027', kind: 'Conference', slug: 'events/global-research-conference-2027', img: 'conference', alt: 'Delegates seated in a conference hall facing the stage',
+          summary: 'Three days of keynotes, paper sessions and workshops bringing researchers from 60+ countries to Dhaka.',
+          body: ['The Global Research Conference 2027 brings together researchers, reviewers and partner institutions from the Research Floor network for three days of <b>keynote talks, paper presentations and hands-on workshops</b>.',
+                 'Sessions cover all 16 research subjects, with a dedicated track for young researchers and a showcase on sustainable tourism research.'],
+          status: 'scheduled', pubdate: '10 Dec 2026, 09:00',
+          start: '14 Jan 2027, 09:00', end: '16 Jan 2027, 18:00', venue: 'Research Floor Convention Hall', city: 'Dhaka',
+          cap: '300', capS: 'seats', dead: '5 Jan 2027', count: '212 of 300 seats registered', pct: 71 }
+      }
+    };
+
+    var type = new URLSearchParams(location.search).get('type');
+    if (!T[type]) type = 'news';
+    var t = T[type], e = t.e;
+    var $ = function (id) { return document.getElementById(id); };
+    var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+
+    document.title = t.name + ' — Admin — Research Floor';
+    $('crumb-type').textContent = t.name;
+    $('page-title').innerHTML = 'Manage <em>' + t.em + '</em>';
+    $('page-sub').textContent = t.sub;
+    $('new-btn').firstChild.textContent = t.btn + ' ';
+    $('list-h').textContent = 'All ' + (type === 'news' ? 'news posts' : t.name.toLowerCase());
+    var drafts = t.items.filter(function (i) { return i[2] === 'draft'; }).length;
+    var total = document.querySelector('.types a[data-type="' + type + '"] .n').textContent;
+    $('list-sub').textContent = total + ' items · ' + drafts + ' draft' + (drafts === 1 ? '' : 's');
+    document.querySelectorAll('.types a').forEach(function (a) { var on = a.getAttribute('data-type') === type; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); });
+
+    $('items').innerHTML = t.items.map(function (it, i) {
+      var s = ST[it[2]];
+      return '<div class="list-row' + (i === 0 ? ' sel' : '') + '"><span class="thumb-sq" style="background-image:url(assets/img/' + it[3] + '.jpg)"></span>' +
+        '<div class="stack grow g-2"><span class="lbl-m c-heading">' + it[0] + '</span><span class="b-xs c-muted">' + it[1] + '</span><span class="status ' + s[0] + '">' + s[1] + '</span></div></div>';
+    }).join('');
+    $('items').addEventListener('click', function (ev) {
+      var r = ev.target.closest('.list-row'); if (!r) return;
+      this.querySelectorAll('.list-row').forEach(function (x) { x.classList.toggle('sel', x === r); });
+    });
+
+    // editor
+    $('edit-h').textContent = 'Edit ' + t.sing;
+    var s = ST[e.status]; $('edit-status').className = 'status ' + s[0]; $('edit-status').textContent = s[1];
+    $('f-title').value = e.title; $('f-title-n').textContent = e.title.length + ' / 90';
+    $('f-kind').innerHTML = t.kinds.map(function (k) { return '<option' + (k === e.kind ? ' selected' : '') + '>' + k + '</option>'; }).join('');
+    $('f-slug').value = e.slug;
+    $('f-cover').style.backgroundImage = 'url(assets/img/' + e.img + '.jpg)';
+    $('f-alt').value = e.alt;
+    $('f-summary').value = e.summary; $('f-sum-n').textContent = e.summary.length + ' / 180';
+    $('rte').innerHTML = e.body.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+    $('rte-n').textContent = $('rte').textContent.trim().split(/\s+/).length + ' words';
+    document.querySelectorAll('#pub-status .radio-card').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-st') === e.status); });
+    $('f-pubdate').value = e.pubdate;
+    $('f-pubdate-l').textContent = e.status === 'scheduled' ? 'Goes live on' : 'Published on';
+    $('save-main').textContent = e.status === 'scheduled' ? 'Update schedule' : e.status === 'draft' ? 'Publish' : 'Update';
+    $('feat-sub').textContent = 'Pins this ' + t.sing + ' to the homepage ' + t.home + ' section';
+    $('f-contact').value = type === 'awards' ? 'awards@researchfloor.com' : type === 'programs' ? 'programs@researchfloor.com' : 'events@researchfloor.com';
+
+    if (e.start) {
+      $('f-start').value = e.start; $('f-end').value = e.end; $('f-venue').value = e.venue; $('f-city').value = e.city;
+      $('f-cap').value = e.cap; $('f-cap-s').textContent = e.capS; $('f-dead').value = e.dead;
+      $('reg-count').textContent = e.count; $('reg-bar').style.width = e.pct + '%';
+      if (e.pct >= 100) $('reg-bar').parentNode.className = 'progress amber';
+      if (type === 'programs') {
+        $('dl-h').textContent = 'Duration & location';
+        $('reg-h').textContent = 'Applications'; $('reg-sub').textContent = 'How researchers apply to join this program';
+        $('f-cap-l').textContent = 'Places'; $('f-stream').value = 'https://live.researchfloor.com/mentorship-2027';
+      }
+    }
+    document.querySelectorAll('[data-for]').forEach(function (el) { el.hidden = el.getAttribute('data-for').split(' ').indexOf(type) < 0; });
+  })();
+</script>
+</body>
+</html>

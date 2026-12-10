@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dashboard — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .attn { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-top: 1px solid var(--border); }
+  .attn:first-child { border-top: 0; }
+  .attn .age { font: 500 12px/16px var(--sans); color: var(--muted); white-space: nowrap; }
+  .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .quick a { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r-md); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--heading); transition: border-color .15s, background .15s; }
+  .quick a:hover { border-color: var(--azure-100); background: var(--azure-50); }
+  .hbars { display: grid; grid-template-columns: 150px minmax(0, 1fr) 32px; gap: 10px 12px; align-items: center; }
+  .hbars .lab { font: 500 13px/18px var(--sans); color: var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hbars .track { height: 12px; }
+  .hbars .track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--azure); }
+  .hbars .track span.hl { background: var(--teal-600); }
+  .hbars .v { font: 600 13px/18px var(--sans); color: var(--heading); font-variant-numeric: tabular-nums; }
+  .health { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-top: 1px solid var(--border); }
+  .health:first-child { border-top: 0; }
+  .act { display: flex; gap: 12px; align-items: flex-start; }
+  .act .avatar { width: 32px; height: 32px; font-size: 11px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 1320px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .kpis { gap: 10px; } .quick { grid-template-columns: 1fr; } .hbars { grid-template-columns: 110px minmax(0, 1fr) 28px; } .attn, .health { padding: 14px 16px; flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="admin-sidebar" data-active="dashboard"></div>
+  <div>
+    <div data-include="admin-topbar"></div>
+    <main class="app-content">
+      <div class="page-head">
+        <div class="stack g-8">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="admin.html">Admin Panel</a><i data-i="chevron-right"></i><span>Dashboard</span></nav>
+          <h1 class="d-s">Platform <em>overview</em></h1>
+          <p class="b-m c-muted">Monday, 7 December 2026 · 6 items need your attention</p>
+        </div>
+        <div class="actions">
+          <div class="control sm"><i data-i="calendar" class="i-16"></i><select aria-label="Date range"><option>Last 30 days</option><option>This quarter</option><option>This year</option></select><i data-i="chevron-down" class="i-16"></i></div>
+          <button class="btn btn-sm btn-secondary">Export report <i data-i="download"></i></button>
+        </div>
+      </div>
+
+      <section class="kpis" aria-label="Key figures">
+        <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Registered researchers</span><span class="ibox ib-36 ib-azure"><i data-i="users" class="i-18"></i></span></div><span class="val">12,480</span><span class="delta up"><i data-i="arrow-up"></i>+312 vs last month</span></div>
+        <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Papers in workflow</span><span class="ibox ib-36 ib-violet"><i data-i="workflow" class="i-18"></i></span></div><span class="val">91</span><span class="delta up"><i data-i="arrow-up"></i>+9 vs last month</span></div>
+        <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Published in 2026</span><span class="ibox ib-36 ib-success"><i data-i="book-open" class="i-18"></i></span></div><span class="val">1,284</span><span class="delta up"><i data-i="arrow-up"></i>+18% vs 2025</span></div>
+        <div class="kpi-card"><div class="row between"><span class="lbl-m c-muted">Donations this month</span><span class="ibox ib-36 ib-warning"><i data-i="hand-heart" class="i-18"></i></span></div><span class="val">$8,420</span><span class="delta down"><i data-i="arrow-down"></i>−6% vs last month</span></div>
+      </section>
+
+      <div class="split" style="--aside:380px">
+        <section class="panel clip" aria-labelledby="attn-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="attn-h">Needs your attention</h2><span class="sub">Approvals and requests waiting on an admin</span></div><span class="badge badge-subtle">6 open</span></div>
+          <div>
+            <div class="attn"><span class="ibox ib-40 ib-azure"><i data-i="graduation-cap" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">New institute application · Dhaka Institute of Development Studies</span><span class="b-xs c-muted">Appears in the public directory only after approval</span></div><span class="age hide-sm">2h</span><a class="btn btn-sm btn-secondary" href="admin-directory.html">Review</a></div>
+            <div class="attn"><span class="ibox ib-40 ib-success"><i data-i="book-open" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">12 approved papers ready to publish</span><span class="b-xs c-muted">Generate publication IDs, register DOIs and release online</span></div><span class="age hide-sm">Today</span><a class="btn btn-sm btn-secondary" href="admin-publications.html">Publish</a></div>
+            <div class="attn"><span class="ibox ib-40 ib-danger"><i data-i="triangle-alert" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Conflict of interest declared on RF-SUB-2026-0794</span><span class="b-xs c-muted">Peer reviewer withdrew — assign a replacement reviewer</span></div><span class="age hide-sm">5h</span><a class="btn btn-sm btn-secondary" href="admin-publications.html">Reassign</a></div>
+            <div class="attn"><span class="ibox ib-40 ib-violet"><i data-i="user-check" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">23 researcher accounts awaiting verification</span><span class="b-xs c-muted">Designation and institution need checking before activation</span></div><span class="age hide-sm">1d</span><a class="btn btn-sm btn-secondary" href="admin-users.html">Verify</a></div>
+            <div class="attn"><span class="ibox ib-40 ib-warning"><i data-i="award" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Young Researcher Award 2026 · nominations close in 3 days</span><span class="b-xs c-muted">41 nominations received · shortlist due 15 Dec</span></div><span class="age hide-sm">3d</span><a class="btn btn-sm btn-secondary" href="admin-content.html?type=awards">Open</a></div>
+            <div class="attn"><span class="ibox ib-40 ib-teal"><i data-i="handshake" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">2 associate organization requests</span><span class="b-xs c-muted">Partnership details submitted for review</span></div><span class="age hide-sm">2d</span><a class="btn btn-sm btn-secondary" href="admin-directory.html?type=orgs">Review</a></div>
+          </div>
+        </section>
+
+        <div class="stack g-24">
+          <section class="panel" aria-labelledby="quick-h">
+            <div class="panel-head"><h2 class="h4" id="quick-h">Quick create</h2></div>
+            <div class="panel-body quick">
+              <a href="admin-content.html?type=news"><span class="ibox ib-32 ib-azure"><i data-i="newspaper" class="i-16"></i></span>News post</a>
+              <a href="admin-content.html?type=events"><span class="ibox ib-32 ib-azure"><i data-i="calendar" class="i-16"></i></span>Event</a>
+              <a href="admin-content.html?type=awards"><span class="ibox ib-32 ib-azure"><i data-i="award" class="i-16"></i></span>Award</a>
+              <a href="admin-content.html?type=programs"><span class="ibox ib-32 ib-azure"><i data-i="lightbulb" class="i-16"></i></span>Research program</a>
+              <a href="admin-tourism.html"><span class="ibox ib-32 ib-azure"><i data-i="map-pin" class="i-16"></i></span>Tourist place</a>
+              <a href="admin-council.html"><span class="ibox ib-32 ib-azure"><i data-i="user-plus" class="i-16"></i></span>Council member</a>
+              <a href="admin-subjects.html"><span class="ibox ib-32 ib-azure"><i data-i="layout-grid" class="i-16"></i></span>Subject</a>
+              <a href="admin-finance.html"><span class="ibox ib-32 ib-azure"><i data-i="hand-heart" class="i-16"></i></span>Donation campaign</a>
+            </div>
+          </section>
+          <section class="panel p-24 stack g-12" aria-labelledby="fee-h">
+            <div class="row between"><h2 class="h5" id="fee-h">Publication fees</h2><span class="status st-live">Phase 1 · Free</span></div>
+            <p class="b-s c-muted">No submission, review or publication fee is charged. Optional paid services can be switched on in Payments &amp; Fees.</p>
+            <a class="link" href="admin-finance.html?tab=fees">Manage fees <i data-i="arrow-right" class="i-14"></i></a>
+          </section>
+        </div>
+      </div>
+
+      <section id="analytics" class="stack g-16" aria-labelledby="an-h" style="scroll-margin-top:96px">
+        <div class="row between wrap g-12"><div class="stack g-2"><h2 class="h3" id="an-h">Reports &amp; analytics</h2><span class="b-s c-muted">Submissions, workflow load and publishing output</span></div>
+          <div class="row g-8"><button class="btn btn-sm btn-secondary">CSV <i data-i="download"></i></button><button class="btn btn-sm btn-secondary">PDF report <i data-i="download"></i></button></div></div>
+        <div class="two">
+          <div class="panel">
+            <div class="panel-head"><div class="stack"><h3 class="h5">New submissions per month</h3><span class="sub">2026 · December is month-to-date</span></div><span class="lbl-s c-muted">Total 808</span></div>
+            <div class="panel-body">
+              <div class="colchart" role="img" aria-label="Column chart of new submissions per month in 2026, rising from 48 in January to 94 in November; 41 so far in December.">
+                <div class="yaxis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div class="plot" id="colplot"></div>
+                <div class="xaxis" id="colx"></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="stack"><h3 class="h5">Papers by workflow stage</h3><span class="sub">91 papers currently in the editorial workflow</span></div><a class="link" href="admin-workflow.html">Workflow <i data-i="arrow-right" class="i-14"></i></a></div>
+            <div class="panel-body"><div class="hbars" id="hbars"></div></div>
+          </div>
+        </div>
+        <table class="sr-only"><caption>New submissions per month, 2026</caption><tr><th>Month</th><th>Submissions</th></tr><tbody id="coltable"></tbody></table>
+      </section>
+
+      <div class="two">
+        <section class="panel clip" aria-labelledby="health-h">
+          <div class="panel-head"><div class="stack"><h2 class="h4" id="health-h">Website content</h2><span class="sub">Homepage sections and when they were last updated</span></div><a class="btn btn-sm btn-secondary" href="admin-cms.html">Open CMS</a></div>
+          <div>
+            <div class="health"><span class="ibox ib-36 ib-subtle"><i data-i="newspaper" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Latest News</span><span class="b-xs c-muted">Last post 2 days ago · 4 shown on homepage</span></div><span class="status st-live">Up to date</span></div>
+            <div class="health"><span class="ibox ib-36 ib-subtle"><i data-i="calendar" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Events</span><span class="b-xs c-muted">Next: Global Research Conference 2027 · 14 Jan</span></div><span class="status st-live">Up to date</span></div>
+            <div class="health"><span class="ibox ib-36 ib-subtle"><i data-i="lightbulb" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Research Programs</span><span class="b-xs c-muted">1 draft waiting for review</span></div><span class="status st-draft">1 draft</span></div>
+            <div class="health"><span class="ibox ib-36 ib-subtle"><i data-i="map" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Enlightening the Tourism</span><span class="b-xs c-muted">3 places missing photos</span></div><span class="status st-revision">Needs photos</span></div>
+            <div class="health"><span class="ibox ib-36 ib-subtle"><i data-i="graduation-cap" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Researchers Institute</span><span class="b-xs c-muted">5 applications pending approval</span></div><span class="status st-pending">5 pending</span></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="act-h">
+          <div class="panel-head"><h2 class="h4" id="act-h">Recent admin activity</h2><a class="link" href="admin-audit.html">Audit log <i data-i="arrow-right" class="i-14"></i></a></div>
+          <div class="panel-body stack g-16">
+            <div class="act"><span class="avatar">NI</span><div class="stack"><span class="b-s c-heading"><b>Nadia Islam</b> published news “Research Floor opens 2027 call for papers”</span><span class="b-xs c-muted">Today, 10:42</span></div></div>
+            <div class="act"><span class="avatar">TH</span><div class="stack"><span class="b-s c-heading"><b>Tanvir Hasan</b> changed permissions for <em>Research Fellow</em></span><span class="b-xs c-muted">Today, 09:15</span></div></div>
+            <div class="act"><span class="avatar">RA</span><div class="stack"><span class="b-s c-heading"><b>Rafiq Ahmed</b> approved institute “Chittagong Centre for Marine Studies”</span><span class="b-xs c-muted">Yesterday, 16:20</span></div></div>
+            <div class="act"><span class="avatar">NI</span><div class="stack"><span class="b-s c-heading"><b>Nadia Islam</b> added tourist place “Sixty Dome Mosque, Bagerhat”</span><span class="b-xs c-muted">Yesterday, 11:03</span></div></div>
+            <div class="act"><span class="avatar">TH</span><div class="stack"><span class="b-s c-heading"><b>Tanvir Hasan</b> added subject category “Environmental Science”</span><span class="b-xs c-muted">5 Dec, 14:48</span></div></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  (function () {
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var vals = [48, 52, 61, 58, 66, 71, 69, 77, 83, 88, 94, 41];
+    var peak = vals.indexOf(Math.max.apply(null, vals));
+    document.getElementById('colplot').innerHTML = vals.map(function (v, i) {
+      var cur = i === vals.length - 1, label = cur ? v + ' (to date)' : v;
+      return '<div class="bar' + (cur ? ' cur' : '') + '" style="--h:' + v + '%"><span class="col" style="height:' + v + '%"></span>' +
+        ((i === peak || cur) ? '<em class="cap" style="font-style:normal">' + v + '</em>' : '') +
+        '<span class="tip">' + months[i] + ' 2026 · ' + label + ' submissions</span></div>';
+    }).join('');
+    document.getElementById('colx').innerHTML = months.map(function (m) { return '<span>' + m + '</span>'; }).join('');
+    document.getElementById('coltable').innerHTML = vals.map(function (v, i) { return '<tr><td>' + months[i] + '</td><td>' + v + '</td></tr>'; }).join('');
+
+    var stages = [['Submitted', 9], ['Desk checks', 7], ['Initial screening', 12], ['Editorial assessment', 10], ['Peer review', 24], ['Advanced review', 11], ['Final approval', 6], ['Ready to publish', 12]];
+    var max = 24;
+    document.getElementById('hbars').innerHTML = stages.map(function (s) {
+      return '<span class="lab" title="' + s[0] + '">' + s[0] + '</span><div class="track" title="' + s[0] + ': ' + s[1] + ' papers"><span' + (s[0] === 'Ready to publish' ? ' class="hl"' : '') + ' style="width:' + (s[1] / max * 100) + '%"></span></div><span class="v">' + s[1] + '</span>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>

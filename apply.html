@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply to join — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .i-20 { width: 20px; height: 20px; }
+  .ap-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .ap-hero .blob { z-index: -1; }
+  .hero-in { padding: 44px 0 52px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; } .crumbs a:hover { color: #fff; }
+  .hero-in .lead { max-width: 640px; }
+
+  .stepper { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stepper li { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: var(--r-pill);
+    background: var(--glass-04); border: 1px solid var(--glass-10); font: 500 13px/18px var(--sans); color: var(--on-dark-muted); }
+  .stepper li .n { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--glass-08); color: #fff; font: 600 12px/1 var(--sans); }
+  .stepper li.on { background: var(--glass-08); border-color: rgba(61, 214, 198, .5); color: #fff; }
+  .stepper li.on .n { background: var(--teal); color: var(--ink); }
+  .stepper li.done .n { background: rgba(61, 214, 198, .2); color: var(--teal); }
+  .stepper ol { display: contents; }
+
+  .ap-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; padding: 40px 0 96px; }
+  .ap-card { padding: 36px; display: flex; flex-direction: column; gap: 24px; }
+  .ap-card h2:focus { outline: none; }
+  .role-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .role-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: var(--r-pill); background: var(--bg); border: 1px solid var(--border);
+    font: 500 13px/18px var(--sans); color: var(--body); cursor: pointer; transition: border-color .15s, background .15s; }
+  .role-tabs button .l { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--subtle); color: var(--muted); font: 600 11px/1 var(--sans); }
+  .role-tabs button:hover { border-color: var(--azure-100); }
+  .role-tabs button[aria-selected="true"] { background: var(--azure-50); border: 1.5px solid var(--azure); color: var(--azure-600); }
+  .role-tabs button[aria-selected="true"] .l { background: var(--azure); color: #fff; }
+  .role-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding: 28px; border-radius: var(--r-xl); background: var(--ink); color: var(--on-dark-muted); }
+  .role-panel::before { content: ""; position: absolute; width: 460px; height: 340px; right: -160px; top: -180px; border-radius: 50%; background: rgba(28, 142, 201, .35); filter: blur(90px); pointer-events: none; }
+  .role-panel > * { position: relative; }
+  .role-panel .rp-name { font: 400 34px/40px var(--serif); color: #fff; }
+  .role-panel ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .role-panel li { display: flex; gap: 8px; font-size: 14px; line-height: 20px; }
+  .role-panel li .i { color: var(--teal); flex: none; margin-top: 2px; }
+
+  .terms { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--border); }
+  .terms ol { margin: 0; padding: 0; list-style: none; counter-reset: t; display: flex; flex-direction: column; gap: 12px; }
+  .terms li { counter-increment: t; display: flex; gap: 12px; font-size: 15px; line-height: 23px; color: var(--heading); }
+  .terms li::before { content: counter(t); width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--azure-50); color: var(--azure-600); font: 600 12px/1 var(--sans); }
+  .agreed-chip { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 12px; border-radius: var(--r-pill); background: var(--success-50); color: var(--success); font: 500 13px/18px var(--sans); }
+  .upload { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; border-radius: var(--r-md); border: 1.5px dashed var(--border-strong); background: var(--bg); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .onscreen { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 10px 16px; border-radius: var(--r-pill); background: var(--success-50); color: var(--success); font: 600 14px/20px var(--sans); }
+  .email { width: 100%; max-width: 640px; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--sh-xs); overflow: hidden; }
+  .email .em-head { display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; background: var(--bg); border-bottom: 1px solid var(--border); font: 500 12px/16px var(--sans); color: var(--muted); }
+  .email .em-head b { color: var(--heading); font-weight: 600; }
+  .email .em-head .i { color: var(--azure); }
+  .email .em-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: var(--heading); }
+  .email .em-note { font-size: 12px; line-height: 18px; color: var(--muted); font-style: italic; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .decide { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-md); background: var(--azure-50); color: var(--heading); font-size: 14px; line-height: 20px; }
+  .decide .i { color: var(--azure); flex: none; margin-top: 1px; }
+
+  .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
+  .side .card { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .side .way { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border); transition: border-color .15s; }
+  .side .way:hover { border-color: var(--azure-100); }
+  .side .way .t { display: flex; flex-direction: column; min-width: 0; }
+
+  @media (max-width: 1100px) { .ap-layout { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+  @media (max-width: 860px) {
+    .hero-in { padding: 24px 0 32px; }
+    .ap-card { padding: 22px 18px; }
+    .role-panel { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+    .role-panel .rp-name { font-size: 28px; line-height: 34px; }
+    .stepper li { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ap-hero on-dark">
+  <span class="blob" style="width:820px;height:600px;right:-260px;top:-280px;background:rgba(28,142,201,.38)"></span>
+  <span class="blob" style="width:520px;height:400px;left:-220px;bottom:-260px;background:rgba(61,214,198,.16)"></span>
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container hero-in stack g-24">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="help.html#other-users">User guideline</a><i data-i="chevron-right" class="i-14"></i><b>Apply to join</b></nav>
+    <div class="stack g-12">
+      <span class="overline overline-line">Join Research Floor</span>
+      <h1 class="d-l">Apply to join <em class="grad">Research Floor</em></h1>
+      <p class="b-l lead">You can apply to become part of Research Floor from each segment. Choose a position, agree to the Terms &amp; Conditions and complete the application form.</p>
+    </div>
+    <ol class="stepper" aria-label="Application steps">
+      <li data-st="1" class="on"><span class="n">1</span>Choose a position</li>
+      <li data-st="2"><span class="n">2</span>Terms &amp; Conditions</li>
+      <li data-st="3"><span class="n">3</span>Application form</li>
+      <li data-st="4"><span class="n">4</span>Confirmation</li>
+    </ol>
+  </div>
+</header>
+
+<div class="container ap-layout">
+  <main class="card ap-card" id="ap-main">
+
+    <!-- STEP 1: choose a position -->
+    <section id="step-role" class="stack g-20" aria-labelledby="s1-h">
+      <div class="stack g-6"><h2 class="h2" id="s1-h">Choose a position</h2><p class="b-s c-muted">Open a segment and click <b>Apply</b>.</p></div>
+      <div class="role-tabs" role="tablist" aria-label="Positions" id="role-tabs">
+        <button role="tab" type="button" data-role="council-member"><span class="l">b</span>Member, Global Research Council</button>
+        <button role="tab" type="button" data-role="principal-research-fellow"><span class="l">c</span>Principal Research Fellow</button>
+        <button role="tab" type="button" data-role="research-fellow"><span class="l">d</span>Research Fellow</button>
+        <button role="tab" type="button" data-role="editors"><span class="l">g</span>Editors</button>
+        <button role="tab" type="button" data-role="global-research-ambassador"><span class="l">h</span>Global Research Ambassador</button>
+        <button role="tab" type="button" data-role="senior-research-consultant"><span class="l">i</span>Senior Research Consultant</button>
+        <button role="tab" type="button" data-role="research-executive-associate"><span class="l">j</span>Research Executive Associate</button>
+        <button role="tab" type="button" data-role="associate-research-fellow"><span class="l">k</span>Associate Research Fellow</button>
+      </div>
+      <div class="role-panel" role="tabpanel" id="role-panel" aria-live="polite">
+        <div class="stack g-14">
+          <div class="stack g-4"><span class="overline" id="rp-letter">User type</span><span class="rp-name" id="rp-name">Principal Research Fellow</span><span class="b-xs" id="rp-was"></span></div>
+          <p class="b-m" id="rp-what"></p>
+          <ul id="rp-can"></ul>
+        </div>
+        <button class="btn btn-lg btn-ondark" type="button" id="btn-apply">Apply <i data-i="arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- STEP 2: terms & conditions -->
+    <section id="step-terms" class="stack g-20" aria-labelledby="s2-h" hidden>
+      <div class="stack g-6"><span class="overline" data-role-name>Position</span><h2 class="d-xs" id="s2-h" tabindex="-1">Terms &amp; Conditions</h2></div>
+      <div class="terms">
+        <ol>
+          <li>You trust Research Floor with the information you give; we will use it for organizational purposes.</li>
+          <li>This is a voluntary platform, but you may receive money from Research Floor.</li>
+          <li>You are free to decide your own contribution to Research Floor.</li>
+          <li>You must act carefully in the interest of Research Floor and protect it.</li>
+          <li>You must maintain the confidentiality of this organization (Research Floor).</li>
+          <li>Research Floor management has the authority to take action on behalf of the organization.</li>
+        </ol>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary btn-lg" type="button" id="btn-agree"><i data-i="check"></i> Agreed</button>
+        <button class="btn btn-secondary btn-lg" type="button" id="btn-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: application form -->
+    <section id="step-form" class="stack g-20" aria-labelledby="s3-h" hidden>
+      <div class="stack g-8"><span class="overline" data-role-name>Position</span><h2 class="d-xs" id="s3-h" tabindex="-1">Application form</h2>
+        <span class="agreed-chip"><i data-i="circle-check" class="i-16"></i>You agreed to the Terms &amp; Conditions</span></div>
+      <form class="form-grid" id="apply-form" data-success="#applied">
+        <div class="field span-2"><label for="a-role">Position applied for</label><div class="control"><i data-i="users" class="i-18"></i>
+          <select id="a-role" name="role" required>
+            <option value="council-member">Member, Global Research Council</option>
+            <option value="principal-research-fellow">Principal Research Fellow</option>
+            <option value="research-fellow">Research Fellow</option>
+            <option value="editors">Editors</option>
+            <option value="global-research-ambassador">Global Research Ambassador</option>
+            <option value="senior-research-consultant">Senior Research Consultant</option>
+            <option value="research-executive-associate">Research Executive Associate</option>
+            <option value="associate-research-fellow">Associate Research Fellow</option>
+          </select><i data-i="chevron-down" class="i-16"></i></div></div>
+        <div class="field"><label for="a-name">Full name</label><div class="control"><i data-i="user" class="i-18"></i><input id="a-name" required autocomplete="name" placeholder="Your full name"></div></div>
+        <div class="field"><label for="a-email">Email</label><div class="control"><i data-i="mail" class="i-18"></i><input id="a-email" type="email" required autocomplete="email" placeholder="you@example.org"></div></div>
+        <div class="field"><label for="a-phone">Phone</label><div class="control"><i data-i="smartphone" class="i-18"></i><input id="a-phone" type="tel" required autocomplete="tel" placeholder="+880 1XXX XXXXXX"></div></div>
+        <div class="field"><label for="a-country">Country</label><div class="control"><i data-i="globe" class="i-18"></i><input id="a-country" required autocomplete="country-name" placeholder="Country of residence"></div></div>
+        <div class="field span-2"><label for="a-aff">Current affiliation and position</label><div class="control"><i data-i="building-2" class="i-18"></i><input id="a-aff" required autocomplete="organization" placeholder="e.g. Lecturer, Delta University"></div></div>
+        <div class="field span-2"><label for="a-subject">Area of expertise</label><div class="control"><i data-i="microscope" class="i-18"></i>
+          <select id="a-subject" required>
+            <option value="">Choose a subject</option>
+            <option>Economics</option><option>Business Studies</option><option>ICT</option><option>Agriculture</option><option>Textile</option><option>Marketing Studies</option>
+            <option>Statistics</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>FMCG</option><option>Tourism</option>
+            <option>Medical Science</option><option>Social Awareness</option><option>Banking and Finance</option><option>Psychology</option>
+          </select><i data-i="chevron-down" class="i-16"></i></div></div>
+        <div class="field span-2"><label for="a-why">Why do you want to join in this position?</label><div class="control textarea"><textarea id="a-why" rows="4" required maxlength="600" placeholder="A short note about your experience and what you would like to contribute"></textarea></div></div>
+        <div class="field span-2"><span class="label">CV</span>
+          <div class="upload"><span class="ibox ib-40 ib-azure"><i data-i="upload" class="i-18"></i></span><div class="stack grow"><span class="lbl-m c-heading">Attach your CV</span><span class="b-xs c-muted">PDF or DOCX, up to 2 MB</span></div>
+            <button class="btn btn-sm btn-secondary" type="button" data-toast="CV attached (demo: files are not uploaded in this prototype)">Choose file <i data-i="upload"></i></button></div></div>
+        <div class="actions span-2">
+          <button class="btn btn-primary btn-lg" type="submit">Submit application <i data-i="send"></i></button>
+          <button class="btn btn-secondary btn-lg" type="button" id="btn-back">Back</button>
+        </div>
+      </form>
+      <div class="stack g-20" id="applied" hidden>
+        <span class="onscreen"><i data-i="circle-check" class="i-18"></i>Thank you for applying.</span>
+        <h2 class="d-xs" id="s4-h">Application sent</h2>
+        <p class="b-m c-body">Your application for <b data-role-name>the position</b> has been received. You will receive this email:</p>
+        <div class="email" aria-label="Auto-generated email">
+          <div class="em-head"><span class="row g-8"><i data-i="mail" class="i-16"></i><b>Auto-generated email</b></span><span>From: postmaster@researchfloor.com</span><span>To: <span id="em-to">you</span></span></div>
+          <div class="em-body">
+            <p>Greetings from Research Floor!</p>
+            <p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>
+            <p>Sincerely,<br>Admin Officer<br>Research Floor</p>
+            <p class="em-note">Note: This is an auto-generated email. Please do not reply to it.</p>
+          </div>
+        </div>
+        <div class="decide"><i data-i="info" class="i-18"></i><span>Research Floor management will decide on your involvement.</span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="index.html">Back to the homepage <i data-i="arrow-right"></i></a>
+          <button class="btn btn-secondary" type="button" id="btn-another">Apply for another position</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <div class="card">
+      <span class="h4">Other ways to join</span>
+      <a class="way" href="donate.html"><span class="ibox ib-36 ib-warning"><i data-i="hand-heart" class="i-18"></i></span><span class="t"><span class="lbl-m c-heading">(a) Donor</span><span class="b-xs c-muted">Send a financial contribution message</span></span></a>
+      <a class="way" href="directory.html#register"><span class="ibox ib-36 ib-azure"><i data-i="building-2" class="i-18"></i></span><span class="t"><span class="lbl-m c-heading">(e) Associate Institute</span><span class="b-xs c-muted">Apply to partner as an institute</span></span></a>
+      <a class="way" href="directory.html?type=orgs#register"><span class="ibox ib-36 ib-teal"><i data-i="handshake" class="i-18"></i></span><span class="t"><span class="lbl-m c-heading">(f) Associate Organization</span><span class="b-xs c-muted">Apply to partner as an organization</span></span></a>
+    </div>
+    <div class="card">
+      <span class="h4">Before you apply</span>
+      <p class="b-s c-muted">Role-specific details will be sent by email to each person individually when required.</p>
+      <a class="lbl-m c-azure row g-6" href="help.html#other-users">Read the guideline for other users <i data-i="arrow-right" class="i-14"></i></a>
+      <a class="lbl-m c-azure row g-6" href="auth.html?join=principal-research-fellow" id="reg-with-role">No account yet? Register and apply <i data-i="arrow-right" class="i-14"></i></a>
+      <a class="lbl-m c-azure row g-6" href="help.html#titles">Previous position titles <i data-i="arrow-right" class="i-14"></i></a>
+    </div>
+  </aside>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/roles.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ic = window.RFicon || function () { return ''; };
+  var ROLES = window.RF_ROLES; // assets/js/roles.js
+  var keys = Object.keys(ROLES);
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#role-tabs [data-role]'));
+  var steps = { 1: document.getElementById('step-role'), 2: document.getElementById('step-terms'), 3: document.getElementById('step-form') };
+  var form = document.getElementById('apply-form'), sel = document.getElementById('a-role'), done = document.getElementById('applied');
+  var current = 'principal-research-fellow';
+
+  function setStep(n) {
+    [1, 2, 3].forEach(function (k) { steps[k].hidden = (n === 4 ? k !== 3 : k !== n); });
+    document.querySelectorAll('.stepper li').forEach(function (li) {
+      var s = +li.getAttribute('data-st'); li.classList.toggle('on', s === n); li.classList.toggle('done', s < n);
+      if (s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+  function names() { document.querySelectorAll('[data-role-name]').forEach(function (el) { el.textContent = ROLES[current].name; }); }
+  function pick(key, focus) {
+    if (!ROLES[key]) return;
+    current = key;
+    var r = ROLES[key];
+    tabs.forEach(function (t) { var on = t.getAttribute('data-role') === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    document.getElementById('rp-letter').textContent = 'User type (' + r.l + ')';
+    document.getElementById('rp-name').textContent = r.name;
+    document.getElementById('rp-was').textContent = r.was ? 'Previously “' + r.was + '”' : '';
+    document.getElementById('rp-what').textContent = r.what;
+    document.getElementById('rp-can').innerHTML = r.can.map(function (c) { return '<li>' + ic('check', 'i-14') + '<span>' + c + '</span></li>'; }).join('');
+    document.getElementById('btn-apply').setAttribute('aria-label', 'Apply as ' + r.name);
+    sel.value = key; names();
+    var rl = document.getElementById('reg-with-role'); if (rl) rl.href = 'auth.html?join=' + key;
+  }
+  function scrollTop() { var m = document.getElementById('ap-main'); if (m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.getAttribute('data-role')); }); });
+  document.getElementById('role-tabs').addEventListener('keydown', function (e) {
+    var i = keys.indexOf(current);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); pick(keys[(i + 1) % keys.length], true); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); pick(keys[(i - 1 + keys.length) % keys.length], true); }
+  });
+  document.getElementById('btn-apply').addEventListener('click', function () { setStep(2); scrollTop(); document.getElementById('s2-h').focus({ preventScroll: true }); });
+  document.getElementById('btn-cancel').addEventListener('click', function () { setStep(1); scrollTop(); });
+  document.getElementById('btn-agree').addEventListener('click', function () { setStep(3); scrollTop(); document.getElementById('s3-h').focus({ preventScroll: true }); });
+  document.getElementById('btn-back').addEventListener('click', function () { setStep(2); scrollTop(); });
+  sel.addEventListener('change', function () { pick(sel.value); });
+  // runs before main.js swaps the form for the confirmation (data-success)
+  form.addEventListener('submit', function () {
+    if (!form.checkValidity()) return;
+    document.getElementById('em-to').textContent = document.getElementById('a-email').value;
+    names(); setStep(4); document.querySelector('#step-form .agreed-chip').hidden = true;
+    document.getElementById('s3-h').hidden = true;
+  });
+  document.getElementById('btn-another').addEventListener('click', function () {
+    form.reset(); form.hidden = false; done.hidden = true;
+    document.querySelector('#step-form .agreed-chip').hidden = false; document.getElementById('s3-h').hidden = false;
+    pick(current); setStep(1); scrollTop();
+  });
+
+  var start = new URLSearchParams(location.search).get('role');
+  pick(ROLES[start] ? start : current);
+  // from auth.html after registering: go straight to the Terms & Conditions
+  if (new URLSearchParams(location.search).get('start') === 'terms') setStep(2);
+})();
+</script>
+</body>
+</html>

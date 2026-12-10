@@ -1,0 +1,73 @@
+/* Research Floor — "Aurora Editorial" design tokens (mirrors the Figma "RF Tokens" collection) */
+:root {
+  /* Brand */
+  --ink: #0A1628;
+  --navy: #0F2238;
+  --navy-700: #16304D;
+  --navy-600: #1E3A5C;
+  --azure: #1C8EC9;
+  --azure-600: #1574A8;
+  --azure-100: #D3EAF7;
+  --azure-50: #EAF5FC;
+  --teal: #3DD6C6;
+  --teal-600: #14A396;
+  --teal-50: #E6FAF7;
+  --amber: #F5B544;
+  --amber-600: #B7791F;
+  --amber-50: #FEF6E4;
+
+  /* Neutrals */
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --subtle: #EEF2F7;
+  --border: #DDE4EE;
+  --border-strong: #C5D0DE;
+  --muted: #64748B;
+  --body: #334155;
+  --heading: #0F172A;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #A9B8CC;
+
+  /* Semantic (publication status) */
+  --info: #2563EB;     --info-50: #EAF1FE;
+  --success: #16A34A;  --success-50: #E8F7EE;
+  --warning: #C2410C;  --warning-50: #FFF1E6;
+  --danger: #DC2626;   --danger-50: #FDECEC;
+  --violet: #7C3AED;   --violet-50: #F1EBFE;
+  --pending: #B45309;  --pending-50: #FEF6E4;
+
+  /* Glass on dark */
+  --glass-04: rgba(255, 255, 255, .04);
+  --glass-06: rgba(255, 255, 255, .06);
+  --glass-08: rgba(255, 255, 255, .08);
+  --glass-10: rgba(255, 255, 255, .10);
+  --glass-14: rgba(255, 255, 255, .14);
+  --glass-22: rgba(255, 255, 255, .22);
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+  --r-pill: 999px;
+
+  /* Type */
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Elevation */
+  --sh-xs: 0 1px 2px rgba(15, 23, 42, .05);
+  --sh-card: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -4px rgba(15, 23, 42, .08);
+  --sh-elev: 0 2px 4px rgba(10, 22, 40, .06), 0 24px 48px -12px rgba(10, 22, 40, .18);
+  --glow-azure: 0 8px 32px rgba(28, 142, 201, .45);
+
+  /* Brand gradients */
+  --grad-mark: linear-gradient(135deg, #1574A8 0%, #3DD6C6 100%);
+  --grad-aurora: linear-gradient(90deg, #3DD6C6 0%, #7CC6F0 100%);
+  --grad-band: linear-gradient(120deg, #0F2238 0%, #1574A8 55%, #14A396 100%);
+
+  /* Layout */
+  --container: 1280px;
+  --gutter: 24px;
+}

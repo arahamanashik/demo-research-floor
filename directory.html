@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researchers Institute — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  [data-type][hidden], [data-pane][hidden] { display: none !important; }
+  /* hero */
+  .d-hero { position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--on-dark-muted); }
+  .d-hero .glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(140px); pointer-events: none; }
+  .d-hero .g1 { width: 820px; height: 620px; right: -160px; top: -300px; background: rgba(28, 142, 201, .42); }
+  .d-hero .g2 { width: 600px; height: 460px; left: -240px; bottom: -320px; background: rgba(61, 214, 198, .18); }
+  .d-hero .gridbg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    background-size: 80px 80px; -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%); }
+  .d-hero-body { display: flex; flex-direction: column; gap: 28px; padding: 40px 0 56px; }
+  .crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font: 500 12px/16px var(--sans); color: var(--on-dark-muted); }
+  .crumbs b { color: #fff; font-weight: 500; }
+  .crumbs a:hover { color: #fff; }
+  .d-hero h1 em { font-style: italic; }
+  .hero-row { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .type-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--glass-08); border: 1px solid var(--glass-14); align-self: flex-start; }
+  .type-switch a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--r-pill); font: 500 14px/20px var(--sans); color: var(--on-dark-muted); white-space: nowrap; }
+  .type-switch a.on { background: #fff; color: var(--ink); }
+  .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
+  .kpis div { padding: 16px 20px; border-radius: var(--r-lg); background: var(--glass-04); border: 1px solid var(--glass-10); display: flex; flex-direction: column; gap: 2px; }
+  .kpis b { font: 400 32px/36px var(--serif); color: #fff; }
+
+  /* list */
+  .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .toolbar .searchbar { flex: 1 1 320px; padding: 6px 6px 6px 18px; }
+  .toolbar .control { padding: 10px 14px; flex: 0 1 220px; }
+  .toolbar .control select { font-size: 14px; }
+  .count-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .dir-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .dcard { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--border); transition: box-shadow .2s, border-color .2s; }
+  .dcard:hover { box-shadow: var(--sh-card); border-color: var(--azure-100); }
+  .dcard[hidden] { display: none; }
+  .dcard .top { display: flex; align-items: flex-start; gap: 14px; }
+  .mono { width: 52px; height: 52px; flex: none; border-radius: 14px; display: grid; place-items: center; font: 600 16px/1 var(--sans); color: #fff; background: var(--grad-mark); }
+  .mono.m2 { background: linear-gradient(135deg, #0F2238, #1C8EC9); }
+  .mono.m3 { background: linear-gradient(135deg, #0F766E, #3DD6C6); }
+  .mono.m4 { background: linear-gradient(135deg, #B45309, #F5B544); }
+  .mono.m5 { background: linear-gradient(135deg, #4338CA, #7CC6F0); }
+  .dcard .where { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .dcard .areas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dcard .areas .tag { padding: 4px 10px; }
+  .dcard .web { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--body); word-break: break-all; }
+  .dcard .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .dcard .contact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; padding: 14px; border-radius: var(--r-md); background: var(--bg); font-size: 13px; line-height: 18px; }
+  .dcard .contact[hidden] { display: none; }
+  .dcard .contact dt { color: var(--muted); }
+  .dcard .contact dd { margin: 0; color: var(--heading); overflow-wrap: anywhere; }
+  .empty { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+  .pager a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--sans); color: var(--body); }
+  .pager a.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pager .gap { width: 24px; display: grid; place-items: center; color: var(--muted); }
+
+  /* register */
+  .reg { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .reg-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 24px; }
+  .step { display: flex; gap: 14px; }
+  .step .n { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--azure-50); color: var(--azure-600); font: 600 13px/1 var(--sans); }
+  .reg-card { padding: 36px; }
+  .fs { display: flex; flex-direction: column; gap: 18px; padding: 28px 0; border-top: 1px solid var(--border); }
+  .fs:first-of-type { border-top: 0; padding-top: 0; }
+  .fs legend { display: contents; }
+  .fs .fs-h { display: flex; align-items: center; gap: 10px; font: 600 16px/24px var(--sans); color: var(--heading); }
+  .fs .fs-h .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; font: 600 12px/1 var(--sans); }
+  .req { color: var(--danger); }
+  .chips-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips-pick label { position: relative; cursor: pointer; }
+  .chips-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chips-pick span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--border); background: var(--surface); font: 500 13px/18px var(--sans); color: var(--body); transition: background .15s, border-color .15s; }
+  .chips-pick input:checked + span { background: var(--azure-50); border-color: var(--azure); color: var(--azure-600); }
+  .chips-pick input:focus-visible + span { outline: 2px solid var(--azure); outline-offset: 2px; }
+  .upload { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-lg); border: 1.5px dashed var(--border-strong); background: var(--bg); cursor: pointer; }
+  .upload:hover { border-color: var(--azure); }
+  .upload input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .upload .fname { font-size: 13px; line-height: 18px; color: var(--muted); overflow-wrap: anywhere; }
+  .counter { font-size: 12px; line-height: 16px; color: var(--muted); text-align: right; }
+  .submit-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+  /* confirmation + auto email */
+  .done { padding: 40px; display: flex; flex-direction: column; gap: 24px; }
+  .done[hidden] { display: none; }
+  .ref { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--bg); border: 1px solid var(--border); font: 600 13px/18px var(--sans); color: var(--heading); }
+  .mail { border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface); overflow: hidden; box-shadow: var(--sh-card); }
+  .mail-head { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 13px; line-height: 18px; color: var(--muted); }
+  .mail-head b { color: var(--heading); font-weight: 600; }
+  .mail-head .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .mail-body { padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 24px; color: var(--body); }
+  .mail-body .greet { font: 600 16px/24px var(--sans); color: var(--heading); }
+  .mail-note { padding: 12px 24px; border-top: 1px solid var(--border); background: var(--warning-50, #FFF7E6); font-size: 13px; line-height: 18px; color: var(--body); display: flex; gap: 8px; align-items: flex-start; }
+  .next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .next div { padding: 16px; border-radius: var(--r-lg); background: var(--bg); display: flex; flex-direction: column; gap: 6px; }
+
+  @media (max-width: 1180px) {
+    .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reg { grid-template-columns: 1fr; }
+    .reg-aside { position: static; }
+  }
+  @media (max-width: 860px) {
+    .d-hero-body { padding: 24px 0 40px; gap: 22px; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpis div { padding: 12px 14px; }
+    .kpis b { font-size: 26px; line-height: 30px; }
+    .type-switch { max-width: 100%; overflow-x: auto; }
+    .dir-grid, .next { grid-template-columns: minmax(0, 1fr); }
+    .toolbar .control { flex: 1 1 100%; }
+    .reg-card, .done { padding: 22px; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .mail-body { padding: 18px; }
+    .mail-note { padding: 12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="d-hero on-dark">
+  <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span><span class="gridbg" aria-hidden="true"></span>
+  <div data-include="nav" data-theme="dark" data-active=""></div>
+  <div class="container d-hero-body">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i data-i="chevron-right" class="i-14"></i><a href="index.html#network">Network</a><i data-i="chevron-right" class="i-14"></i><b><span data-type="institutes">Researchers Institute</span><span data-type="orgs" hidden>Associate Organizations</span></b></nav>
+    <nav class="type-switch" aria-label="Directory type">
+      <a href="directory.html" data-type-link="institutes"><i data-i="building-2" class="i-16"></i>Researchers Institute</a>
+      <a href="directory.html?type=orgs" data-type-link="orgs"><i data-i="handshake" class="i-16"></i>Associate Organizations</a>
+    </nav>
+    <div class="hero-row">
+      <div class="stack g-16" style="max-width:720px">
+        <span class="overline overline-line">Public directory · approved listings</span>
+        <h1 class="d-l c-white" data-type="institutes">Researchers <em class="grad">Institute</em></h1>
+        <h1 class="d-l c-white" data-type="orgs" hidden>Associate <em class="grad">Organizations</em></h1>
+        <p class="b-l" data-type="institutes">Registered research institutions in the Research Floor network, with country, research areas and contact information. Every listing is verified by the admin team before it appears here.</p>
+        <p class="b-l" data-type="orgs" hidden>Partner organizations that collaborate on research programs, CSR initiatives, events and young researcher support. Every partnership is verified before it appears here.</p>
+      </div>
+      <div class="row wrap g-12">
+        <a class="btn btn-lg btn-primary" href="#register" data-type="institutes">Register your institute <i data-i="arrow-right"></i></a>
+        <a class="btn btn-lg btn-primary" href="#register" data-type="orgs" hidden>Apply for partnership <i data-i="arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="kpis" data-type="institutes">
+      <div><b>84</b><span class="b-xs">Approved institutes</span></div>
+      <div><b>31</b><span class="b-xs">Countries represented</span></div>
+      <div><b>16</b><span class="b-xs">Research subjects covered</span></div>
+    </div>
+    <div class="kpis" data-type="orgs" hidden>
+      <div><b>37</b><span class="b-xs">Associate organizations</span></div>
+      <div><b>14</b><span class="b-xs">CSR partnerships</span></div>
+      <div><b>19</b><span class="b-xs">Countries represented</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LISTINGS ============ -->
+<section class="section" id="listings" style="padding:64px 0 96px">
+  <div class="container">
+    <form class="toolbar" role="search" data-dir-filter>
+      <label class="searchbar light"><i data-i="search" class="c-muted"></i><input type="search" name="q" placeholder="Search by name, country or research area" aria-label="Search the directory"><button class="btn btn-sm btn-primary" type="submit">Search</button></label>
+      <div class="control"><i data-i="map-pin" class="i-16"></i><select name="country" aria-label="Filter by country"><option value="">All countries</option></select><i data-i="chevron-down" class="i-16"></i></div>
+      <div class="control" data-type="institutes"><i data-i="layers" class="i-16"></i><select name="area" aria-label="Filter by research area"><option value="">All research areas</option></select><i data-i="chevron-down" class="i-16"></i></div>
+      <div class="control" data-type="orgs" hidden><i data-i="layers" class="i-16"></i><select name="otype" aria-label="Filter by organization type"><option value="">All organization types</option><option>NGO / Foundation</option><option>Corporate</option><option>Industry association</option><option>Government body</option><option>University</option></select><i data-i="chevron-down" class="i-16"></i></div>
+    </form>
+    <div class="count-row">
+      <span class="b-s c-muted" id="count-line">Showing 9 of 84 approved institutes</span>
+      <button class="link" type="button" data-clear-filters hidden><i data-i="x" class="i-16"></i>Clear filters</button>
+    </div>
+
+    <!-- institutes -->
+    <div class="dir-grid" data-type="institutes" data-list>
+      <article class="dcard" data-country="Bangladesh" data-areas="Agriculture,Textile,Economics">
+        <div class="top"><span class="mono">DU</span><div class="stack g-4"><h3 class="h4">Delta University, Dhaka</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Dhaka · Bangladesh · est. 1998</span></div></div>
+        <p class="b-s c-muted">A research university focused on delta agriculture, textile engineering and development economics, with field stations in four coastal districts.</p>
+        <div class="areas"><span class="tag">Agriculture</span><span class="tag">Textile</span><span class="tag">Economics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.delta-university.example</span>
+        <dl class="contact" id="c-i1" hidden><dt>Address</dt><dd>Plot 14, Mirpur Road, Dhaka 1207</dd><dt>Email</dt><dd>research@delta-university.example</dd><dt>Phone</dt><dd>+880 2-0000000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i1" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=050">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Bangladesh" data-areas="Banking and Finance,Economics">
+        <div class="top"><span class="mono m2">MF</span><div class="stack g-4"><h3 class="h4">Meghna Institute of Finance</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Dhaka · Bangladesh · est. 2006</span></div></div>
+        <p class="b-s c-muted">Applied research on banking, digital finance and financial inclusion, with an annual policy forum for regulators and practitioners.</p>
+        <div class="areas"><span class="tag">Banking and Finance</span><span class="tag">Economics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.meghna-finance.example</span>
+        <dl class="contact" id="c-i2" hidden><dt>Address</dt><dd>House 7, Road 11, Banani, Dhaka 1213</dd><dt>Email</dt><dd>office@meghna-finance.example</dd><dt>Phone</dt><dd>+880 2-0000001</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i2" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=050">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="India" data-areas="ICT,Statistics">
+        <div class="top"><span class="mono m3">DT</span><div class="stack g-4"><h3 class="h4">Deccan Institute of Technology</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Bengaluru · India · est. 1994</span></div></div>
+        <p class="b-s c-muted">Computer science and data research, including privacy-preserving machine learning and open statistical software.</p>
+        <div class="areas"><span class="tag">ICT</span><span class="tag">Statistics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.deccan-it.example</span>
+        <dl class="contact" id="c-i3" hidden><dt>Address</dt><dd>Outer Ring Road, Bengaluru 560103</dd><dt>Email</dt><dd>research@deccan-it.example</dd><dt>Phone</dt><dd>+91 80-0000000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i3" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=356">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Nigeria" data-areas="Medical Science,Social Awareness">
+        <div class="top"><span class="mono m4">LR</span><div class="stack g-4"><h3 class="h4">Lagos Research Institute</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Lagos · Nigeria · est. 2001</span></div></div>
+        <p class="b-s c-muted">Public health and community research, with long-running cohort studies on maternal health and urban wellbeing.</p>
+        <div class="areas"><span class="tag">Medical Science</span><span class="tag">Social Awareness</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.lagos-ri.example</span>
+        <dl class="contact" id="c-i4" hidden><dt>Address</dt><dd>12 Marina Road, Lagos Island</dd><dt>Email</dt><dd>info@lagos-ri.example</dd><dt>Phone</dt><dd>+234 1-0000000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i4" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=566">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Denmark" data-areas="Agriculture,Statistics">
+        <div class="top"><span class="mono m5">NF</span><div class="stack g-4"><h3 class="h4">Nordic Institute for Food Systems</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Copenhagen · Denmark · est. 2009</span></div></div>
+        <p class="b-s c-muted">Food security, climate-resilient farming and agricultural statistics, partnering with delta research groups in South Asia.</p>
+        <div class="areas"><span class="tag">Agriculture</span><span class="tag">Statistics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.nordic-food-systems.example</span>
+        <dl class="contact" id="c-i5" hidden><dt>Address</dt><dd>Nørre Allé 30, 2200 Copenhagen</dd><dt>Email</dt><dd>contact@nordic-food-systems.example</dd><dt>Phone</dt><dd>+45 00 00 00 00</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i5" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=208">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="South Korea" data-areas="Economics,Psychology">
+        <div class="top"><span class="mono m2">NU</span><div class="stack g-4"><h3 class="h4">Northbridge University</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Seoul · South Korea · est. 1987</span></div></div>
+        <p class="b-s c-muted">Economics and behavioural science departments with a growing programme on innovation policy in emerging economies.</p>
+        <div class="areas"><span class="tag">Economics</span><span class="tag">Psychology</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.northbridge.example</span>
+        <dl class="contact" id="c-i6" hidden><dt>Address</dt><dd>88 Sejong-daero, Jung-gu, Seoul</dd><dt>Email</dt><dd>research@northbridge.example</dd><dt>Phone</dt><dd>+82 2-0000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i6" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=410">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Japan" data-areas="Physics,Mathematics">
+        <div class="top"><span class="mono m3">KP</span><div class="stack g-4"><h3 class="h4">Kyoto Institute of Physics</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Kyoto · Japan · est. 1979</span></div></div>
+        <p class="b-s c-muted">Condensed matter and mathematical physics, with open lecture series for early-career researchers across Asia.</p>
+        <div class="areas"><span class="tag">Physics</span><span class="tag">Mathematics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.kyoto-physics.example</span>
+        <dl class="contact" id="c-i7" hidden><dt>Address</dt><dd>Sakyo-ku, Kyoto 606-8501</dd><dt>Email</dt><dd>office@kyoto-physics.example</dd><dt>Phone</dt><dd>+81 75-000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i7" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=392">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Egypt" data-areas="Chemistry,Physics">
+        <div class="top"><span class="mono m4">NI</span><div class="stack g-4"><h3 class="h4">Nile Institute of Science</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Cairo · Egypt · est. 1992</span></div></div>
+        <p class="b-s c-muted">Chemistry and materials research on water treatment, solar materials and laboratory training for graduate students.</p>
+        <div class="areas"><span class="tag">Chemistry</span><span class="tag">Physics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.nile-science.example</span>
+        <dl class="contact" id="c-i8" hidden><dt>Address</dt><dd>Tahrir Street, Dokki, Giza</dd><dt>Email</dt><dd>research@nile-science.example</dd><dt>Phone</dt><dd>+20 2-0000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i8" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=818">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Malaysia" data-areas="Banking and Finance,Statistics">
+        <div class="top"><span class="mono m5">SU</span><div class="stack g-4"><h3 class="h4">Straits University</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Kuala Lumpur · Malaysia · est. 1996</span></div></div>
+        <p class="b-s c-muted">Islamic finance, fintech and applied statistics, with an executive education programme for regional banks.</p>
+        <div class="areas"><span class="tag">Banking and Finance</span><span class="tag">Statistics</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.straits-university.example</span>
+        <dl class="contact" id="c-i9" hidden><dt>Address</dt><dd>Jalan Tun Razak, 50400 Kuala Lumpur</dd><dt>Email</dt><dd>research@straits-university.example</dd><dt>Phone</dt><dd>+60 3-0000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-i9" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="index.html?country=458">Researchers on the globe <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+    </div>
+
+    <!-- organizations -->
+    <div class="dir-grid" data-type="orgs" data-list hidden>
+      <article class="dcard" data-country="Bangladesh" data-otype="NGO / Foundation">
+        <div class="top"><span class="mono m3">CF</span><div class="stack g-4"><h3 class="h4">Coastal Futures Trust</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Khulna · Bangladesh · NGO / Foundation</span></div></div>
+        <p class="b-s c-muted">Funds field research on coastal livelihoods and supports young researchers from climate-affected districts.</p>
+        <div class="areas"><span class="tag">CSR funding</span><span class="tag">Young researchers</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.coastal-futures.example</span>
+        <dl class="contact" id="c-o1" hidden><dt>Contact</dt><dd>Partnerships office</dd><dt>Email</dt><dd>partners@coastal-futures.example</dd><dt>Phone</dt><dd>+880 41-000000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o1" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><span class="badge badge-teal"><i data-i="heart-handshake"></i>CSR partner</span></div>
+      </article>
+      <article class="dcard" data-country="Sri Lanka" data-otype="Industry association">
+        <div class="top"><span class="mono m4">TG</span><div class="stack g-4"><h3 class="h4">South Asia Tea Growers Association</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Colombo · Sri Lanka · Industry association</span></div></div>
+        <p class="b-s c-muted">Co-designs research programs on plantation livelihoods and sponsors the agriculture track at Research Floor events.</p>
+        <div class="areas"><span class="tag">Research programs</span><span class="tag">Events</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.satga.example</span>
+        <dl class="contact" id="c-o2" hidden><dt>Contact</dt><dd>Secretariat</dd><dt>Email</dt><dd>secretariat@satga.example</dd><dt>Phone</dt><dd>+94 11-000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o2" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="news.html?tab=programs">Programs <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Netherlands" data-otype="NGO / Foundation">
+        <div class="top"><span class="mono m5">OS</span><div class="stack g-4"><h3 class="h4">Open Science Collective</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Utrecht · Netherlands · NGO / Foundation</span></div></div>
+        <p class="b-s c-muted">Runs open-access and research-integrity training for authors and reviewers across the Research Floor network.</p>
+        <div class="areas"><span class="tag">Training</span><span class="tag">Publishing</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.open-science-collective.example</span>
+        <dl class="contact" id="c-o3" hidden><dt>Contact</dt><dd>Training team</dd><dt>Email</dt><dd>hello@open-science-collective.example</dd><dt>Phone</dt><dd>+31 30-000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o3" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="help.html#guidelines">Guidelines <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Bangladesh" data-otype="Industry association">
+        <div class="top"><span class="mono">DC</span><div class="stack g-4"><h3 class="h4">Delta Coast Tourism Council</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Cox’s Bazar · Bangladesh · Industry association</span></div></div>
+        <p class="b-s c-muted">Represents verified hotels, resorts and restaurants, and shares visitor data with tourism researchers.</p>
+        <div class="areas"><span class="tag">Tourism</span><span class="tag">Research programs</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.delta-coast-tourism.example</span>
+        <dl class="contact" id="c-o4" hidden><dt>Contact</dt><dd>Member services</dd><dt>Email</dt><dd>members@delta-coast-tourism.example</dd><dt>Phone</dt><dd>+880 341-000000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o4" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="tourism.html#stays">Tourism listings <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="United Kingdom" data-otype="Corporate">
+        <div class="top"><span class="mono m2">MH</span><div class="stack g-4"><h3 class="h4">Meridian Health Partners</h3><span class="where"><i data-i="map-pin" class="i-14"></i>London · United Kingdom · Corporate</span></div></div>
+        <p class="b-s c-muted">Sponsors the Medical Science award category and hosts the health research workshop at the annual conference.</p>
+        <div class="areas"><span class="tag">Awards</span><span class="tag">Events</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.meridian-health.example</span>
+        <dl class="contact" id="c-o5" hidden><dt>Contact</dt><dd>Corporate responsibility team</dd><dt>Email</dt><dd>csr@meridian-health.example</dd><dt>Phone</dt><dd>+44 20 0000 0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o5" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="news.html?tab=awards">Awards <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Kenya" data-otype="NGO / Foundation">
+        <div class="top"><span class="mono m3">SA</span><div class="stack g-4"><h3 class="h4">Savannah Agri Foundation</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Nairobi · Kenya · NGO / Foundation</span></div></div>
+        <p class="b-s c-muted">Supports smallholder farming research and funds travel grants for young researchers presenting at Research Floor events.</p>
+        <div class="areas"><span class="tag">CSR funding</span><span class="tag">Young researchers</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.savannah-agri.example</span>
+        <dl class="contact" id="c-o6" hidden><dt>Contact</dt><dd>Grants office</dd><dt>Email</dt><dd>grants@savannah-agri.example</dd><dt>Phone</dt><dd>+254 20-000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o6" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><span class="badge badge-teal"><i data-i="heart-handshake"></i>CSR partner</span></div>
+      </article>
+      <article class="dcard" data-country="Malaysia" data-otype="Corporate">
+        <div class="top"><span class="mono m4">LA</span><div class="stack g-4"><h3 class="h4">Lumen Analytics</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Kuala Lumpur · Malaysia · Corporate</span></div></div>
+        <p class="b-s c-muted">Provides data tools and statistics training for research teams, and co-funds the Statistics research program.</p>
+        <div class="areas"><span class="tag">Training</span><span class="tag">Research programs</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.lumen-analytics.example</span>
+        <dl class="contact" id="c-o7" hidden><dt>Contact</dt><dd>Academic partnerships</dd><dt>Email</dt><dd>academia@lumen-analytics.example</dd><dt>Phone</dt><dd>+60 3-0000-0001</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o7" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="news.html?tab=programs">Programs <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Australia" data-otype="University">
+        <div class="top"><span class="mono m5">HP</span><div class="stack g-4"><h3 class="h4">Harbourside University Press</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Sydney · Australia · University</span></div></div>
+        <p class="b-s c-muted">Publishing partner for the Research Floor print magazine and editorial training for new reviewers.</p>
+        <div class="areas"><span class="tag">Publishing</span><span class="tag">Training</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.harbourside-press.example</span>
+        <dl class="contact" id="c-o8" hidden><dt>Contact</dt><dd>Editorial office</dd><dt>Email</dt><dd>editorial@harbourside-press.example</dd><dt>Phone</dt><dd>+61 2 0000 0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o8" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="publications.html">Publications <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+      <article class="dcard" data-country="Chile" data-otype="NGO / Foundation">
+        <div class="top"><span class="mono m2">AL</span><div class="stack g-4"><h3 class="h4">Andes Learning Network</h3><span class="where"><i data-i="map-pin" class="i-14"></i>Santiago · Chile · NGO / Foundation</span></div></div>
+        <p class="b-s c-muted">Brings Spanish-language research methods training to universities across Latin America.</p>
+        <div class="areas"><span class="tag">Training</span><span class="tag">Young researchers</span></div>
+        <span class="web"><i data-i="globe" class="i-14"></i>www.andes-learning.example</span>
+        <dl class="contact" id="c-o9" hidden><dt>Contact</dt><dd>Programme team</dd><dt>Email</dt><dd>hola@andes-learning.example</dd><dt>Phone</dt><dd>+56 2-0000-0000</dd></dl>
+        <div class="foot"><button class="link" type="button" data-expand="#c-o9" aria-expanded="false"><span data-label>Contact information</span><i data-i="chevron-down" class="i-16"></i></button><a class="link" href="news.html?tab=events">Events <i data-i="arrow-right" class="i-16"></i></a></div>
+      </article>
+    </div>
+
+    <div class="card empty" id="dir-empty" hidden>
+      <h3 class="h4">No listings match your filters</h3>
+      <p class="b-s c-muted">Try a different name, country or research area.</p>
+      <button class="btn btn-sm btn-secondary" type="button" data-clear-filters>Clear filters</button>
+    </div>
+
+    <nav class="pager" aria-label="Directory pages" data-type="institutes"><a href="#listings" aria-label="Previous page">‹</a><a class="on" href="#listings">1</a><a href="#listings">2</a><a href="#listings">3</a><span class="gap">…</span><a href="#listings">10</a><a href="#listings" aria-label="Next page">›</a></nav>
+    <nav class="pager" aria-label="Directory pages" data-type="orgs" hidden><a href="#listings" aria-label="Previous page">‹</a><a class="on" href="#listings">1</a><a href="#listings">2</a><a href="#listings">3</a><span class="gap">…</span><a href="#listings">5</a><a href="#listings" aria-label="Next page">›</a></nav>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="section section-white" id="register" style="padding:88px 0 112px">
+  <div class="container reg">
+    <aside class="reg-aside">
+      <span class="overline overline-line" data-type="institutes">Institute registration</span>
+      <span class="overline overline-line" data-type="orgs" hidden>Partnership registration</span>
+      <h2 class="d-m" data-type="institutes">Register your <em>institute</em></h2>
+      <h2 class="d-m" data-type="orgs" hidden>Become an associate <em>organization</em></h2>
+      <p class="b-m c-muted">Listings appear in the public directory only after admin approval. Average review time is under two days.</p>
+      <div class="stack g-16">
+        <div class="step"><span class="n">1</span><div class="stack g-2"><span class="lbl-m c-heading">Submit the application</span><span class="b-s c-muted">Fill in the form with official details and upload your logo.</span></div></div>
+        <div class="step"><span class="n">2</span><div class="stack g-2"><span class="lbl-m c-heading">Automatic email</span><span class="b-s c-muted">You receive an acknowledgement email from Research Floor straight away.</span></div></div>
+        <div class="step"><span class="n">3</span><div class="stack g-2"><span class="lbl-m c-heading">Verification &amp; approval</span><span class="b-s c-muted">The admin team checks your website, registration and contact details, then publishes the listing.</span></div></div>
+      </div>
+      <div class="card p-20 row g-12" style="background:var(--bg)"><span class="ibox ib-40 ib-azure"><i data-i="info" class="i-18"></i></span><span class="b-s c-muted">Questions about joining? <a class="link" href="help.html#other-users">Read the guideline for associate institutes and organizations</a></span></div>
+    </aside>
+
+    <div>
+      <!-- institute form -->
+      <form class="card card-lg reg-card" data-type="institutes" data-success="#reg-done" novalidate>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">1</span>Institute identity</span></legend>
+          <div class="form-grid">
+            <div class="field span-2"><label for="i-name">Institute name <span class="req">*</span></label><div class="control"><i data-i="building-2" class="i-18"></i><input id="i-name" name="name" required placeholder="Official name of the institute"></div></div>
+            <div class="field"><label for="i-country">Country <span class="req">*</span></label><div class="control"><select id="i-country" name="country" required data-country-select><option value="">Select country</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            <div class="field"><label for="i-year">Established year <span class="req">*</span></label><div class="control"><i data-i="calendar" class="i-18"></i><input id="i-year" name="year" type="number" min="1800" max="2026" required placeholder="e.g. 1998"></div></div>
+            <div class="field span-2"><label for="i-web">Website <span class="req">*</span></label><div class="control"><i data-i="globe" class="i-18"></i><input id="i-web" name="website" type="url" required placeholder="https://"></div></div>
+            <div class="field span-2"><span class="label">Logo</span><label class="upload"><input type="file" accept=".png,.svg,.jpg" data-file><span class="ibox ib-40 ib-azure"><i data-i="image" class="i-18"></i></span><span class="stack g-2"><span class="lbl-m c-heading">Upload logo</span><span class="fname">PNG or SVG, at least 512 × 512 px</span></span></label></div>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">2</span>Address &amp; contact information</span></legend>
+          <div class="form-grid">
+            <div class="field span-2"><label for="i-addr">Address <span class="req">*</span></label><div class="control"><i data-i="map-pin" class="i-18"></i><input id="i-addr" name="address" required placeholder="Street, city, postal code"></div></div>
+            <div class="field"><label for="i-person">Contact person <span class="req">*</span></label><div class="control"><i data-i="user" class="i-18"></i><input id="i-person" name="person" required placeholder="Full name"></div></div>
+            <div class="field"><label for="i-desig">Designation</label><div class="control"><input id="i-desig" name="designation" placeholder="Role at the institute"></div></div>
+            <div class="field"><label for="i-email">Email <span class="req">*</span></label><div class="control"><i data-i="mail" class="i-18"></i><input id="i-email" name="email" type="email" required placeholder="name@institute.edu"></div></div>
+            <div class="field"><label for="i-phone">Phone</label><div class="control"><i data-i="smartphone" class="i-18"></i><input id="i-phone" name="phone" type="tel" placeholder="+880 …"></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">3</span>Research profile</span></legend>
+          <div class="field"><span class="label">Research areas <span class="req">*</span></span><div class="chips-pick" data-subject-chips></div><span class="helper">Choose all that apply. Areas are linked to Research Floor subjects.</span></div>
+          <div class="field"><label for="i-desc">Description <span class="req">*</span></label><div class="control textarea"><textarea id="i-desc" name="description" rows="4" maxlength="600" required placeholder="What does the institute research, and how does it work with early-career researchers?" data-counter></textarea></div><span class="counter"><span>0</span> / 600 · shown on the directory card</span></div>
+          <div class="field"><span class="label">Supporting document</span><label class="upload"><input type="file" accept=".pdf" data-file><span class="ibox ib-40 ib-teal"><i data-i="file-check" class="i-18"></i></span><span class="stack g-2"><span class="lbl-m c-heading">Registration certificate</span><span class="fname">PDF, up to 10 MB</span></span></label></div>
+        </fieldset>
+        <div class="submit-row">
+          <label class="check"><input type="checkbox" required> I confirm these details are accurate and I am authorised to register this institute.</label>
+          <button class="btn btn-lg btn-primary" type="submit">Submit application <i data-i="send"></i></button>
+        </div>
+      </form>
+
+      <!-- organization form -->
+      <form class="card card-lg reg-card" data-type="orgs" data-success="#reg-done" novalidate hidden>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">1</span>Organization identity</span></legend>
+          <div class="form-grid">
+            <div class="field span-2"><label for="o-name">Organization name <span class="req">*</span></label><div class="control"><i data-i="handshake" class="i-18"></i><input id="o-name" name="name" required placeholder="Registered name of the organization"></div></div>
+            <div class="field"><label for="o-type">Organization type <span class="req">*</span></label><div class="control"><select id="o-type" name="otype" required><option value="">Select type</option><option>NGO / Foundation</option><option>Corporate</option><option>Industry association</option><option>Government body</option><option>University</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            <div class="field"><label for="o-country">Country <span class="req">*</span></label><div class="control"><select id="o-country" name="country" required data-country-select><option value="">Select country</option></select><i data-i="chevron-down" class="i-16"></i></div></div>
+            <div class="field span-2"><label for="o-web">Website <span class="req">*</span></label><div class="control"><i data-i="globe" class="i-18"></i><input id="o-web" name="website" type="url" required placeholder="https://"></div></div>
+            <div class="field span-2"><span class="label">Logo</span><label class="upload"><input type="file" accept=".png,.svg,.jpg" data-file><span class="ibox ib-40 ib-azure"><i data-i="image" class="i-18"></i></span><span class="stack g-2"><span class="lbl-m c-heading">Upload logo</span><span class="fname">PNG or SVG, at least 512 × 512 px</span></span></label></div>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">2</span>Partnership details</span></legend>
+          <div class="field"><span class="label">Partnership areas <span class="req">*</span></span>
+            <div class="chips-pick">
+              <label><input type="checkbox" name="areas" value="CSR funding"><span>CSR funding</span></label><label><input type="checkbox" name="areas" value="Young researchers"><span>Young researchers</span></label>
+              <label><input type="checkbox" name="areas" value="Events"><span>Events</span></label><label><input type="checkbox" name="areas" value="Research programs"><span>Research programs</span></label>
+              <label><input type="checkbox" name="areas" value="Training"><span>Training</span></label><label><input type="checkbox" name="areas" value="Awards"><span>Awards</span></label>
+              <label><input type="checkbox" name="areas" value="Tourism"><span>Tourism</span></label><label><input type="checkbox" name="areas" value="Publishing"><span>Publishing</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="o-details">Partnership details <span class="req">*</span></label><div class="control textarea"><textarea id="o-details" name="details" rows="4" maxlength="600" required placeholder="What would your organization like to do with Research Floor?" data-counter></textarea></div><span class="counter"><span>0</span> / 600 · shown on the organization profile</span></div>
+          <div class="field"><span class="label">Supporting document</span><label class="upload"><input type="file" accept=".pdf" data-file><span class="ibox ib-40 ib-teal"><i data-i="file-check" class="i-18"></i></span><span class="stack g-2"><span class="lbl-m c-heading">Legal registration certificate</span><span class="fname">PDF, up to 10 MB</span></span></label></div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend><span class="fs-h"><span class="n">3</span>Contact person</span></legend>
+          <div class="form-grid">
+            <div class="field"><label for="o-person">Name <span class="req">*</span></label><div class="control"><i data-i="user" class="i-18"></i><input id="o-person" name="person" required placeholder="Full name"></div></div>
+            <div class="field"><label for="o-role">Role</label><div class="control"><input id="o-role" name="role" placeholder="Role at the organization"></div></div>
+            <div class="field"><label for="o-email">Email <span class="req">*</span></label><div class="control"><i data-i="mail" class="i-18"></i><input id="o-email" name="email" type="email" required placeholder="name@organization.org"></div></div>
+            <div class="field"><label for="o-phone">Phone</label><div class="control"><i data-i="smartphone" class="i-18"></i><input id="o-phone" name="phone" type="tel" placeholder="+880 …"></div></div>
+          </div>
+        </fieldset>
+        <div class="submit-row">
+          <label class="check"><input type="checkbox" required> I confirm these details are accurate and I am authorised to apply on behalf of this organization.</label>
+          <button class="btn btn-lg btn-primary" type="submit">Submit application <i data-i="send"></i></button>
+        </div>
+      </form>
+
+      <!-- confirmation -->
+      <div class="card card-lg done" id="reg-done" hidden>
+        <div class="stack g-12">
+          <span class="ibox ib-56 ib-success"><i data-i="circle-check" class="i-26"></i></span>
+          <h3 class="d-s">Submitted — pending admin approval.</h3>
+          <p class="b-m c-muted">Listings appear after approval. We check your details and publish the listing in the public directory once it is approved.</p>
+          <span class="ref"><i data-i="file-text" class="i-16"></i>Application <span data-type="institutes">RF-INST-2026-0118</span><span data-type="orgs" hidden>RF-ORG-2026-0043</span></span>
+        </div>
+
+        <div class="mail" aria-label="Auto-generated acknowledgement email">
+          <div class="mail-head">
+            <div class="top"><span class="row g-8"><i data-i="mail-check" class="i-16 c-azure"></i><b>Acknowledgement email sent</b></span><span>Just now</span></div>
+            <span>From: <b>postmaster@researchfloor.com</b></span>
+            <span>To: <b data-mail-to>you</b></span>
+            <span>Subject: <b>Your application to Research Floor</b></span>
+          </div>
+          <div class="mail-body">
+            <p class="greet">Greetings from Research Floor!</p>
+            <p>Thank you very much for applying at Research Floor. We hope you enjoy being with us. We will inform you about the confirmation of your voluntary involvement with this organization.</p>
+            <p>Sincerely,<br>Admin Officer,<br>Research Floor</p>
+          </div>
+          <div class="mail-note"><i data-i="info" class="i-16"></i><span>Note: This is an auto-generated email. Please do not reply to it.</span></div>
+        </div>
+
+        <div class="next">
+          <div><span class="ibox ib-32 ib-azure"><i data-i="shield-check" class="i-16"></i></span><span class="lbl-m c-heading">Verification</span><span class="b-xs c-muted">Website, registration and contact email are checked.</span></div>
+          <div><span class="ibox ib-32 ib-azure"><i data-i="badge-check" class="i-16"></i></span><span class="lbl-m c-heading">Approval</span><span class="b-xs c-muted">The admin team approves or asks for changes, usually within two days.</span></div>
+          <div><span class="ibox ib-32 ib-azure"><i data-i="globe" class="i-16"></i></span><span class="lbl-m c-heading">Listed</span><span class="b-xs c-muted">Your listing appears in this directory after approval.</span></div>
+        </div>
+        <div class="row wrap g-12">
+          <a class="btn btn-primary" href="directory.html" data-type="institutes">Back to the directory <i data-i="arrow-right"></i></a>
+          <a class="btn btn-primary" href="directory.html?type=orgs" data-type="orgs" hidden>Back to the directory <i data-i="arrow-right"></i></a>
+          <a class="btn btn-secondary" href="index.html#network">Go to the homepage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-include="footer"></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function () {
+  'use strict';
+  var params = new URLSearchParams(location.search);
+  var type = params.get('type') === 'orgs' ? 'orgs' : 'institutes';
+  var NOUN = { institutes: ['approved institutes', 84], orgs: ['associate organizations', 37] };
+
+  // show only the current directory type
+  document.querySelectorAll('[data-type]').forEach(function (el) { el.hidden = el.getAttribute('data-type') !== type; });
+  document.querySelectorAll('[data-type-link]').forEach(function (a) {
+    var on = a.getAttribute('data-type-link') === type;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page');
+  });
+  document.title = (type === 'orgs' ? 'Associate Organizations' : 'Researchers Institute') + ' — Research Floor';
+
+  var list = document.querySelector('[data-list]:not([hidden])');
+  var cards = list ? Array.prototype.slice.call(list.querySelectorAll('.dcard')) : [];
+  var form = document.querySelector('[data-dir-filter]');
+
+  // filter options from the visible cards / the 16 subjects
+  var countries = cards.map(function (c) { return c.getAttribute('data-country'); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+  form.country.insertAdjacentHTML('beforeend', countries.map(function (c) { return '<option>' + c + '</option>'; }).join(''));
+  var SUBJECTS = (window.RF_SUBJECTS || []).map(function (s) { return s[0]; });
+  form.area.insertAdjacentHTML('beforeend', SUBJECTS.map(function (s) { return '<option>' + s + '</option>'; }).join(''));
+
+  function apply() {
+    var q = form.q.value.trim().toLowerCase(), country = form.country.value, area = form.area.value, otype = form.otype.value, shown = 0;
+    cards.forEach(function (c) {
+      var ok = (!q || c.textContent.toLowerCase().indexOf(q) > -1) && (!country || c.getAttribute('data-country') === country) &&
+        (type !== 'institutes' || !area || (c.getAttribute('data-areas') || '').split(',').indexOf(area) > -1) &&
+        (type !== 'orgs' || !otype || c.getAttribute('data-otype') === otype);
+      c.hidden = !ok; if (ok) shown++;
+    });
+    var filtered = q || country || (type === 'institutes' ? area : otype);
+    document.getElementById('count-line').textContent = filtered
+      ? shown + ' matching ' + (shown === 1 ? 'listing' : 'listings') + ' on this page'
+      : 'Showing ' + cards.length + ' of ' + NOUN[type][1] + ' ' + NOUN[type][0];
+    document.getElementById('dir-empty').hidden = shown > 0;
+    document.querySelectorAll('.count-row [data-clear-filters]').forEach(function (b) { b.hidden = !filtered; });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); apply(); });
+  form.addEventListener('input', apply);
+  form.addEventListener('change', apply);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-clear-filters]')) { form.reset(); apply(); }
+  });
+  apply();
+
+  // registration form helpers
+  var ALLC = ['Bangladesh', 'India', 'Nepal', 'Pakistan', 'Sri Lanka', 'Bhutan', 'Malaysia', 'Indonesia', 'Thailand', 'Vietnam', 'Philippines', 'China', 'Japan', 'South Korea',
+    'Saudi Arabia', 'United Arab Emirates', 'Turkey', 'Lebanon', 'Jordan', 'Egypt', 'Nigeria', 'Ghana', 'Kenya', 'South Africa', 'United Kingdom', 'Germany', 'Netherlands',
+    'Denmark', 'Spain', 'Italy', 'France', 'Bulgaria', 'United States', 'Canada', 'Brazil', 'Mexico', 'Chile', 'Australia', 'New Zealand'].sort();
+  document.querySelectorAll('[data-country-select]').forEach(function (s) { s.insertAdjacentHTML('beforeend', ALLC.map(function (c) { return '<option>' + c + '</option>'; }).join('')); });
+  var chips = document.querySelector('[data-subject-chips]');
+  if (chips) chips.innerHTML = SUBJECTS.map(function (s) { return '<label><input type="checkbox" name="areas" value="' + s + '"><span>' + s + '</span></label>'; }).join('');
+  document.querySelectorAll('[data-counter]').forEach(function (t) {
+    var out = t.closest('.field').querySelector('.counter span');
+    t.addEventListener('input', function () { out.textContent = t.value.length; });
+  });
+  document.querySelectorAll('[data-file]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0], lab = inp.closest('.upload').querySelector('.fname');
+      if (f) lab.textContent = f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB';
+    });
+  });
+  // require at least one area chip (checkboxes can't be "required as a group" natively)
+  document.querySelectorAll('form[data-success]').forEach(function (f) {
+    f.addEventListener('submit', function () {
+      var group = f.querySelector('.chips-pick'), boxes = group ? group.querySelectorAll('input') : [];
+      var any = Array.prototype.some.call(boxes, function (b) { return b.checked; });
+      if (boxes.length) boxes[0].setCustomValidity(any ? '' : 'Choose at least one area.');
+      var email = f.querySelector('input[type=email]');
+      var to = document.querySelector('[data-mail-to]');
+      if (email && email.value && to) to.textContent = email.value;
+    }, true);
+  });
+
+  // directory.html#register or ?type=orgs#register: land on the right form
+  document.addEventListener('DOMContentLoaded', function () {
+    if (location.hash === '#register' || location.hash === '#listings') {
+      var t = document.querySelector(location.hash);
+      requestAnimationFrame(function () { t.scrollIntoView({ block: 'start' }); });
+    }
+  });
+})();
+</script>
+</body>
+</html>

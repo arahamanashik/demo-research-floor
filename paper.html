@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Transformation in Banking — Research Floor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .article-head { background: var(--surface); border-bottom: 1px solid var(--border); padding: 40px 0 48px; }
+  .crumbs { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--sans); color: var(--muted); }
+  .crumbs b { color: var(--heading); font-weight: 500; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; padding: 48px 0 96px; }
+  .prose p { font-size: 18px; line-height: 30px; color: var(--body); max-width: 760px; }
+  .prose p + p { margin-top: 14px; }
+  .continue { padding: 20px; border-radius: var(--r-lg); background: var(--azure-50); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .tl-row { display: flex; gap: 16px; position: relative; padding-bottom: 14px; }
+  .tl-row::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 0; width: 2px; background: var(--border); }
+  .tl-row:last-child::before { display: none; }
+  .tl-row .ibox { width: 32px; height: 32px; border-radius: 50%; }
+  .tl-row .txt { flex: 1; display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; }
+  .cite-box { padding: 16px; border-radius: var(--r-md); background: var(--glass-06); color: #fff; font-size: 14px; line-height: 21px; }
+  .related a { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .related a:last-child { border-bottom: 0; padding-bottom: 0; }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .article-head { padding: 24px 0 32px; } .layout { padding: 24px 0 56px; } .tl-row .txt { flex-direction: column; gap: 2px; } .prose p { font-size: 16px; line-height: 26px; } }
+</style>
+</head>
+<body>
+<div data-include="nav" data-theme="light" data-active="Publications"></div>
+
+<header class="article-head">
+  <div class="container stack g-24">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="publications.html">Publications</a><i data-i="chevron-right" class="i-14"></i><a href="subject-economics.html">Banking and Finance</a><i data-i="chevron-right" class="i-14"></i><b>RF-PUB-2026-0142</b></nav>
+    <div class="row wrap g-8">
+      <span class="overline">Banking and Finance</span>
+      <span class="badge badge-success"><i data-i="shield-check"></i>Double-blind peer reviewed</span>
+      <span class="badge badge-teal"><i data-i="lock"></i>Open access</span>
+      <span class="badge badge-subtle"><i data-i="file-text"></i>Research article</span>
+    </div>
+    <h1 class="d-l" style="max-width:1000px">Digital Transformation in Banking: Adoption, Trust and Financial Inclusion</h1>
+    <div class="row wrap g-28">
+      <div class="row g-12"><span class="avatar">SK</span><div class="stack"><span class="lbl-m c-heading">Dr. Sarah Kim</span><span class="b-xs c-muted">¹ Department of Economics, Northbridge University</span></div></div>
+      <div class="row g-12"><span class="avatar">RA</span><div class="stack"><span class="lbl-m c-heading">Rafiq Ahmed</span><span class="b-xs c-muted">² Centre for Financial Inclusion Studies</span></div></div>
+    </div>
+    <div class="row wrap g-28 lbl-s c-body" style="row-gap:10px">
+      <span class="row g-8"><i data-i="calendar" class="i-16 c-muted"></i>Published 28 Nov 2026</span>
+      <span class="row g-8"><i data-i="history" class="i-16 c-muted"></i>Received 02 Sep 2026 · Accepted 14 Nov 2026</span>
+      <span class="row g-8"><i data-i="badge-check" class="i-16 c-muted"></i>Publication ID RF-PUB-2026-0142</span>
+      <span class="row g-8"><i data-i="link" class="i-16 c-muted"></i>DOI 10.59876/rf.2026.0142</span>
+    </div>
+    <div class="row wrap g-10">
+      <a class="btn btn-primary" href="assets/docs/RF-PUB-2026-0142.pdf" download>Download PDF <i data-i="download"></i></a>
+      <a class="btn btn-secondary" href="#cite">Cite <i data-i="quote"></i></a>
+      <a class="btn btn-secondary" href="paper.html" data-copy-link>Share <i data-i="share-2"></i></a>
+      <a class="btn btn-ghost" href="paper.html" data-save><span data-label>Save</span> <i data-i="bookmark"></i></a>
+    </div>
+  </div>
+</header>
+
+<div class="container layout">
+  <main class="stack g-32">
+    <section class="card p-32 stack g-16">
+      <h2 class="h2">Abstract</h2>
+      <p class="b-l">Digital financial services are expanding rapidly, yet adoption among first-time account holders remains uneven. Drawing on a survey of 3,200 households and 46 interviews across three markets, this study examines how mobile-first banking, digital identity systems and agent networks influence account uptake, sustained usage and perceived trust. We find that trust in agents and transparent fee disclosure are stronger predictors of sustained usage than device access alone, and that digital identity reduces onboarding time by 38%. We discuss implications for regulators and providers seeking inclusive digital transformation.</p>
+      <div class="row wrap g-8"><span class="lbl-m c-heading">Keywords</span><span class="tag">Digital banking</span><span class="tag">Financial inclusion</span><span class="tag">Trust</span><span class="tag">Mobile money</span><span class="tag">Digital identity</span><span class="tag">Mixed methods</span></div>
+    </section>
+    <section class="prose stack g-14">
+      <h2 class="d-xs">1. Introduction</h2>
+      <p>Over the past decade, digital channels have become the primary route through which unbanked adults open their first financial account. Yet aggregate account ownership figures mask substantial variation in whether new accounts are actually used…</p>
+      <p>This paper contributes to the literature in three ways. First, we combine household survey data with qualitative interviews to separate access barriers from trust barriers. Second, we evaluate the role of digital identity in reducing onboarding friction. Third, we provide policy recommendations for regulators balancing innovation with consumer protection.</p>
+    </section>
+    <div class="continue"><span class="row g-10 lbl-m c-heading"><i data-i="file-text" class="i-18 c-azure"></i>Continue reading the full paper (24 pages)</span><a class="btn btn-sm btn-primary" href="assets/docs/RF-PUB-2026-0142.pdf" target="_blank" rel="noopener">Open full text <i data-i="arrow-right"></i></a></div>
+
+    <section class="card p-32 stack g-20">
+      <div class="row between wrap g-12"><h2 class="h2">Peer review record</h2><span class="badge badge-success"><i data-i="pen-line"></i>Digitally signed</span></div>
+      <div class="stack">
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="send" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Submitted by author</span><span class="b-xs c-muted">02 Sep 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="file-search" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Initial screening · Associate Research Fellow</span><span class="b-xs c-muted">05 Sep 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="clipboard-check" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Editorial assessment · Research Executive Associate</span><span class="b-xs c-muted">11 Sep 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="users" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Double-blind peer review · 2 subject experts</span><span class="b-xs c-muted">12 Sep – 20 Oct 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="history" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Revision requested &amp; resubmitted</span><span class="b-xs c-muted">24 Oct – 06 Nov 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="badge-check" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Recommended · Senior Research Consultant</span><span class="b-xs c-muted">10 Nov 2026</span></div></div>
+        <div class="tl-row"><span class="ibox ib-azure"><i data-i="pen-line" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Final approval with e-signature · Approving Editor</span><span class="b-xs c-muted">14 Nov 2026</span></div></div>
+        <div class="tl-row"><span class="ibox" style="background:var(--success);color:#fff"><i data-i="circle-check" class="i-16"></i></span><div class="txt"><span class="lbl-m c-heading">Published online</span><span class="b-xs c-muted">28 Nov 2026</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="stack g-20">
+    <div class="card card-dark p-24 stack g-16 on-dark" id="cite">
+      <div class="row between"><h3 class="h4">Cite this paper</h3><div class="seg dark sm" data-seg><button class="on">APA</button><button>MLA</button><button>BibTeX</button></div></div>
+      <p class="cite-box">Kim, S., &amp; Ahmed, R. (2026). Digital transformation in banking: Adoption, trust and financial inclusion. <i>Research Floor, Banking and Finance</i>. https://doi.org/10.59876/rf.2026.0142</p>
+      <button class="btn btn-sm btn-glass" style="align-self:flex-start">Copy citation <i data-i="copy"></i></button>
+    </div>
+    <div class="card p-24 stack g-14">
+      <h3 class="h4">Paper information</h3>
+      <div class="kv"><span class="b-s c-muted">Publication ID</span><span class="lbl-m c-heading">RF-PUB-2026-0142</span></div>
+      <div class="kv"><span class="b-s c-muted">Submission ID</span><span class="lbl-m c-heading">RF-SUB-2026-0871</span></div>
+      <div class="kv"><span class="b-s c-muted">Subject</span><span class="lbl-m c-heading">Banking and Finance</span></div>
+      <div class="kv"><span class="b-s c-muted">Category</span><span class="lbl-m c-heading">Financial inclusion</span></div>
+      <div class="kv"><span class="b-s c-muted">Pages</span><span class="lbl-m c-heading">24</span></div>
+      <div class="kv"><span class="b-s c-muted">Licence</span><span class="lbl-m c-heading">CC BY 4.0</span></div>
+    </div>
+    <div class="card p-24 row between">
+      <div class="stack"><span class="stat-m">1,204</span><span class="b-xs c-muted">Views</span></div>
+      <div class="stack"><span class="stat-m">318</span><span class="b-xs c-muted">Downloads</span></div>
+      <div class="stack"><span class="stat-m">4</span><span class="b-xs c-muted">Citations</span></div>
+    </div>
+    <div class="card p-24 stack g-14 related">
+      <h3 class="h4">Related papers</h3>
+      <a href="paper.html"><span class="lbl-m c-heading">Green Bonds and Bank Lending: Evidence from Policy Shocks</span><span class="b-xs c-muted">Elena Rossi, Dr. Kwame Mensah</span></a>
+      <a href="paper.html"><span class="lbl-m c-heading">Mobile Money and Women’s Economic Agency</span><span class="b-xs c-muted">Dr. Grace Wanjiru</span></a>
+    </div>
+  </aside>
+</div>
+
+<div data-include="footer"></div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
